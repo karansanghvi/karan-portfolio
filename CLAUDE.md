@@ -1,0 +1,62 @@
+# Karan Sangvi — Portfolio
+
+Personal portfolio for Karan Sangvi, a software engineer (M.S. CS, Northeastern University, Seattle) focused on full-stack and AI/ML.
+The whole site looks and behaves like a dark code editor, with a 3D "mini-Karan" character who types at a desk and moves across the page as you scroll.
+
+## Source of truth
+- `design-reference/portfolio-v3-design.html` is the approved design. Use it for exact colors, sizes, spacing, copy, layout, the 3D character code and the panel logic.
+- That file uses a design tool's template syntax (`{{holes}}`, `<sc-for>`, `<sc-if>`, `class Component extends DCLogic`). Treat it as a REFERENCE: rebuild it as clean React components. Never copy that syntax into the app.
+- Any screenshots in `design-reference/` show the intended look.
+- Do not invent content, numbers or links. If something is missing, leave a clear `TODO` and tell me.
+
+## Stack
+- Vite + React + TypeScript
+- three, @react-three/fiber, @react-three/drei for the 3D character
+- framer-motion for reveals and the hero name animation
+- @fontsource/jetbrains-mono and @fontsource/inter (self-hosted fonts)
+- Plain CSS with CSS variables (no CSS framework). Component styles in CSS modules or co-located CSS files.
+- Deploys on Vercel
+
+## Design tokens (define once in `src/styles/tokens.css`)
+- Background `#0A0D12` · surface `#0F141B` · surface-2 `#141A23` · border `#1F2835`
+- Text `#E2E8F0` · body `#CBD5E1` · muted `#94A3B8` · comment `#7D8CA3` · line numbers `#4B5A6E`
+- Teal (primary accent) `#5EEAD4` · amber `#FFB454` · purple `#C3A6FF` · blue `#7AB8FF` · green `#A6E3A1` · pink `#FF8FB1`
+- Status bar `#0F3D38` with text `#CFFAF3`
+- Fonts: JetBrains Mono for headings, code and UI labels; Inter for body text
+- Mobile breakpoint: 1000px (below it: single column, no left icon bar, character parks in the bottom-right corner)
+
+## Folder structure
+```
+src/
+  data/          all content: profile, skills, education, experience, projects, askKaran, career, extensions
+  styles/        tokens.css, global.css
+  components/
+    layout/      TitleBar, FileTabs, ActivityBar, StatusBar, EditorShell
+    background/  CodeBackground (canvas: line numbers, faint code, active line, minimap)
+    sections/    Hero, About, Skills, Education, Experience, Projects, AskKaran, Contact
+    mascot/      Mascot3D (model, animations, scroll choreography, speech bubble)
+    panels/      SidePanel, Explorer, Search, SourceControl, Extensions
+  hooks/         useScrollSection and other shared hooks
+design-reference/
+```
+
+## Conventions
+- All text and data live in `src/data/*.ts` as typed objects. Components only render data; no hard-coded content inside components.
+- One component per file; keep files small and readable.
+- Section order and ids: hero, about, skills, education, experience, projects, ask, contact.
+- Accessibility: real `<button>`/`<a>` elements, `aria-label` on icon-only buttons, visible focus states, text contrast at least 4.5:1.
+- Respect `prefers-reduced-motion` (turn off non-essential animation).
+- Performance: lazy-load the 3D character after first paint, cap device pixel ratio at 2, pause rendering when the tab is hidden.
+- No new dependencies without asking me first.
+
+## How we work
+- We build in phases, one phase per session. Phase order:
+  0 foundations · 1 editor shell · 2 background · 3 hero · 4 content sections · 5 scroll tracking · 6 3D character (model → animations → scroll movement) · 7 editor panels · 8 Ask Karan UI (scripted answers) · 9 polish · 10 launch
+- At the start of each phase, propose a short plan and wait for my OK before writing code.
+- Only work on the current phase. Do not refactor or restyle other parts unless I ask.
+- After each phase, make sure `npm run build` passes with no TypeScript errors, then summarise what changed.
+
+## Later (not now)
+- Live GitHub activity in the Source control panel (Vercel serverless function + GitHub API)
+- Real Ask Karan (RAG over resume and project notes)
+- Ctrl+K command palette

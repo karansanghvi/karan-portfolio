@@ -1,0 +1,1099 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Karan — Software Engineer (v3)</title>
+<script src="./support.js"></script>
+<script src="/_blob/6340cc2fc46f42b9c6c32bc8ea7b29b1"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0D12}*{box-sizing:border-box}html{scroll-behavior:smooth}
+a{color:#5EEAD4;text-decoration:none}a:hover{color:#A7F3E9}
+.tab{display:flex;align-items:center;gap:8px;padding:0 18px;height:44px;border-right:1px solid #1F2835;color:#94A3B8;font:500 13px 'JetBrains Mono',monospace;white-space:nowrap;border-top:2px solid transparent;transition:background .2s,color .2s}.tab:hover{color:#E2E8F0;background:#121821}.tab.on{color:#E2E8F0;background:#0A0D12;border-top-color:#5EEAD4}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:8px;font:600 14px 'JetBrains Mono',monospace;transition:transform .25s,box-shadow .25s}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px rgba(94,234,212,.5)}
+.card{transition:transform .35s,border-color .35s,box-shadow .35s}.card:hover{transform:translateY(-6px);border-color:#5EEAD4 !important;box-shadow:0 24px 60px -24px rgba(94,234,212,.4)}
+.chip{transition:background .2s,color .2s}.chip:hover{background:#5EEAD4 !important;color:#0A0D12 !important}
+.cur{display:inline-block;width:.55em;height:1em;background:#5EEAD4;vertical-align:-.12em;margin-left:6px;animation:blink 1s steps(1) infinite}
+.type{display:inline-block;overflow:hidden;white-space:nowrap;width:0;vertical-align:bottom;animation:type 1s steps(6) .5s forwards}
+.ticker{animation:tick 10s infinite}.float{animation:flt 7s ease-in-out infinite}.mq{animation:mq 32s linear infinite}.drop{animation:drop 1.5s cubic-bezier(.2,.9,.3,1.15) .25s both}
+.blk{transform-box:fill-box;transform-origin:center;animation:blk 4s infinite}.hand-l{animation:tp .26s ease-in-out infinite alternate}.hand-r{animation:tp .26s ease-in-out .13s infinite alternate}
+.code{transform-box:fill-box;transform-origin:left;animation:code 3.2s ease-out infinite}.stm{animation:stm 2.4s ease-in-out infinite}.bob{animation:bob 3s ease-in-out infinite}.svgcur{animation:blink 1s steps(1) infinite}.pulse{animation:pls 2s ease-in-out infinite}
+@keyframes blink{50%{opacity:0}}@keyframes slidein{from{transform:translateX(-24px);opacity:0}to{transform:none;opacity:1}}.ab{width:52px;height:50px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}.ab:hover svg{stroke:#E2E8F0}.row{display:flex;align-items:center;gap:8px;width:100%;min-height:30px;border:0;background:transparent;color:#CBD5E1;font:500 13px 'JetBrains Mono',monospace;text-align:left;cursor:pointer;padding:4px 16px}.row:hover{background:#141B24;color:#E2E8F0}@keyframes type{to{width:6ch}}@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes tick{0%,18%{transform:translateY(0)}22%,40%{transform:translateY(-20%)}44%,62%{transform:translateY(-40%)}66%,84%{transform:translateY(-60%)}88%,100%{transform:translateY(-80%)}}
+@keyframes drop{0%{transform:translateY(-110vh) rotate(-10deg);opacity:0}60%{transform:translateY(18px) rotate(3deg);opacity:1}80%{transform:translateY(-8px) rotate(-1deg)}100%{transform:none}}
+@keyframes blk{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}@keyframes tp{to{transform:translateY(-4px)}}@keyframes code{0%{transform:scaleX(0)}35%,100%{transform:scaleX(1)}}
+@keyframes stm{0%{opacity:0;transform:translateY(4px)}50%{opacity:.8}100%{opacity:0;transform:translateY(-14px)}}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@keyframes pls{50%{opacity:.35}}
+@supports(animation-timeline:view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% cover 26%}.rvl{animation:rvl linear both;animation-timeline:view();animation-range:entry 0% cover 30%}}
+@keyframes rv{from{opacity:0;transform:translateY(60px) scale(.98)}to{opacity:1;transform:none}}@keyframes rvl{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+.mobonly{display:none}.ltr{display:inline-block;animation:ltr .9s cubic-bezier(.2,.8,.2,1) both}.nm{animation:gl 7s 2.5s infinite}.nm:hover .ltr{color:#FFB454;transition:color .2s}
+@keyframes ltr{from{opacity:0;transform:translateY(.55em) rotateX(-90deg);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes gl{0%,90%,100%{text-shadow:none;transform:none}91%{text-shadow:-4px 0 #FF8FB1,4px 0 #7AB8FF;transform:translateX(3px)}93%{text-shadow:4px 0 #FFB454,-4px 0 #5EEAD4;transform:translateX(-3px)}95%{text-shadow:none;transform:none}}
+@media(max-width:1000px){.mobonly{display:block !important}.bento{grid-template-columns:1fr !important}.bento>div{grid-column:auto !important;grid-row:auto !important}.act{display:none !important}.main{padding-left:0 !important}.zone{display:none !important}.sbh{display:none !important}.sec{padding:88px 20px !important}}
+@media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}.type{width:6ch}}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #0A0D12; color: #E2E8F0; font-family: Inter, system-ui, sans-serif; position: relative; overflow-x: clip">
+<canvas id="bg3d" aria-hidden="true" style="position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; display: block"></canvas>
+
+<!-- ===== Editor chrome: title bar + tabs ===== -->
+<header style="position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: #0F141B; border-bottom: 1px solid #1F2835">
+<div style="height: 34px; display: flex; align-items: center; padding: 0 16px; gap: 8px; border-bottom: 1px solid #1F2835; position: relative">
+<span style="width: 12px; height: 12px; border-radius: 50%; background: #FF6B6B"></span>
+<span style="width: 12px; height: 12px; border-radius: 50%; background: #FFB454"></span>
+<span style="width: 12px; height: 12px; border-radius: 50%; background: #A6E3A1"></span>
+<span style="position: absolute; left: 50%; transform: translateX(-50%); font: 500 12px 'JetBrains Mono', monospace; color: #94A3B8; white-space: nowrap">karan.dev — ~/portfolio</span>
+</div>
+<nav aria-label="Sections" style="display: flex; overflow-x: auto; scrollbar-width: none; padding-left: 52px">
+<sc-for list="{{tabs}}" as="item" hint-placeholder-count="7">
+<a class="{{item.cls}}" href="{{item.href}}"><span style="width: 9px; height: 9px; border-radius: 2px; background: {{item.dot}}"></span>{{item.label}}</a>
+</sc-for>
+</nav>
+<div style="height: 2px; background: #1F2835"><div style="height: 2px; background: #5EEAD4; transition: width .15s linear; width: {{pctW}}"></div></div>
+</header>
+
+<!-- ===== Activity bar ===== -->
+<nav class="act" aria-label="Editor panels" style="position: fixed; top: 80px; bottom: 26px; left: 0; width: 52px; z-index: 46; background: #0F141B; border-right: 1px solid #1F2835; display: flex; flex-direction: column; align-items: center; padding-top: 8px">
+<button type="button" class="ab" aria-label="Explorer" onClick="{{openExp}}" style="border-left: 2px solid {{bExp}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{cExp}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></button>
+<button type="button" class="ab" aria-label="Search" onClick="{{openSearch}}" style="border-left: 2px solid {{bSearch}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{cSearch}}" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
+<button type="button" class="ab" aria-label="Source control" onClick="{{openGit}}" style="border-left: 2px solid {{bGit}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{cGit}}" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10c0 4-6 3-12 7"/></svg></button>
+<button type="button" class="ab" aria-label="Terminal: ask Karan" onClick="{{openTerm}}" style="border-left: 2px solid transparent"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7D8CA3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-5-6-5M12 19h8"/></svg></button>
+<button type="button" class="ab" aria-label="Extensions" onClick="{{openExt}}" style="border-left: 2px solid {{bExt}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{cExt}}" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+</nav>
+
+<!-- ===== Side panels ===== -->
+<sc-if value="{{panelOpen}}" hint-placeholder-val="{{ false }}">
+<aside aria-label="{{panelTitle}}" style="position: fixed; top: 80px; bottom: 26px; left: 52px; width: 310px; z-index: 45; background: #0F141B; border-right: 1px solid #1F2835; box-shadow: 24px 0 60px -20px rgba(0,0,0,.7); display: flex; flex-direction: column; animation: slidein .22s ease-out">
+<div style="height: 42px; flex: none; display: flex; align-items: center; padding: 0 8px 0 16px; font: 600 11px 'JetBrains Mono', monospace; letter-spacing: .12em; color: #94A3B8">{{panelTitle}}<button type="button" aria-label="Close panel" onClick="{{closePanel}}" style="margin-left: auto; width: 36px; height: 36px; border: 0; background: transparent; color: #94A3B8; font-size: 18px; cursor: pointer">×</button></div>
+<div style="flex: 1; overflow-y: auto; padding-bottom: 16px">
+
+<sc-if value="{{isExp}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 4px 16px 8px; font: 700 12px 'JetBrains Mono', monospace; color: #E2E8F0">⌄ PORTFOLIO</div>
+<sc-for list="{{tree}}" as="f" hint-placeholder-count="13">
+<button type="button" class="row" onClick="{{f.go}}" style="padding-left: {{f.pad}}; background: {{f.bg}}"><span style="width: 9px; height: 9px; border-radius: 2px; flex: none; background: {{f.dot}}"></span>{{f.label}}</button>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{isSearch}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 0 12px 10px"><input id="cmdq" type="text" value="{{sq}}" onChange="{{onSq}}" onKeyDown="{{onSqKey}}" aria-label="Search the portfolio" placeholder="search sections, projects, skills…" style="width: 100%; height: 40px; border-radius: 6px; border: 1px solid #2D7F76; background: #0A0D12; color: #E2E8F0; padding: 0 12px; font: 13px 'JetBrains Mono', monospace; box-sizing: border-box"></div>
+<div style="padding: 0 16px 6px; font: 500 11px 'JetBrains Mono', monospace; color: #7D8CA3">{{resultCount}}</div>
+<sc-for list="{{results}}" as="r" hint-placeholder-count="8">
+<button type="button" class="row" onClick="{{r.go}}" style="flex-direction: column; align-items: flex-start; gap: 2px; padding-top: 7px; padding-bottom: 7px"><span style="color: #E2E8F0">{{r.label}}</span><span style="font-size: 11px; color: #7D8CA3">{{r.kind}} · {{r.path}}</span></button>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{isGit}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 0 16px 10px; display: flex; align-items: center; gap: 8px; font: 500 12px 'JetBrains Mono', monospace; color: #A6E3A1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A6E3A1" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10c0 4-6 3-12 7"/></svg>github.com/karansangvi</div>
+<div role="tablist" aria-label="Source control views" style="display: flex; margin: 0 16px 12px; border: 1px solid #1F2835; border-radius: 8px; overflow: hidden">
+<button type="button" role="tab" aria-selected="{{liveSel}}" onClick="{{tabLive}}" style="flex: 1; min-height: 36px; border: 0; cursor: pointer; font: 600 12px 'JetBrains Mono', monospace; background: {{liveBg}}; color: {{liveFg}}">● Live</button>
+<button type="button" role="tab" aria-selected="{{careerSel}}" onClick="{{tabCareer}}" style="flex: 1; min-height: 36px; border: 0; border-left: 1px solid #1F2835; cursor: pointer; font: 600 12px 'JetBrains Mono', monospace; background: {{careerBg}}; color: {{careerFg}}">Career</button>
+</div>
+<sc-if value="{{isLive}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 0 16px">
+<div style="display: flex; align-items: center; gap: 8px; font: 500 11px 'JetBrains Mono', monospace; color: #7D8CA3; margin-bottom: 8px">contributions · last 4 months<span style="margin-left: auto; font-weight: 700; color: #0A0D12; background: #FFB454; border-radius: 3px; padding: 1px 5px">PREVIEW</span></div>
+<div aria-hidden="true" style="display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 12px); gap: 3px">
+<sc-for list="{{contrib}}" as="d" hint-placeholder-count="119"><span style="width: 12px; height: 12px; border-radius: 3px; background: {{d}}"></span></sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 4px; margin-top: 8px; font: 500 11px 'JetBrains Mono', monospace; color: #7D8CA3">less<span style="width: 10px; height: 10px; border-radius: 2px; background: #161D27"></span><span style="width: 10px; height: 10px; border-radius: 2px; background: #0E4A45"></span><span style="width: 10px; height: 10px; border-radius: 2px; background: #13786D"></span><span style="width: 10px; height: 10px; border-radius: 2px; background: #2BB5A4"></span><span style="width: 10px; height: 10px; border-radius: 2px; background: #5EEAD4"></span>more</div>
+<div style="margin-top: 16px; font: 600 11px 'JetBrains Mono', monospace; letter-spacing: .1em; color: #94A3B8">RECENT COMMITS</div>
+</div>
+<sc-for list="{{live}}" as="c" hint-placeholder-count="8">
+<a class="row" href="https://github.com/karansangvi" target="_blank" rel="noopener noreferrer" style="align-items: flex-start; gap: 10px; padding-top: 8px; padding-bottom: 8px; text-decoration: none"><span style="flex: none; margin-top: 1px; font-size: 10px; font-weight: 700; color: {{c.color}}; border: 1px solid {{c.color}}; border-radius: 4px; padding: 1px 6px">{{c.repo}}</span><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="color: #E2E8F0; white-space: normal; line-height: 1.45">{{c.msg}}</span><span style="font-size: 11px; color: #7D8CA3">{{c.ago}}</span></span></a>
+</sc-for>
+<div style="padding: 10px 16px 0"><a href="https://github.com/karansangvi" target="_blank" rel="noopener noreferrer" style="font: 600 13px 'JetBrains Mono', monospace">View all on GitHub ↗</a></div>
+</sc-if>
+<sc-if value="{{isCareer}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 0 16px 8px; font: 500 11px 'JetBrains Mono', monospace; color: #7D8CA3">career history · {{commitCount}} commits</div>
+<div style="position: relative">
+<sc-for list="{{commits}}" as="c" hint-placeholder-count="11">
+<button type="button" class="row" onClick="{{c.go}}" style="align-items: flex-start; gap: 12px; padding-top: 7px; padding-bottom: 7px; position: relative"><span style="width: 12px; height: 12px; margin-top: 3px; flex: none; border-radius: 50%; background: #0F141B; border: 2px solid {{c.color}}"></span><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="color: #E2E8F0; white-space: normal; line-height: 1.45">{{c.msg}}</span><span style="font-size: 11px; color: #FFB454">{{c.hash}}</span></span></button>
+</sc-for>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{isExt}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 0 16px 8px; font: 500 11px 'JetBrains Mono', monospace; color: #7D8CA3">INSTALLED · {{extCount}}</div>
+<sc-for list="{{exts}}" as="x" hint-placeholder-count="10">
+<div style="display: flex; gap: 12px; padding: 10px 16px; border-bottom: 1px solid #161D27">
+<span style="width: 40px; height: 40px; flex: none; border-radius: 10px; background: {{x.tint}}; border: 1px solid {{x.color}}; display: flex; align-items: center; justify-content: center; font: 800 14px 'JetBrains Mono', monospace; letter-spacing: -0.02em; color: {{x.color}}">{{x.abbr}}</span>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; align-items: center; gap: 8px; font: 700 13px 'JetBrains Mono', monospace; color: #E2E8F0">{{x.name}}<span style="font: 600 10px 'JetBrains Mono', monospace; color: #0A0D12; background: #5EEAD4; border-radius: 3px; padding: 1px 5px">installed</span></div>
+<div style="font-size: 12px; line-height: 1.5; color: #A8B4C6">{{x.desc}}</div>
+</div>
+</div>
+</sc-for>
+</sc-if>
+
+</div>
+</aside>
+</sc-if>
+
+<!-- ===== The scroll-driven coder mascot ===== -->
+<div aria-hidden="true" style="position: fixed; left: 0; top: 0; width: 300px; height: 300px; z-index: 30; pointer-events: none; transform-origin: 150px 150px; transition: transform .18s linear; will-change: transform; transform: {{mTransform}}">
+<div class="drop" style="position: relative; width: 300px; height: 300px">
+<sc-if value="{{showBubble}}" hint-placeholder-val="{{ true }}"><div style="position: absolute; top: -30px; {{bubbleCss}}; font: 600 14px Inter, system-ui, sans-serif; color: #E2E8F0; background: #141A23; border: 1px solid #2A3A48; border-radius: 12px 12px 12px 4px; padding: 8px 14px; white-space: nowrap; box-shadow: 0 10px 30px -10px rgba(0,0,0,.6)">{{bubble}}</div></sc-if>
+<canvas id="mascot3d" width="600" height="600" style="position: absolute; left: 0; top: 0; width: 300px; height: 300px; display: block"></canvas>
+<sc-if value="{{noGL}}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 320 300" width="300" height="281" style="display: block; margin-top: 10px">
+<ellipse cx="160" cy="288" rx="122" ry="10" fill="#000" opacity=".4"></ellipse>
+<g class="bob">
+<rect x="196" y="6" width="118" height="80" rx="10" fill="#0F141B" stroke="#5EEAD4" stroke-width="2"></rect>
+<circle cx="208" cy="18" r="2.6" fill="#FF6B6B"></circle><circle cx="216" cy="18" r="2.6" fill="#FFB454"></circle><circle cx="224" cy="18" r="2.6" fill="#A6E3A1"></circle>
+<rect class="code" x="206" y="30" width="40" height="5" rx="2.5" fill="#C3A6FF"></rect>
+<rect class="code" style="animation-delay: .4s" x="216" y="42" width="72" height="5" rx="2.5" fill="#7AB8FF"></rect>
+<rect class="code" style="animation-delay: .8s" x="216" y="54" width="52" height="5" rx="2.5" fill="#A6E3A1"></rect>
+<rect class="code" style="animation-delay: 1.2s" x="206" y="66" width="30" height="5" rx="2.5" fill="#FFB454"></rect>
+<rect class="svgcur" x="240" y="64" width="5" height="9" fill="#5EEAD4"></rect>
+</g>
+<g class="bob" style="animation-delay: .7s"><text x="18" y="46" fill="#C3A6FF" font-family="JetBrains Mono, monospace" font-size="22" font-weight="800">{ }</text></g>
+<g class="bob" style="animation-delay: 1.4s"><text x="44" y="118" fill="#FFB454" font-family="JetBrains Mono, monospace" font-size="17" font-weight="700">=&gt;</text></g>
+<rect x="104" y="118" width="112" height="124" rx="24" fill="#1A2230"></rect>
+<path d="M96 234 Q98 158 160 150 Q222 158 224 234 Z" fill="#1F7A70"></path>
+<path d="M130 153 Q160 178 190 153" fill="none" stroke="#155E56" stroke-width="7" stroke-linecap="round"></path>
+<line x1="150" y1="164" x2="148" y2="188" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"></line>
+<line x1="170" y1="164" x2="172" y2="188" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"></line>
+<rect x="150" y="126" width="20" height="26" rx="8" fill="#B07656"></rect>
+<circle cx="122" cy="101" r="7" fill="#C98B66"></circle><circle cx="198" cy="101" r="7" fill="#C98B66"></circle>
+<circle cx="160" cy="96" r="38" fill="#C98B66"></circle>
+<path d="M122 94 Q119 56 160 54 Q202 54 199 94 Q193 75 173 72 Q150 83 129 80 Q124 85 122 94 Z" fill="#17120F"></path>
+<g class="blk"><ellipse cx="146" cy="101" rx="3.6" ry="4.6" fill="#17120F"></ellipse><ellipse cx="174" cy="101" rx="3.6" ry="4.6" fill="#17120F"></ellipse></g>
+<rect x="133" y="91" width="25" height="19" rx="6" fill="none" stroke="#E2E8F0" stroke-width="2.2"></rect>
+<rect x="162" y="91" width="25" height="19" rx="6" fill="none" stroke="#E2E8F0" stroke-width="2.2"></rect>
+<line x1="158" y1="99" x2="162" y2="99" stroke="#E2E8F0" stroke-width="2.2"></line>
+<path d="M150 117 Q160 125 170 117" fill="none" stroke="#5A2E1E" stroke-width="2.6" stroke-linecap="round"></path>
+<path d="M117 100 Q117 48 160 48 Q203 48 203 100" fill="none" stroke="#FFB454" stroke-width="6" stroke-linecap="round"></path>
+<rect x="109" y="88" width="16" height="28" rx="7" fill="#FFB454"></rect><rect x="113" y="93" width="8" height="18" rx="4" fill="#B97A2E"></rect>
+<rect x="195" y="88" width="16" height="28" rx="7" fill="#FFB454"></rect><rect x="199" y="93" width="8" height="18" rx="4" fill="#B97A2E"></rect>
+<path d="M104 192 Q100 216 116 224" fill="none" stroke="#1F7A70" stroke-width="18" stroke-linecap="round"></path>
+<path d="M216 192 Q220 216 204 224" fill="none" stroke="#1F7A70" stroke-width="18" stroke-linecap="round"></path>
+<path d="M112 160 L208 160 L215 228 L105 228 Z" fill="#2A3344" stroke="#3B475C" stroke-width="2" stroke-linejoin="round"></path>
+<line x1="115" y1="163" x2="205" y2="163" stroke="#5EEAD4" stroke-width="2" opacity=".6"></line>
+<text x="160" y="202" text-anchor="middle" fill="#5EEAD4" font-family="JetBrains Mono, monospace" font-size="18" font-weight="800">&lt;/&gt;</text>
+<g class="hand-l"><ellipse cx="104" cy="226" rx="11" ry="8" fill="#C98B66"></ellipse></g>
+<g class="hand-r"><ellipse cx="216" cy="226" rx="11" ry="8" fill="#C98B66"></ellipse></g>
+<rect x="22" y="230" width="276" height="12" rx="4" fill="#253044"></rect>
+<rect x="40" y="242" width="10" height="44" fill="#1A2230"></rect><rect x="270" y="242" width="10" height="44" fill="#1A2230"></rect>
+<rect x="246" y="206" width="22" height="24" rx="4" fill="#E2E8F0"></rect>
+<path d="M268 212 q8 0 8 7 q0 7 -8 7" fill="none" stroke="#E2E8F0" stroke-width="3"></path>
+<path class="stm" d="M252 200 q-4 -6 0 -12 q4 -6 0 -12" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"></path>
+<path class="stm" style="animation-delay: 1.2s" d="M261 200 q-4 -6 0 -12 q4 -6 0 -12" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"></path>
+<rect x="44" y="214" width="34" height="16" rx="2" fill="#FFB454" transform="rotate(-6 61 222)"></rect>
+<text x="48" y="226" fill="#3B2A10" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" transform="rotate(-6 61 222)">ship it</text>
+</svg>
+</sc-if>
+</div>
+</div>
+
+<main class="main" style="padding: 80px 0 26px 52px; position: relative; z-index: 2">
+
+<!-- ===== 01 HERO ===== -->
+<section id="hero" class="sec" style="position: relative; min-height: 900px; max-width: 1240px; margin: 0 auto; padding: 116px 48px 0; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<div style="flex: 1 1 560px; min-width: 0">
+<div style="display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border: 1px solid #1F2835; border-radius: 999px; background: rgba(15,20,27,.85); font: 500 14px 'JetBrains Mono', monospace; color: #94A3B8">
+<span class="pulse" style="width: 8px; height: 8px; border-radius: 50%; background: #A6E3A1"></span>
+<span style="color: #7AB8FF">~/portfolio</span><span style="color: #C3A6FF">$</span><span class="type" style="color: #E2E8F0">whoami</span>
+</div>
+<div style="margin-top: 34px; font: 500 clamp(20px, 2.2vw, 28px) 'JetBrains Mono', monospace; color: #94A3B8"><span style="color: #4B5A6E">01</span>  <span style="color: #7D8CA3">//</span> Hi, I'm</div>
+<h1 class="nm" style="margin: 10px 0 0; font: 800 clamp(52px, 8.4vw, 136px)/0.96 'JetBrains Mono', monospace; letter-spacing: -0.05em; color: #E2E8F0; perspective: 600px">
+<span style="display: block; white-space: nowrap"><sc-for list="{{first}}" as="l" hint-placeholder-count="5"><span class="ltr" style="animation-delay: {{l.d}}">{{l.c}}</span></sc-for></span>
+<span style="display: block; white-space: nowrap; color: #5EEAD4; text-shadow: 0 0 48px rgba(94,234,212,.35)"><sc-for list="{{last}}" as="l" hint-placeholder-count="6"><span class="ltr" style="animation-delay: {{l.d}}">{{l.c}}</span></sc-for><span class="cur" style="width: .45em; height: .82em; margin-left: .08em"></span></span>
+</h1>
+<div style="margin-top: 26px; display: flex; align-items: center; gap: 12px; font: 600 clamp(17px, 2vw, 24px) 'JetBrains Mono', monospace">
+<span style="color: #C3A6FF">&gt;</span>
+<div style="height: 34px; overflow: hidden">
+<div class="ticker" style="display: flex; flex-direction: column; color: #FFB454; line-height: 34px">
+<span>Software Engineer</span><span>Full-Stack Developer</span><span>AI &amp; ML Builder</span><span>Mobile App Developer</span><span>Software Engineer</span>
+</div>
+</div>
+</div>
+<p style="margin: 20px 0 0; max-width: 600px; font-size: 18px; line-height: 1.6; color: #A8B4C6">M.S. Computer Science at Northeastern University, Seattle. I build full-stack products, ML tools and mobile apps, and I ship them to production.</p>
+<div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 16px; font: 500 13px 'JetBrains Mono', monospace; color: #7D8CA3">
+<span>// currently:</span><span style="color: #CBD5E1">building <span style="color: #5EEAD4">Triage</span></span><span style="color: #CBD5E1">events &amp; ops <span style="color: #FFB454">@GameCube</span></span><span style="color: #CBD5E1">mentor <span style="color: #C3A6FF">@NU Buddies</span></span>
+</div>
+<div style="margin-top: 28px; display: flex; gap: 14px; flex-wrap: wrap">
+<a class="btn" href="#projects" style="background: #5EEAD4; color: #0A0D12">./view-projects</a>
+<a class="btn" href="#contact" style="border: 1px solid #2A3A48; color: #E2E8F0; background: rgba(15,20,27,.85)">contact --me</a>
+<a class="btn" href="#" style="color: #94A3B8">cat resume.pdf</a>
+</div>
+</div>
+<div class="zone" aria-hidden="true" style="flex: 0 0 340px"></div>
+<div id="heromob" class="mobonly" aria-hidden="true" style="flex: 1 1 100%; height: 300px"></div>
+<div class="bob" style="position: absolute; left: 48px; bottom: 28px; font: 500 13px 'JetBrains Mono', monospace; color: #7D8CA3">// scroll to compile ↓</div>
+</section>
+
+<!-- ===== 02 ABOUT ===== -->
+<section id="about" class="sec" style="max-width: 1240px; margin: 0 auto; padding: 100px 48px">
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<div class="zone" aria-hidden="true" style="flex: 0 0 340px"></div>
+<div style="flex: 1 1 560px; min-width: 0">
+<div class="rv" style="font: 500 14px 'JetBrains Mono', monospace; color: #7D8CA3">// 02 — about.md</div>
+<h2 class="rv" style="margin: 14px 0 0; font: 800 clamp(32px, 4vw, 52px)/1.1 'JetBrains Mono', monospace; letter-spacing: -0.02em"><span style="color: #C3A6FF">const</span> <span style="color: #7AB8FF">aboutMe</span> = {</h2>
+<p class="rv" style="margin: 28px 0 0; font-size: 18px; line-height: 1.75; color: #CBD5E1">Hi, I'm <span style="color: #E2E8F0; font-weight: 600">Karan Sangvi</span>, a software engineer pursuing my Master's in Computer Science at Northeastern University's Seattle campus. I build software products end to end, from React front ends and Node.js back ends to the AI, ML and LLM features that make them smarter.</p>
+<p class="rv" style="margin: 18px 0 0; font-size: 18px; line-height: 1.75; color: #CBD5E1">I hold a B.Tech and a Diploma in Computer Engineering, and what keeps me coding is simple: I love building things that solve <span style="color: #5EEAD4">real-world problems</span>.</p>
+<div class="rv" style="margin-top: 30px; border: 1px solid #1F2835; border-radius: 12px; background: #0F141B; padding: 22px 24px; font: 500 15px/2 'JetBrains Mono', monospace; overflow-x: auto">
+<div><span style="color: #7AB8FF">location</span>: <span style="color: #A6E3A1">"Seattle, WA"</span>,</div>
+<div><span style="color: #7AB8FF">status</span>: <span style="color: #A6E3A1">"open to full-time SWE roles · May 2027"</span>,</div>
+<div><span style="color: #7AB8FF">recently</span>: <span style="color: #A6E3A1">"AWS re:Invent 2026 · Early Career Participant"</span>,</div>
+</div>
+<div class="rv" style="margin-top: 22px; font: 800 clamp(32px, 4vw, 52px) 'JetBrains Mono', monospace">}</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 03 SKILLS ===== -->
+<section id="skills" style="padding: 100px 0 90px">
+<div class="sec" style="max-width: 1240px; margin: 0 auto; padding: 0 48px">
+<div style="display: flex; flex-wrap: wrap-reverse; gap: 40px; align-items: flex-start">
+<div style="flex: 1 1 560px; min-width: 0">
+<div class="rv" style="font: 500 14px 'JetBrains Mono', monospace; color: #7D8CA3">// 03 — skills.json</div>
+<h2 class="rv" style="margin: 14px 0 0; font: 800 clamp(32px, 4vw, 52px)/1.1 'JetBrains Mono', monospace; letter-spacing: -0.02em"><span style="color: #C3A6FF">import</span> <span style="color: #FFB454">{ stack }</span></h2>
+<div class="rv" style="margin-top: 30px; border: 1px solid #1F2835; border-radius: 12px; background: #0F141B; overflow: hidden">
+<div style="height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: #141A23; border-bottom: 1px solid #1F2835; font: 500 13px 'JetBrains Mono', monospace; color: #94A3B8"><span style="width: 9px; height: 9px; border-radius: 2px; background: #FFB454"></span>skills.json</div>
+<div style="padding: 20px 20px 24px 0; font: 500 14px 'JetBrains Mono', monospace">
+<div style="display: flex; gap: 18px; line-height: 34px"><span style="width: 44px; text-align: right; color: #4B5A6E; flex: none">1</span><span>{</span></div>
+<sc-for list="{{skills}}" as="item" hint-placeholder-count="7">
+<div style="display: flex; gap: 18px; align-items: flex-start; padding: 6px 0">
+<span style="width: 44px; text-align: right; color: #4B5A6E; flex: none; line-height: 30px">{{item.ln}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; padding-left: 18px">
+<span style="color: #7AB8FF; line-height: 30px">"{{item.key}}": [</span>
+<sc-for list="{{item.vals}}" as="v" hint-placeholder-count="4">
+<span class="chip" style="padding: 4px 12px; border-radius: 6px; background: #13241F; color: #A6E3A1; border: 1px solid #1F3A33">"{{v}}"</span>
+</sc-for>
+<span style="color: #E2E8F0">],</span>
+</div>
+</div>
+</sc-for>
+<div style="display: flex; gap: 18px; line-height: 34px"><span style="width: 44px; text-align: right; color: #4B5A6E; flex: none">11</span><span>}</span></div>
+</div>
+</div>
+</div>
+<div class="zone" aria-hidden="true" style="flex: 0 0 340px"></div>
+</div>
+</div>
+</section>
+
+<!-- ===== 04 EDUCATION ===== -->
+<section id="education" class="sec" style="max-width: 1240px; margin: 0 auto; padding: 100px 48px">
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<div class="zone" aria-hidden="true" style="flex: 0 0 340px"></div>
+<div style="flex: 1 1 560px; min-width: 0">
+<div class="rv" style="font: 500 14px 'JetBrains Mono', monospace; color: #7D8CA3">// 04 — education.yml</div>
+<h2 class="rv" style="margin: 14px 0 0; font: 800 clamp(32px, 4vw, 52px)/1.1 'JetBrains Mono', monospace; letter-spacing: -0.02em"><span style="color: #C3A6FF">cat</span> education.yml</h2>
+<div class="rv" style="margin-top: 30px; border: 1px solid #1F2835; border-radius: 12px; background: #0F141B; overflow: hidden">
+<div style="height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: #141A23; border-bottom: 1px solid #1F2835; font: 500 13px 'JetBrains Mono', monospace; color: #94A3B8"><span style="width: 9px; height: 9px; border-radius: 2px; background: #FF8FB1"></span>education.yml</div>
+<div style="padding: 24px 26px; font: 500 15px/2 'JetBrains Mono', monospace; overflow-x: auto">
+<div><span style="color: #7D8CA3"># current</span></div>
+<div><span style="color: #E2E8F0">- </span><span style="color: #7AB8FF">school</span>: <span style="color: #A6E3A1">Northeastern University</span></div>
+<div style="padding-left: 2ch"><span style="color: #7AB8FF">degree</span>: <span style="color: #A6E3A1">M.S. Computer Science</span></div>
+<div style="padding-left: 2ch"><span style="color: #7AB8FF">campus</span>: <span style="color: #A6E3A1">Seattle, WA</span></div>
+<div style="padding-left: 2ch"><span style="color: #7AB8FF">graduating</span>: <span style="color: #FFB454">May 2027</span></div>
+<div style="padding-left: 2ch"><span style="color: #7AB8FF">gpa</span>: <span style="color: #FFB454">3.8 / 4.0</span></div>
+<div style="margin-top: 14px"><span style="color: #7D8CA3"># undergrad</span></div>
+<div><span style="color: #E2E8F0">- </span><span style="color: #7AB8FF">school</span>: <span style="color: #A6E3A1">KJ Somaiya School of Engineering, Somaiya University</span></div>
+<div style="padding-left: 2ch"><span style="color: #7AB8FF">degree</span>: <span style="color: #A6E3A1">B.Tech, Computer Engineering</span></div>
+<div style="padding-left: 2ch"><span style="color: #7AB8FF">city</span>: <span style="color: #A6E3A1">Mumbai, India</span></div>
+<div style="padding-left: 2ch"><span style="color: #7AB8FF">years</span>: <span style="color: #FFB454">2022 – 2025</span></div>
+<div style="padding-left: 2ch"><span style="color: #7AB8FF">cgpa</span>: <span style="color: #FFB454">8.5 / 10</span></div>
+<div style="margin-top: 14px"><span style="color: #7D8CA3"># diploma</span></div>
+<div><span style="color: #E2E8F0">- </span><span style="color: #7AB8FF">school</span>: <span style="color: #A6E3A1">Shri Bhagubhai Mafatlal Polytechnic</span></div>
+<div style="padding-left: 2ch"><span style="color: #7AB8FF">degree</span>: <span style="color: #A6E3A1">Diploma, Computer Engineering</span></div>
+<div style="padding-left: 2ch"><span style="color: #7AB8FF">city</span>: <span style="color: #A6E3A1">Mumbai, India</span></div>
+<div style="padding-left: 2ch"><span style="color: #7AB8FF">years</span>: <span style="color: #FFB454">2019 – 2022</span></div>
+<div style="padding-left: 2ch"><span style="color: #7AB8FF">score</span>: <span style="color: #FFB454">92%</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 05 EXPERIENCE ===== -->
+<section id="experience" class="sec" style="max-width: 1240px; margin: 0 auto; padding: 100px 48px">
+<div style="display: flex; flex-wrap: wrap-reverse; gap: 40px; align-items: flex-start">
+<div style="flex: 1 1 560px; min-width: 0">
+<div class="rv" style="font: 500 14px 'JetBrains Mono', monospace; color: #7D8CA3">// 05 — experience.log</div>
+<h2 class="rv" style="margin: 14px 0 0; font: 800 clamp(32px, 4vw, 52px)/1.1 'JetBrains Mono', monospace; letter-spacing: -0.02em"><span style="color: #C3A6FF">git</span> log <span style="color: #FFB454">--graph</span></h2>
+<div style="margin-top: 36px; position: relative; padding-left: 38px">
+<div style="position: absolute; left: 9px; top: 8px; bottom: 8px; width: 2px; background: #1F2835"></div>
+<sc-for list="{{jobs}}" as="item" hint-placeholder-count="3">
+<div class="rvl" style="position: relative; margin-bottom: 26px">
+<span style="position: absolute; left: -38px; top: 22px; width: 20px; height: 20px; border-radius: 50%; background: #0A0D12; border: 3px solid {{item.color}}"></span>
+<div class="card" style="border: 1px solid #1F2835; border-radius: 12px; background: #0F141B; padding: 22px 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font: 500 13px 'JetBrains Mono', monospace">
+<span style="color: #FFB454">{{item.hash}}</span>
+<span style="color: #7D8CA3">{{item.ref}}</span>
+<span style="margin-left: auto; color: #94A3B8">{{item.dates}}</span>
+</div>
+<div style="margin-top: 10px; font: 700 20px 'JetBrains Mono', monospace; color: #E2E8F0"><span style="color: #A6E3A1">feat:</span> {{item.role}}</div>
+<div style="margin-top: 4px; font-size: 15px; color: #5EEAD4">{{item.org}}</div>
+<sc-for list="{{item.pts}}" as="p" hint-placeholder-count="2">
+<div style="margin-top: 10px; display: flex; gap: 10px; font-size: 15px; line-height: 1.6; color: #CBD5E1"><span style="color: #7D8CA3; font-family: 'JetBrains Mono', monospace">+</span><span>{{p}}</span></div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+<div class="zone" aria-hidden="true" style="flex: 0 0 340px"></div>
+</div>
+</section>
+
+<!-- ===== 06 PROJECTS ===== -->
+<section id="projects" class="sec" style="max-width: 1240px; margin: 0 auto; padding: 100px 48px">
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end">
+<div id="projhead" class="zone" aria-hidden="true" style="flex: 0 0 340px; height: 240px"></div>
+<div style="flex: 1 1 560px; min-width: 0">
+<div class="rv" style="font: 500 14px 'JetBrains Mono', monospace; color: #7D8CA3">// 06 — projects/</div>
+<h2 class="rv" style="margin: 14px 0 0; font: 800 clamp(32px, 4vw, 52px)/1.1 'JetBrains Mono', monospace; letter-spacing: -0.02em"><span style="color: #C3A6FF">ls</span> <span style="color: #FFB454">-la</span> ./projects</h2>
+<p class="rv" style="margin: 16px 0 0; max-width: 560px; font-size: 17px; line-height: 1.6; color: #A8B4C6">Things I've built and shipped, from LLM tooling to production SaaS.</p>
+</div>
+</div>
+<div class="bento" style="margin-top: 32px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: minmax(250px, auto); gap: 16px">
+<sc-for list="{{projects}}" as="item" hint-placeholder-count="5">
+<div class="rv" id="proj-{{item.id}}" style="grid-column: span {{item.cs}}; grid-row: span {{item.rs}}; min-width: 0; display: flex">
+<article class="card" style="flex: 1; border: 1px solid #1F2835; border-radius: 16px; background: #0F141B; overflow: hidden; display: flex; flex-direction: column; position: relative">
+<div style="height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: #141A23; border-bottom: 1px solid #1F2835; font: 500 13px 'JetBrains Mono', monospace; color: #94A3B8">
+<span style="width: 9px; height: 9px; border-radius: 2px; background: {{item.color}}"></span>{{item.file}}
+<span style="margin-left: auto; color: #4B5A6E">{{item.num}}</span>
+</div>
+<div style="padding: 22px 24px 22px; display: flex; flex-direction: column; gap: 12px; flex: 1">
+<div style="font: 800 {{item.titleSize}} 'JetBrains Mono', monospace; letter-spacing: -0.02em; color: #E2E8F0">{{item.name}}</div>
+<div style="font-size: {{item.descSize}}; line-height: 1.65; color: #CBD5E1">{{item.desc}}</div>
+<div style="font: 600 13px 'JetBrains Mono', monospace; color: #FFB454">{{item.metric}}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px">
+<sc-for list="{{item.stack}}" as="s" hint-placeholder-count="4">
+<span style="font: 500 12px 'JetBrains Mono', monospace; padding: 4px 10px; border-radius: 6px; background: #141A23; color: #94A3B8; border: 1px solid #1F2835">{{s}}</span>
+</sc-for>
+</div>
+<a class="btn" href="{{item.link}}" target="_blank" rel="noopener noreferrer" style="align-self: flex-start; margin-top: 6px; min-height: 44px; padding: 0 18px; border: 1px solid #2A3A48; background: #141A23; color: #E2E8F0; font-size: 13px">{{item.linkLabel}} <span style="color: {{item.color}}">↗</span></a>
+</div>
+</article>
+</div>
+</sc-for>
+</div>
+</section>
+
+<!-- ===== 07 ASK KARAN ===== -->
+<section id="ask" class="sec" style="max-width: 1240px; margin: 0 auto; padding: 100px 48px">
+<div style="display: flex; flex-wrap: wrap-reverse; gap: 40px; align-items: flex-start">
+<div style="flex: 1 1 560px; min-width: 0">
+<div class="rv" style="font: 500 14px 'JetBrains Mono', monospace; color: #7D8CA3">// 07 — ask_karan.py</div>
+<h2 class="rv" style="margin: 14px 0 0; font: 800 clamp(32px, 4vw, 52px)/1.1 'JetBrains Mono', monospace; letter-spacing: -0.02em"><span style="color: #C3A6FF">await</span> karan.<span style="color: #7AB8FF">ask</span>(<span style="color: #A6E3A1">"…"</span>)</h2>
+<p class="rv" style="margin: 18px 0 0; max-width: 620px; font-size: 17px; line-height: 1.65; color: #A8B4C6">A small RAG assistant over my resume and project notes, routed through Triage. Ask it what you'd ask me in a first screen.</p>
+<div class="rv" style="margin-top: 26px; border: 1px solid #1F2835; border-radius: 12px; background: #070A0E; overflow: hidden">
+<div style="height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: #141A23; border-bottom: 1px solid #1F2835">
+<span style="width: 11px; height: 11px; border-radius: 50%; background: #FF6B6B"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #FFB454"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #A6E3A1"></span>
+<span style="margin-left: 10px; font: 500 13px 'JetBrains Mono', monospace; color: #94A3B8">ask_karan.py — rag · triage</span>
+<span style="margin-left: auto; font: 700 11px 'JetBrains Mono', monospace; color: #0A0D12; background: #FFB454; border-radius: 4px; padding: 2px 8px">DEMO</span>
+</div>
+<div style="padding: 20px 22px; min-height: 240px; font: 500 14px/1.75 'JetBrains Mono', monospace">
+<div style="color: #7D8CA3">ask_karan v0.1 · index: resume.pdf, projects/, experience.log · 42 chunks</div>
+<sc-if value="{{chatEmpty}}" hint-placeholder-val="{{ true }}"><div style="margin-top: 10px; color: #4B5A6E">// pick a question below, or type your own</div></sc-if>
+<sc-for list="{{chat}}" as="m" hint-placeholder-count="1">
+<div style="margin-top: 14px"><span style="color: #FFB454">you › </span><span style="color: #E2E8F0">{{m.q}}</span></div>
+<div style="margin-top: 4px; color: #CBD5E1; font-family: Inter, sans-serif; font-size: 15px; line-height: 1.65"><span style="color: #5EEAD4; font-family: 'JetBrains Mono', monospace">karan.ai › </span>{{m.text}}<sc-if value="{{m.typing}}" hint-placeholder-val="{{ false }}"><span class="cur" style="height: .9em"></span></sc-if></div>
+<div style="margin-top: 2px; font-size: 12px; color: #7D8CA3">{{m.meta}}</div>
+</sc-for>
+</div>
+<div style="padding: 0 22px 14px; display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{presets}}" as="pq" hint-placeholder-count="5">
+<button type="button" class="chip" onClick="{{pq.ask}}" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #2A3A48; background: #0F141B; color: #CBD5E1; font: 500 13px 'JetBrains Mono', monospace; cursor: pointer">{{pq.label}}</button>
+</sc-for>
+</div>
+<div style="display: flex; gap: 10px; align-items: center; padding: 14px 22px 18px; border-top: 1px solid #1F2835">
+<label for="askq" style="font: 700 15px 'JetBrains Mono', monospace; color: #FFB454">›</label>
+<input id="askq" type="text" value="{{q}}" onChange="{{onQ}}" onKeyDown="{{onKey}}" placeholder="ask anything about Karan…" aria-label="Ask a question about Karan" style="flex: 1; min-width: 0; height: 44px; border-radius: 8px; border: 1px solid #2A3A48; background: #0A0D12; color: #E2E8F0; padding: 0 14px; font: 14px 'JetBrains Mono', monospace">
+<button type="button" class="btn" onClick="{{send}}" style="border: 0; cursor: pointer; background: #5EEAD4; color: #0A0D12; min-height: 44px">ask ↵</button>
+</div>
+</div>
+</div>
+<div class="zone" aria-hidden="true" style="flex: 0 0 340px"></div>
+</div>
+</section>
+
+<!-- ===== 08 CONTACT ===== -->
+<section id="contact" class="sec" style="max-width: 1240px; margin: 0 auto; padding: 100px 48px 110px">
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<div class="zone" aria-hidden="true" style="flex: 0 0 340px"></div>
+<div style="flex: 1 1 560px; min-width: 0">
+<div class="rv" style="font: 500 14px 'JetBrains Mono', monospace; color: #7D8CA3">// 08 — contact.sh</div>
+<h2 class="rv" style="margin: 14px 0 0; font: 800 clamp(32px, 4vw, 52px)/1.1 'JetBrains Mono', monospace; letter-spacing: -0.02em">Let's build <span style="color: #5EEAD4">something</span>.</h2>
+<div class="rv" style="margin-top: 30px; border: 1px solid #1F2835; border-radius: 12px; background: #070A0E; overflow: hidden">
+<div style="height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: #141A23; border-bottom: 1px solid #1F2835">
+<span style="width: 11px; height: 11px; border-radius: 50%; background: #FF6B6B"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #FFB454"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #A6E3A1"></span>
+<span style="margin-left: 10px; font: 500 13px 'JetBrains Mono', monospace; color: #94A3B8">zsh — karan@seattle</span>
+</div>
+<div style="padding: 22px 24px; font: 500 15px/1.9 'JetBrains Mono', monospace; overflow-x: auto">
+<div><span style="color: #A6E3A1">karan@seattle</span> <span style="color: #7AB8FF">~</span> <span style="color: #C3A6FF">$</span> ./contact.sh</div>
+<div style="color: #94A3B8">Open to full-time SWE roles from May 2027, and happy to talk sooner.</div>
+<div><span style="color: #FFB454; display: inline-block; width: 11ch">email</span><a href="mailto:karansangvi1303@gmail.com">karansangvi1303@gmail.com</a></div>
+<div><span style="color: #FFB454; display: inline-block; width: 11ch">linkedin</span><a href="https://www.linkedin.com/in/karansangvi03" target="_blank" rel="noopener noreferrer">linkedin.com/in/karansangvi03</a></div>
+<div><span style="color: #FFB454; display: inline-block; width: 11ch">github</span><a href="https://github.com/karansangvi" target="_blank" rel="noopener noreferrer">github.com/karansangvi</a></div>
+<div><span style="color: #FFB454; display: inline-block; width: 11ch">location</span><span style="color: #E2E8F0">Seattle, WA</span></div>
+<div><span style="color: #A6E3A1">karan@seattle</span> <span style="color: #7AB8FF">~</span> <span style="color: #C3A6FF">$</span><span class="cur"></span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #1F2835; padding: 34px 24px 44px; text-align: center; font: 500 13px 'JetBrains Mono', monospace; color: #7D8CA3">
+<div><span style="color: #C3A6FF">process</span>.exit(<span style="color: #FFB454">0</span>) <span style="color: #4B5A6E">//</span> © 2026 Karan · designed &amp; built in Seattle</div>
+</footer>
+</main>
+
+<!-- ===== Status bar ===== -->
+<div style="position: fixed; left: 0; right: 0; bottom: 0; height: 26px; z-index: 50; background: #0F3D38; color: #CFFAF3; display: flex; align-items: center; gap: 18px; padding: 0 14px; font: 500 12px 'JetBrains Mono', monospace; white-space: nowrap; overflow: hidden">
+<span style="display: inline-flex; align-items: center; gap: 6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#CFFAF3" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10c0 4-6 3-12 7"/></svg>main</span>
+<span class="sbh" style="display: inline-flex; align-items: center; gap: 6px; color: #CFFAF3"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#CFFAF3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>last push: triage · 2h ago</span>
+<span class="sbh" style="display: inline-flex; align-items: center; gap: 8px">train <span aria-hidden="true" style="position: relative; display: inline-block; width: 110px; height: 16px"><svg width="110" height="16" viewBox="0 0 110 16" style="position: absolute; left: 0; top: 0"><path d="M0 2.0 L5 4.3 L10 5.4 L15 7.8 L20 9.1 L25 9.2 L30 10.9 L35 11.3 L40 11.4 L45 12.5 L50 12.4 L55 12.6 L60 13.3 L65 13.1 L70 13.3 L75 13.7 L80 13.4 L85 13.6 L90 13.7 L95 13.8 L100 13.8 L105 13.8 L110 13.9" fill="none" stroke="#2C6E66" stroke-width="1.5"></path></svg><span style="position: absolute; left: 0; top: 0; height: 16px; overflow: hidden; width: {{lossW}}px"><svg width="110" height="16" viewBox="0 0 110 16" style="display: block"><path d="M0 2.0 L5 4.3 L10 5.4 L15 7.8 L20 9.1 L25 9.2 L30 10.9 L35 11.3 L40 11.4 L45 12.5 L50 12.4 L55 12.6 L60 13.3 L65 13.1 L70 13.3 L75 13.7 L80 13.4 L85 13.6 L90 13.7 L95 13.8 L100 13.8 L105 13.8 L110 13.9" fill="none" stroke="#CFFAF3" stroke-width="1.8"></path></svg></span></span>{{lossLabel}}</span>
+<span>{{statusFile}}</span>
+<span style="margin-left: auto" class="sbh">Ln {{ln}}, Col 1</span>
+<span class="sbh">UTF-8</span>
+<span>{{pctLabel}}</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span class="pulse" style="width: 7px; height: 7px; border-radius: 50%; background: #A6E3A1"></span>open to work</span>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":9200}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this.onScroll = () => {
+      if (this.raf) return;
+      this.raf = requestAnimationFrame(() => { this.raf = 0; this.measure(); });
+    };
+    this.onMouse = (ev) => {
+      const w = window.innerWidth || 1, h = window.innerHeight || 1;
+      this.mx = (ev.clientX / w) * 2 - 1; this.my = (ev.clientY / h) * 2 - 1;
+    };
+    this.onResize = () => { this.onScroll(); this.sizeBg(); };
+    window.addEventListener('scroll', this.onScroll, true);
+    window.addEventListener('resize', this.onResize);
+    window.addEventListener('mousemove', this.onMouse);
+    this.measure();
+    this.t0 = setTimeout(() => this.measure(), 400);
+    try { this.initBg(); } catch (e) { this.bg = null; }
+    this.clock = performance.now();
+    this.loop();
+    this.tryGL();
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this.onScroll, true);
+    window.removeEventListener('resize', this.onResize);
+    window.removeEventListener('mousemove', this.onMouse);
+    if (this.raf) cancelAnimationFrame(this.raf);
+    if (this.raf3) cancelAnimationFrame(this.raf3);
+    clearTimeout(this.t0); clearTimeout(this.glT); clearInterval(this.typeTimer); clearTimeout(this.bT);
+    try { if (this.m3) this.m3.r.dispose();  } catch (e) {}
+  }
+  tryGL() {
+    if (!window.THREE) {
+      this.tries = (this.tries || 0) + 1;
+      if (this.tries < 60) this.glT = setTimeout(() => this.tryGL(), 100); else this.setState({ noGL: true });
+      return;
+    }
+    try { this.initMascot(); } catch (e) { this.m3 = null; this.setState({ noGL: true }); }
+  }
+  measure() {
+    const ids = ['hero', 'about', 'skills', 'education', 'experience', 'projects', 'ask', 'contact'];
+    const H = window.innerHeight || 900;
+    const W = document.documentElement.clientWidth || window.innerWidth || 1440;
+    const tops = ids.map((id) => { const el = document.getElementById(id); return el ? el.getBoundingClientRect().top : 1e9; });
+    const anchor = H * 0.45;
+    let i = 0;
+    for (let k = 0; k < tops.length; k++) { if (tops[k] <= anchor) i = k; }
+    let t = 0;
+    if (i < ids.length - 1) {
+      const span = tops[i + 1] - tops[i];
+      t = span > 0 ? Math.max(0, Math.min(1, (anchor - tops[i]) / span)) : 0;
+    }
+    this.scrollFrac = Math.min(1, (i + t) / 7);
+    this.scrollPx = -(tops[0] - 80);
+    const ab = document.getElementById('about');
+    let bioP = 0;
+    if (ab) { const rr = ab.getBoundingClientRect(); bioP = Math.max(0, Math.min(1, (H * 0.85 - rr.top) / Math.max(1, rr.height * 0.6))); }
+    const s = this.state || {};
+    const hm = document.getElementById('heromob');
+    const heroY = hm && hm.offsetParent ? hm.getBoundingClientRect().top + 150 : null;
+    const ph = document.getElementById('projhead');
+    const projY = ph ? ph.getBoundingClientRect().top + 120 : H * 0.55;
+    if (s.W !== W || s.H !== H || s.i !== i || Math.abs((s.t || 0) - t) > 0.002 || Math.abs((s.bioP || 0) - bioP) > 0.01 || Math.abs((s.projY || 0) - projY) > 1 || Math.abs((s.heroY || 0) - (heroY || 0)) > 1) this.setState({ W, H, i, t, bioP, projY, heroY });
+  }
+
+  /* ---------- 3D coder character ---------- */
+  initMascot() {
+    const T = window.THREE;
+    if (T.ColorManagement) T.ColorManagement.legacyMode = false;
+    const cv = document.getElementById('mascot3d');
+    if (!cv) throw new Error('no canvas');
+    const r = new T.WebGLRenderer({ canvas: cv, alpha: true, antialias: true });
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    r.setSize(300, 300, false);
+    r.outputEncoding = T.sRGBEncoding;
+    r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.2;
+    r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap;
+    const sc = new T.Scene();
+    const cam = new T.PerspectiveCamera(32, 1, 0.1, 100);
+    cam.position.set(0, 3.0, 9.0); cam.lookAt(0, 2.25, 0);
+    sc.add(new T.HemisphereLight(0xcfe3ff, 0x20141c, 0.8));
+    const key = new T.DirectionalLight(0xffffff, 1.3);
+    key.position.set(4, 7, 6); key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
+    Object.assign(key.shadow.camera, { left: -4, right: 4, top: 5, bottom: -2 }); key.shadow.radius = 4; key.shadow.camera.updateProjectionMatrix();
+    sc.add(key);
+    const rim = new T.DirectionalLight(0x5eead4, 2.4); rim.position.set(-5, 4, -5); sc.add(rim);
+    const fill = new T.PointLight(0xffb454, 1.1, 12); fill.position.set(3.5, 2, 3); sc.add(fill);
+    const glow = new T.PointLight(0x5eead4, 0.9, 2.4); glow.position.set(0, 2.4, 0.55); sc.add(glow);
+
+    const root = new T.Group(); sc.add(root);
+    const M = (c, ro, me, extra) => new T.MeshStandardMaterial(Object.assign({ color: c, roughness: ro == null ? 0.6 : ro, metalness: me || 0 }, extra || {}));
+    const add = (g, m, x, y, z, p) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; (p || root).add(o); return o; };
+    const skin = M(0xa06a47, 0.55), hair = M(0x120e0c, 0.85), hood = M(0x141519, 0.7), hoodD = M(0x0b0b0e, 0.22, 0.4), tee = M(0xf1f1ef, 0.8);
+    const amber = M(0xffb454, 0.35, 0.35), dark = M(0x1a2230, 0.8), deskM = M(0x2a3548, 0.6, 0.1), metal = M(0x3a4558, 0.35, 0.6), white = M(0xe2e8f0, 0.4);
+
+    // soft floor shadow
+    const shC = document.createElement('canvas'); shC.width = shC.height = 128;
+    const sx = shC.getContext('2d'); const gr = sx.createRadialGradient(64, 64, 0, 64, 64, 64);
+    gr.addColorStop(0, 'rgba(0,0,0,.6)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); sx.fillStyle = gr; sx.fillRect(0, 0, 128, 128);
+    const sh = new T.Mesh(new T.PlaneGeometry(5.6, 2.4), new T.MeshBasicMaterial({ map: new T.CanvasTexture(shC), transparent: true, depthWrite: false }));
+    sh.rotation.x = -Math.PI / 2; sh.position.set(0, 0.01, -0.1); root.add(sh);
+
+    // gaming chair
+    const chairM = M(0x0e1117, 0.42, 0.15), chairA = M(0x2dd4bf, 0.45, 0.1), chairS = M(0x232a36, 0.5, 0.3);
+    const chair = new T.Group(); chair.position.set(0, 0, -1.12); root.add(chair);
+    const back = add(new T.BoxGeometry(1.7, 2.7, 0.26), chairM, 0, 2.7, 0, chair); back.rotation.x = -0.08;
+    const top = add(new T.BoxGeometry(2.25, 0.7, 0.3), chairM, 0, 4.15, -0.12, chair); top.rotation.x = -0.08;
+    [-1, 1].forEach((sd) => {
+      const w = add(new T.BoxGeometry(0.34, 2.5, 0.46), chairM, sd * 1.0, 2.65, 0.1, chair); w.rotation.set(-0.08, 0, sd * -0.05);
+      const st = add(new T.BoxGeometry(0.08, 2.4, 0.48), chairA, sd * 0.84, 2.65, 0.11, chair); st.rotation.set(-0.08, 0, sd * -0.05);
+      add(new T.BoxGeometry(0.2, 0.36, 0.06), M(0x2dd4bf, 0.5), sd * 0.62, 4.18, 0.05, chair);
+    });
+    const stripe = add(new T.BoxGeometry(0.5, 2.3, 0.04), chairA, 0, 2.7, 0.15, chair); stripe.rotation.x = -0.08;
+    const pillow = add(new T.CapsuleGeometry(0.19, 0.7, 8, 16), M(0xe2e8f0, 0.6), 0, 4.02, 0.26, chair); pillow.rotation.z = Math.PI / 2;
+    add(new T.BoxGeometry(1.7, 0.28, 1.5), chairM, 0, 1.05, 0.6, chair);
+    [-1, 1].forEach((sd) => {
+      add(new T.BoxGeometry(0.22, 0.2, 1.5), chairA, sd * 0.82, 1.24, 0.6, chair);
+      add(new T.BoxGeometry(0.1, 0.55, 0.1), chairS, sd * 1.0, 1.42, 0.55, chair);
+      add(new T.BoxGeometry(0.22, 0.09, 0.75), chairM, sd * 1.0, 1.72, 0.6, chair);
+    });
+    add(new T.CylinderGeometry(0.09, 0.11, 0.85, 16), chairS, 0, 0.5, 0.6, chair);
+    for (let k = 0; k < 5; k++) {
+      const a = k * Math.PI * 2 / 5 + 0.3;
+      const leg = add(new T.BoxGeometry(0.85, 0.08, 0.12), chairS, Math.cos(a) * 0.42, 0.16, 0.6 + Math.sin(a) * 0.42, chair); leg.rotation.y = -a;
+      add(new T.SphereGeometry(0.09, 12, 12), chairM, Math.cos(a) * 0.85, 0.09, 0.6 + Math.sin(a) * 0.85, chair);
+    }
+    // body
+    const body = add(new T.CapsuleGeometry(0.66, 0.8, 8, 20), hood, 0, 1.95, -0.4); body.scale.set(1, 1, 0.78);
+    const neckT = add(new T.TorusGeometry(0.24, 0.06, 10, 28), tee, 0, 2.62, -0.36); neckT.rotation.x = Math.PI / 2 - 0.25;
+    add(new T.BoxGeometry(0.34, 0.62, 0.04), tee, 0, 2.3, 0.1);
+    [-1, 1].forEach((sd) => { const lp = add(new T.BoxGeometry(0.17, 0.78, 0.05), hoodD, sd * 0.2, 2.3, 0.13); lp.rotation.z = sd * 0.32; });
+    add(new T.CylinderGeometry(0.18, 0.2, 0.35, 16), skin, 0, 2.78, -0.38);
+    // head
+    const head = new T.Group(); head.position.set(0, 3.34, -0.3); root.add(head);
+    add(new T.SphereGeometry(0.66, 40, 40), skin, 0, 0, 0, head);
+    // short natural hair: cap over the top, coverage at the back, a soft messy fringe and sideburns
+    const hairM = M(0x120e0c, 0.9);
+    const cap = add(new T.SphereGeometry(0.695, 48, 32, 0, Math.PI * 2, 0, Math.PI * 0.4), hairM, 0, 0.02, -0.02, head); cap.rotation.x = -0.32;
+    add(new T.SphereGeometry(0.685, 40, 24, Math.PI, Math.PI, Math.PI * 0.22, Math.PI * 0.42), hairM, 0, 0, 0, head);
+    const sweep = add(new T.SphereGeometry(0.42, 40, 28), hairM, 0.06, 0.4, 0.3, head); sweep.scale.set(1.5, 0.46, 0.95); sweep.rotation.set(-0.42, 0, -0.14);
+    const side = add(new T.SphereGeometry(0.3, 32, 24), hairM, -0.3, 0.38, 0.3, head); side.scale.set(1.0, 0.5, 0.9); side.rotation.set(-0.4, 0, 0.35);
+    const crown = add(new T.SphereGeometry(0.5, 40, 28), hairM, 0, 0.52, 0.05, head); crown.scale.set(1.32, 0.56, 1.25);
+    [[-0.25, 0.7, 0.18, 0.2], [0.05, 0.74, 0.22, 0.22], [0.3, 0.68, 0.12, 0.19], [-0.05, 0.72, -0.12, 0.21], [0.22, 0.64, 0.34, 0.16]].forEach(([x, y, z, r], k) => {
+      const tf = add(new T.SphereGeometry(r, 20, 16), hairM, x, y, z, head); tf.scale.set(1.15, 0.55, 1.05); tf.rotation.set(-0.3, k * 0.6, (k - 2) * 0.12);
+    });
+    [-1, 1].forEach((sd) => { const sb = add(new T.BoxGeometry(0.07, 0.22, 0.12), hairM, sd * 0.6, 0.06, 0.2, head); sb.rotation.y = sd * 0.35; });
+    add(new T.SphereGeometry(0.13, 16, 16), skin, -0.65, -0.02, 0, head); add(new T.SphereGeometry(0.13, 16, 16), skin, 0.65, -0.02, 0, head);
+    const eyeM = M(0x120d0b, 0.3);
+    const eyes = [-0.23, 0.23].map((x) => add(new T.SphereGeometry(0.075, 16, 16), eyeM, x, 0.0, 0.61, head));
+    const gM = M(0x3d424b, 0.3, 0.85);
+    const glasses = new T.Group(); head.add(glasses);
+    [-0.23, 0.23].forEach((x) => { const fr = add(new T.TorusGeometry(0.175, 0.015, 8, 8), gM, x, 0.0, 0.66, glasses); fr.rotation.z = Math.PI / 8; });
+    add(new T.BoxGeometry(0.12, 0.025, 0.025), gM, 0, 0.03, 0.67, glasses);
+    [-0.41, 0.41].forEach((x) => add(new T.BoxGeometry(0.025, 0.025, 0.55), gM, x, 0.02, 0.38, glasses));
+    const lensM = new T.MeshBasicMaterial({ color: 0x9fe8de, transparent: true, opacity: 0.1, depthWrite: false });
+    [-0.23, 0.23].forEach((x) => { const l = new T.Mesh(new T.CircleGeometry(0.165, 8), lensM); l.position.set(x, 0, 0.665); glasses.add(l); });
+    const mo = add(new T.TorusGeometry(0.1, 0.018, 8, 20, Math.PI), M(0x6b3a2a, 0.6), 0, -0.29, 0.6, head); mo.rotation.z = Math.PI;
+    const stubM = new T.MeshStandardMaterial({ color: 0x1a1210, roughness: 1, transparent: true, opacity: 0.14, depthWrite: false });
+    const stub = new T.Mesh(new T.SphereGeometry(0.664, 40, 24, Math.PI * 0.12, Math.PI * 0.76, Math.PI * 0.66, Math.PI * 0.24), stubM); head.add(stub);
+    const must = new T.Mesh(new T.CapsuleGeometry(0.032, 0.18, 6, 12), new T.MeshStandardMaterial({ color: 0x120c0a, roughness: 1, transparent: true, opacity: 0.6 }));
+    must.rotation.z = Math.PI / 2; must.position.set(0, -0.215, 0.64); head.add(must);
+    add(new T.TorusGeometry(0.74, 0.065, 14, 40, Math.PI), amber, 0, 0.02, -0.02, head);
+    const ledM = new T.MeshBasicMaterial({ color: 0x5eead4 });
+    [-1, 1].forEach((s) => {
+      const c = add(new T.CylinderGeometry(0.24, 0.24, 0.18, 28), amber, s * 0.74, 0, 0, head); c.rotation.z = Math.PI / 2;
+      const cu = add(new T.CylinderGeometry(0.19, 0.19, 0.08, 24), dark, s * 0.64, 0, 0, head); cu.rotation.z = Math.PI / 2;
+      const led = add(new T.CylinderGeometry(0.06, 0.06, 0.02, 16), ledM, s * 0.84, 0, 0, head); led.rotation.z = Math.PI / 2;
+    });
+    // arms with hands and fingers
+    const arms = [-1, 1].map((sd) => {
+      const g = new T.Group(); g.position.set(sd * 0.74, 2.5, -0.4); root.add(g);
+      add(new T.CapsuleGeometry(0.17, 0.75, 8, 16), hood, 0, -0.5, 0, g);
+      const hand = new T.Group(); hand.position.set(0, -1.05, 0); g.add(hand);
+      add(new T.SphereGeometry(0.16, 20, 20), skin, 0, 0, 0, hand);
+      const fingers = [0, 1, 2, 3].map((k) => add(new T.CapsuleGeometry(0.035, 0.1, 4, 8), skin, (k - 1.5) * 0.07, -0.13, 0.07, hand));
+      g.userData = { s: sd, fingers }; return g;
+    });
+    // desk
+    add(new T.BoxGeometry(4.0, 0.16, 1.9), deskM, 0, 1.62, 0.55);
+    [[-1.8, -0.25], [1.8, -0.25], [-1.8, 1.35], [1.8, 1.35]].forEach(([x, z]) => add(new T.BoxGeometry(0.12, 1.54, 0.12), metal, x, 0.77, z));
+    // mechanical keyboard (keys light up as he types)
+    const kb = new T.Group(); kb.position.set(0, 1.73, 0.36); root.add(kb);
+    add(new T.BoxGeometry(1.32, 0.06, 0.44), M(0x1a2230, 0.5, 0.3), 0, 0, 0, kb);
+    const keys = [];
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 11; c++) {
+      const km = M(0x2f3a4c, 0.5, 0.1, { emissive: 0x5eead4, emissiveIntensity: 0 });
+      add(new T.BoxGeometry(0.085, 0.045, 0.085), km, -0.5 + c * 0.1, 0.05, -0.12 + r * 0.11, kb); keys.push(km);
+    }
+    add(new T.BoxGeometry(0.5, 0.045, 0.08), M(0x3a4558, 0.5, 0.1), 0, 0.05, 0.19, kb);
+    // proper monitor right in front of him (you see its back; its light spills onto him)
+    this.codeCv = document.createElement('canvas'); this.codeCv.width = 512; this.codeCv.height = 300;
+    this.codeTex = new T.CanvasTexture(this.codeCv); this.codeTex.encoding = T.sRGBEncoding;
+    const mon = new T.Group(); mon.position.set(0, 1.71, 0.92); root.add(mon);
+    add(new T.BoxGeometry(0.62, 0.04, 0.36), metal, 0, 0.02, 0, mon);
+    add(new T.BoxGeometry(0.09, 0.42, 0.09), metal, 0, 0.24, 0.04, mon);
+    const scr = new T.Group(); scr.position.set(0, 0.62, 0); scr.rotation.x = 0.06; mon.add(scr);
+    add(new T.BoxGeometry(1.5, 0.84, 0.06), M(0x0e1117, 0.35, 0.4), 0, 0, 0, scr);
+    add(new T.BoxGeometry(0.9, 0.5, 0.06), M(0x161b24, 0.4, 0.4), 0, 0, 0.05, scr);
+    const halo = new T.Mesh(new T.PlaneGeometry(1.62, 0.96), new T.MeshBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.18, depthWrite: false }));
+    halo.position.set(0, 0, -0.035); scr.add(halo);
+    const screenFace = new T.Mesh(new T.PlaneGeometry(1.42, 0.78), new T.MeshBasicMaterial({ map: this.codeTex, toneMapped: false }));
+    screenFace.position.set(0, 0, -0.032); screenFace.rotation.y = Math.PI; scr.add(screenFace);
+    const lgC = document.createElement('canvas'); lgC.width = 256; lgC.height = 128;
+    const lx = lgC.getContext('2d'); lx.font = '800 72px monospace'; lx.textAlign = 'center'; lx.textBaseline = 'middle';
+    lx.shadowColor = '#5EEAD4'; lx.shadowBlur = 18; lx.fillStyle = '#5EEAD4'; lx.fillText('</>', 128, 66);
+    const lgT = new T.CanvasTexture(lgC); lgT.encoding = T.sRGBEncoding;
+    const logo = new T.Mesh(new T.PlaneGeometry(0.44, 0.22), new T.MeshBasicMaterial({ map: lgT, transparent: true, toneMapped: false }));
+    logo.position.set(0, 0, 0.082); scr.add(logo);
+    const edge = new T.Mesh(new T.BoxGeometry(1.3, 0.015, 0.015), new T.MeshBasicMaterial({ color: 0x5eead4 })); edge.position.set(0, -0.43, 0.03); scr.add(edge);
+    // mug + steam
+    add(new T.CylinderGeometry(0.16, 0.14, 0.32, 24), white, 1.6, 1.86, 0.6);
+    add(new T.TorusGeometry(0.09, 0.03, 10, 20), white, 1.78, 1.86, 0.6);
+    const cof = add(new T.CircleGeometry(0.145, 24), M(0x3b2414, 0.4), 1.6, 2.021, 0.6); cof.rotation.x = -Math.PI / 2;
+    const steam = [0, 1, 2].map((k) => { const m = new T.Mesh(new T.SphereGeometry(0.06, 10, 10), new T.MeshBasicMaterial({ color: 0xcbd5e1, transparent: true, opacity: 0.5, depthWrite: false })); m.position.set(1.6, 2.1, 0.6); m.userData.o = k / 3; root.add(m); return m; });
+    // plant
+    add(new T.CylinderGeometry(0.2, 0.15, 0.32, 20), M(0xc2603f, 0.8), 1.85, 1.86, -0.05);
+    const leafM = M(0x4ade80, 0.7, 0, { flatShading: true });
+    add(new T.IcosahedronGeometry(0.3, 0), leafM, 1.85, 2.22, -0.05);
+    add(new T.IcosahedronGeometry(0.2, 0), leafM, 1.68, 2.42, 0.02);
+    this.m3 = { r, sc, cam, root, head, eyes, arms, steam, keys, glasses, mouth: mo, body, halo };
+    this.drawCode(this.codeCv, 0, false);
+  }
+  drawCode(cv, t, holo) {
+    const x = cv.getContext('2d'); const w = cv.width, h = cv.height;
+    x.clearRect(0, 0, w, h); const H2 = cv.height;
+    const rr = (px, py, pw, ph, rad) => { x.beginPath(); x.moveTo(px + rad, py); x.arcTo(px + pw, py, px + pw, py + ph, rad); x.arcTo(px + pw, py + ph, px, py + ph, rad); x.arcTo(px, py + ph, px, py, rad); x.arcTo(px, py, px + pw, py, rad); x.closePath(); };
+    rr(4, 4, w - 8, h - 8, 22); x.fillStyle = holo ? 'rgba(8,30,34,0.42)' : '#0b1018'; x.fill();
+    if (holo) { x.lineWidth = 5; x.strokeStyle = '#5EEAD4'; x.shadowColor = '#5EEAD4'; x.shadowBlur = 16; x.stroke(); x.shadowBlur = 0; }
+    ['#FF6B6B', '#FFB454', '#A6E3A1'].forEach((c, k) => { x.fillStyle = c; x.beginPath(); x.arc(34 + k * 22, 30, 7, 0, 7); x.fill(); });
+    x.font = '600 18px monospace'; x.fillStyle = '#7D8CA3'; x.fillText('portfolio.tsx', 112, 36);
+    const L = [[0, [[70, '#C3A6FF'], [96, '#7AB8FF'], [26, '#E2E8F0']]], [1, [[60, '#7AB8FF'], [130, '#A6E3A1']]], [1, [[84, '#7AB8FF'], [64, '#FFB454'], [36, '#E2E8F0']]], [2, [[104, '#C3A6FF'], [92, '#A6E3A1']]], [2, [[72, '#7AB8FF'], [116, '#FFB454']]], [1, [[40, '#E2E8F0']]], [1, [[96, '#C3A6FF'], [70, '#7AB8FF']]], [0, [[30, '#E2E8F0']]]];
+    let total = 0; L.forEach((l) => l[1].forEach((sg) => { total += sg[0] + 10; }));
+    let prog = (t * 300) % (total + 500);
+    let cx = 0, cy = 0;
+    L.forEach((l, li) => {
+      const y = 62 + li * 28; let px = 70 + l[0] * 34;
+      x.fillStyle = '#3A4558'; x.font = '500 16px monospace'; x.fillText(String(li + 1), 26, y + 12);
+      l[1].forEach((sg) => {
+        if (prog <= 0) return;
+        const wd = Math.min(sg[0], prog); prog -= sg[0] + 10;
+        x.fillStyle = sg[1]; rr(px, y, Math.max(wd, 4), 14, 7); x.fill();
+        cx = px + wd + 6; cy = y; px += sg[0] + 10;
+      });
+    });
+    if (Math.floor(t * 2.2) % 2 === 0) { x.fillStyle = '#5EEAD4'; x.fillRect(cx, cy - 3, 9, 20); }
+  }
+
+  /* ---------- code-editor background ---------- */
+  initBg() {
+    const cv = document.getElementById('bg3d');
+    if (!cv) return;
+    const C = { k: '#C3A6FF', f: '#7AB8FF', s: '#A6E3A1', n: '#FFB454', p: '#E2E8F0', c: '#7D8CA3', t: '#5EEAD4' };
+    const src = [
+      [[0, 'c', '// karan.dev — portfolio.tsx']],
+      [[0, 'k', 'import '], [0, 'p', '{ useState, useEffect } '], [0, 'k', 'from '], [0, 's', "'react'"], [0, 'p', ';']],
+      [[0, 'k', 'import '], [0, 'p', '{ motion } '], [0, 'k', 'from '], [0, 's', "'framer-motion'"], [0, 'p', ';']],
+      [],
+      [[0, 'k', 'type '], [0, 't', 'Engineer '], [0, 'p', '= {']],
+      [[1, 'f', 'name'], [1, 'p', ': '], [1, 't', 'string'], [1, 'p', ';']],
+      [[1, 'f', 'stack'], [1, 'p', ': '], [1, 't', 'string'], [1, 'p', '[];']],
+      [[1, 'f', 'shipping'], [1, 'p', ': '], [1, 't', 'boolean'], [1, 'p', ';']],
+      [[0, 'p', '};']],
+      [],
+      [[0, 'k', 'const '], [0, 'f', 'karan'], [0, 'p', ': '], [0, 't', 'Engineer '], [0, 'p', '= {']],
+      [[1, 'f', 'name'], [1, 'p', ': '], [1, 's', "'Karan'"], [1, 'p', ',']],
+      [[1, 'f', 'stack'], [1, 'p', ': ['], [1, 's', "'React'"], [1, 'p', ', '], [1, 's', "'Node'"], [1, 'p', ', '], [1, 's', "'Python'"], [1, 'p', ', '], [1, 's', "'Kotlin'"], [1, 'p', '],']],
+      [[1, 'f', 'shipping'], [1, 'p', ': '], [1, 'n', 'true'], [1, 'p', ',']],
+      [[0, 'p', '};']],
+      [],
+      [[0, 'k', 'export default function '], [0, 'f', 'Portfolio'], [0, 'p', '() {']],
+      [[1, 'k', 'const '], [1, 'p', '[section, setSection] = '], [1, 'f', 'useState'], [1, 'p', '('], [1, 's', "'hero'"], [1, 'p', ');']],
+      [],
+      [[1, 'f', 'useEffect'], [1, 'p', '(() => {']],
+      [[2, 'k', 'const '], [2, 'p', 'io = '], [2, 'k', 'new '], [2, 'f', 'IntersectionObserver'], [2, 'p', '(onEnter);']],
+      [[2, 'p', 'sections.'], [2, 'f', 'forEach'], [2, 'p', '((s) => io.'], [2, 'f', 'observe'], [2, 'p', '(s));']],
+      [[2, 'k', 'return '], [2, 'p', '() => io.'], [2, 'f', 'disconnect'], [2, 'p', '();']],
+      [[1, 'p', '}, []);']],
+      [],
+      [[1, 'k', 'return '], [1, 'p', '(']],
+      [[2, 'p', '<'], [2, 't', 'Editor '], [2, 'f', 'theme'], [2, 'p', '='], [2, 's', '"dark"'], [2, 'p', '>']],
+      [[3, 'p', '<'], [3, 't', 'Hero '], [3, 'f', 'title'], [3, 'p', '='], [3, 's', '"Hi, I\'m Karan"'], [3, 'p', ' />']],
+      [[3, 'p', '<'], [3, 't', 'About '], [3, 'p', '/>']],
+      [[3, 'p', '<'], [3, 't', 'Skills '], [3, 'f', 'data'], [3, 'p', '={karan.stack} />']],
+      [[3, 'p', '<'], [3, 't', 'Experience '], [3, 'p', '/>']],
+      [[3, 'p', '<'], [3, 't', 'Projects '], [3, 'f', 'featured'], [3, 'p', '={'], [3, 'n', '5'], [3, 'p', '} />']],
+      [[3, 'p', '<'], [3, 't', 'Education '], [3, 'p', '/>']],
+      [[3, 'p', '<'], [3, 't', 'Contact '], [3, 'f', 'open'], [3, 'p', '={'], [3, 'n', 'true'], [3, 'p', '} />']],
+      [[2, 'p', '</'], [2, 't', 'Editor'], [2, 'p', '>']],
+      [[1, 'p', ');']],
+      [[0, 'p', '}']],
+      [],
+      [[0, 'c', '// TODO: ship it 🚀'.replace(' 🚀', '')]],
+      [[0, 'k', 'async function '], [0, 'f', 'deploy'], [0, 'p', '() {']],
+      [[1, 'k', 'await '], [1, 'f', 'build'], [1, 'p', '({ '], [1, 'f', 'minify'], [1, 'p', ': '], [1, 'n', 'true'], [1, 'p', ' });']],
+      [[1, 'k', 'await '], [1, 'f', 'test'], [1, 'p', '();']],
+      [[1, 'k', 'return '], [1, 's', "'shipped to prod'"], [1, 'p', ';']],
+      [[0, 'p', '}']],
+      []
+    ];
+    this.bg = { cv, ctx: cv.getContext('2d'), C, src, last: -1 };
+    this.sizeBg();
+  }
+  sizeBg() {
+    if (!this.bg) return;
+    const w = window.innerWidth || 1440, h = window.innerHeight || 900, d = Math.min(window.devicePixelRatio || 1, 2);
+    this.bg.cv.width = Math.round(w * d); this.bg.cv.height = Math.round(h * d);
+    this.bg.w = w; this.bg.h = h; this.bg.d = d; this.bg.last = -1;
+  }
+  drawBg(t) {
+    const b = this.bg; if (!b) return;
+    const blink = Math.floor(t * 2) % 2;
+    const sp = this.scrollPx || 0;
+    const key = Math.round(sp) + ':' + blink + ':' + b.w;
+    if (key === b.last) return; b.last = key;
+    const x = b.ctx, w = b.w, h = b.h, LH = 26, CH = 8.4;
+    x.setTransform(b.d, 0, 0, b.d, 0, 0);
+    x.fillStyle = '#0A0D12'; x.fillRect(0, 0, w, h);
+    const mob = w < 1000;
+    const gx = mob ? 0 : 52, codeX = gx + 64, mmW = mob ? 0 : 70;
+    const off = sp * 0.55;
+    const first = Math.floor(off / LH), dy = -(off % LH);
+    const act = Math.floor((off + h * 0.45) / LH);
+    const fade = mob ? 0 : Math.max(0.12, 1 - Math.max(0, sp - 250) / 650);
+    // gutter
+    if (!mob) { x.fillStyle = '#0C1016'; x.fillRect(gx, 0, 56, h); x.fillStyle = '#141B24'; x.fillRect(gx + 56, 0, 1, h); }
+    // ruler at column 100
+    x.fillStyle = '#111821'; x.fillRect(codeX + 100 * CH, 0, 1, h);
+    // active line band
+    const ay = dy + (act - first) * LH;
+    x.globalAlpha = 0.4 + 0.6 * fade; x.fillStyle = 'rgba(94,234,212,0.035)'; x.fillRect(gx, ay, w - gx - mmW, LH);
+    x.fillStyle = 'rgba(94,234,212,0.10)'; x.fillRect(gx, ay, w - gx - mmW, 1); x.fillRect(gx, ay + LH - 1, w - gx - mmW, 1); x.globalAlpha = 1;
+    x.font = '500 13px "JetBrains Mono", monospace'; x.textBaseline = 'middle';
+    const n = b.src.length;
+    for (let r = 0; r <= Math.ceil(h / LH) + 1; r++) {
+      const ln = first + r, y = dy + r * LH, line = b.src[((ln % n) + n) % n];
+      if (!mob) { x.textAlign = 'right'; x.fillStyle = ln === act ? '#5EEAD4' : '#2A3442'; x.fillText(String(ln + 1), gx + 46, y + LH / 2); }
+      x.textAlign = 'left';
+      const ind = line.length ? line[0][0] : 0;
+      for (let g = 0; g < (mob ? 0 : ind); g++) { x.fillStyle = '#131A23'; x.fillRect(codeX + g * 4 * CH + 3, y, 1, LH); }
+      let cx = codeX + ind * 4 * CH;
+      x.globalAlpha = (ln === act ? 0.22 : 0.09) * fade;
+      line.forEach((sg) => { x.fillStyle = b.C[sg[1]]; x.fillText(sg[2], cx, y + LH / 2); cx += sg[2].length * CH; });
+      x.globalAlpha = 1;
+      if (ln === act && blink && fade > 0.5) { x.fillStyle = '#5EEAD4'; x.fillRect(cx + 2, y + 5, 2, LH - 10); }
+    }
+    // minimap
+    if (mmW) {
+      const mx0 = w - mmW;
+      x.fillStyle = '#0C1016'; x.fillRect(mx0, 0, mmW, h); x.fillStyle = '#141B24'; x.fillRect(mx0, 0, 1, h);
+      const rows = Math.floor(h / 4);
+      for (let r = 0; r < rows; r++) {
+        const line = b.src[r % n]; let px = mx0 + 10 + (line.length ? line[0][0] * 4 : 0);
+        line.forEach((sg) => { const len = Math.min(sg[2].length * 1.1, mx0 + mmW - 8 - px); if (len > 0) { x.globalAlpha = 0.45; x.fillStyle = b.C[sg[1]]; x.fillRect(px, r * 4 + 1, len, 2); px += len + 1; } });
+      }
+      x.globalAlpha = 1;
+      const vh = Math.max(60, h * 0.14), vy = (this.scrollFrac || 0) * (h - vh - 26) + 80 * (1 - (this.scrollFrac || 0));
+      x.fillStyle = 'rgba(226,232,240,0.07)'; x.fillRect(mx0 + 1, vy, mmW - 1, vh);
+      x.fillStyle = 'rgba(94,234,212,0.5)'; x.fillRect(mx0 + 1, vy, 2, vh);
+    }
+  }
+
+  loop() {
+    this.raf3 = requestAnimationFrame(() => this.loop());
+    const t = (performance.now() - this.clock) / 1000;
+    const mx = this.mx || 0, my = this.my || 0;
+    if (this.m3) {
+      const m = this.m3;
+      const tilt = (this.tiltDeg || 0) * Math.PI / 180;
+      m.root.rotation.y = (this.faceY || -0.4) + Math.sin(t * 0.45) * 0.22 + mx * 0.22 + tilt * 2.2;
+      m.root.rotation.x = my * 0.05;
+      const ph = t % 16;
+      const sm = (a0, b0, v) => { const k = Math.max(0, Math.min(1, (v - a0) / (b0 - a0))); return k * k * (3 - 2 * k); };
+      const win = (a0, b0, rr) => sm(a0, a0 + rr, ph) * (1 - sm(b0 - rr, b0, ph));
+      const wLook = win(10, 15.6, 0.5), wGl = win(11.8, 13.4, 0.4), wSt = win(13.4, 15.5, 0.45);
+      const wType = 1 - win(10, 15.6, 0.35);
+      m.arms.forEach((g, k) => {
+        const sd = g.userData.s;
+        const tap = (Math.sin(t * 19 + k * 2.1) * 0.06 + Math.sin(t * 31 + k) * 0.03) * wType;
+        let rx = -0.85 + tap, rz = -sd * 0.13;
+        rx = rx * (1 - wSt) + -3.05 * wSt; rz = rz * (1 - wSt) + sd * 0.32 * wSt;
+        if (sd === 1) { rx = rx * (1 - wGl) + -2.25 * wGl; rz = rz * (1 - wGl) + -0.36 * wGl; }
+        g.rotation.x = rx; g.rotation.z = rz;
+        g.userData.fingers.forEach((f, fi) => { f.position.y = -0.13 + Math.max(0, Math.sin(t * 24 + fi * 1.7 + k * 3)) * 0.045 * wType; });
+      });
+      m.head.rotation.y = (Math.sin(t * 0.6) * 0.08) * (1 - wLook) + Math.sin(t * 0.9) * 0.06 * wLook;
+      m.head.rotation.x = (0.1 + Math.sin(t * 4.2) * 0.025) * (1 - wLook) - 0.22 * wSt;
+      m.glasses.position.y = 0.04 * wGl;
+      m.mouth.scale.set(1 + 0.35 * wLook, 1 + 0.6 * wLook, 1);
+      m.body.rotation.x = -0.08 * wSt;
+      if (wType > 0.6 && Math.random() < 0.5) m.keys[(Math.random() * m.keys.length) | 0].emissiveIntensity = 1.5;
+      m.keys.forEach((km) => { km.emissiveIntensity *= 0.86; });
+      const bl = (t % 4.2) < 0.12; m.eyes.forEach((e) => { e.scale.y = bl ? 0.12 : 1; });
+      m.halo.material.opacity = 0.14 + Math.sin(t * 3) * 0.04;
+      m.steam.forEach((s) => { const p = (t * 0.5 + s.userData.o) % 1; s.position.y = 2.1 + p * 0.7; s.position.x = 1.6 + Math.sin(p * 6 + s.userData.o * 5) * 0.06; s.material.opacity = 0.5 * (1 - p); s.scale.setScalar(0.6 + p * 1.2); });
+      if (t - (this.lastTex || 0) > 0.09) { this.lastTex = t; this.drawCode(this.codeCv, t, false); this.codeTex.needsUpdate = true; }
+      m.r.render(m.sc, m.cam);
+    }
+    if (this.bg) this.drawBg(t);
+  }
+
+  answerFor(q) {
+    const t = q.toLowerCase();
+    const A = {
+      llm: ["Karan's main LLM project is Triage (gettriage.dev), an OpenAI-compatible LLM router. It sends each request to the cheapest model that can answer it well, keeping 99% of the strongest model's quality at lower cost, and apps switch to it with two lines of code. It's built with Python, FastAPI, scikit-learn, ONNX Runtime and MiniLM embeddings, with a React and TypeScript front end.", 'projects/triage.md, skills.json'],
+      open: ["Yes. Karan finishes his M.S. in Computer Science at Northeastern (Seattle) in May 2027 and is looking for full-time software engineering roles from then. He's open to earlier offers too.", 'resume.pdf'],
+      skills: ["His strongest languages are Python and Kotlin, and he also works in Java, JavaScript/TypeScript and SQL. He builds with React, Node.js, FastAPI and React Native, and on the AI side with scikit-learn, Sentence-Transformers, RAG, embeddings and the OpenAI and Anthropic APIs.", 'skills.json'],
+      leet: ["LeetRadar is an ML-powered LeetCode interview-prep tool. It predicts patterns (0.840 macro AUC-ROC), difficulty and company tags across 2,932 problems and 217 companies, recommends similar problems with MiniLM embeddings and cosine similarity (59.6% top-10 hit rate, 37x random), and uses the Gemini 2.5 API to explain why each pattern fits. It also surfaced 171 mislabeled problems. Live at leetradar.netlify.app.", 'projects/leetradar.md'],
+      work: ["He was a Graduate Teaching Assistant at Northeastern (CS 5610 Web Development and CS 4520 Mobile App Development). Before that he interned at nStore Retech, building a Kotlin and WebSockets device-management system that remotely controls 100+ ATMs for Hitachi Payment Services, freelanced at NextGen Solutions shipping 10+ web and Android apps, and worked as a ReactJS developer at Exampil Solutions.", 'experience.log'],
+      edu: ["He's doing an M.S. in Computer Science at Northeastern University in Seattle (3.8 GPA, graduating May 2027). Before that he earned a B.Tech in Computer Engineering from KJ Somaiya School of Engineering in Mumbai (8.5/10 CGPA), and a Diploma in Computer Engineering from Shri Bhagubhai Mafatlal Polytechnic (92%).", 'education.yml'],
+      asset: ["AssetADD is a production B2B SaaS asset-management platform Karan built for a client serving Indian businesses. It handles bulk Excel uploads with multi-phase validation and duplicate detection, GST-compliant invoicing (CGST/SGST/IGST), renewals, two-factor authentication and trusted-device sessions, plus real-time SSE notifications and a multi-company superadmin dashboard. Stack: React/Vite on Vercel, Node.js/Express on Render, Firebase/Firestore and Resend. Live at assetadd.com.", 'projects/assetadd.md'],
+      atlas: ["CodeAtlas is a GitHub analytics dashboard Karan built. It maps a project with interactive architecture graphs, file structures and dependency maps, and analyzes repository activity with commit heatmaps, contributor stats, lines added/removed, code churn, commit streaks and pull-request insights. Stack: React, Node.js/Express, PostgreSQL, Firebase and the GitHub API.", 'projects/codeatlas.md'],
+      mood: ["Moodify is an AI music companion Karan built. With one click it reads your facial expression in real time using TensorFlow and face-api.js, classifies it into one of seven moods (angry, disgusted, fearful, happy, neutral, sad, surprised), and generates a matching Spotify playlist. It also learns from your listening habits to refine recommendations over time. Stack: React, Tailwind CSS, Node.js, the Spotify API and OAuth.", 'projects/moodify.md'],
+      sort: ["Sortitude is a Chrome extension Karan built as his final-year degree project to tame overflowing Gmail inboxes. With one click it sorts emails into 10 folders (Advertisements, Banking, Due/Pending, Education, Networking, Newsletters, Notifications, Subscriptions, Work and Unimportant), and it writes a clear two-line summary of each email using Hugging Face deep-learning models. Stack: Python, React, Node.js/Express, MySQL and Sequelize.", 'projects/sortitude.md'],
+      contact: ["You can reach Karan at karansangvi1303@gmail.com, on LinkedIn at linkedin.com/in/karansangvi03, or see his code at github.com/karansangvi. He's based in Seattle and open to full-time software engineering roles from May 2027.", 'contact.sh'],
+      none: ["I couldn't find that in Karan's notes. Try asking about his projects, skills or experience, or email him at karansangvi1303@gmail.com.", 'no match']
+    };
+    const has = (ws) => ws.some((w) => t.indexOf(w) >= 0);
+    let k = 'none';
+    if (has(['contact', 'email', 'reach', 'linkedin', 'get in touch', 'resume'])) k = 'contact';
+    else if (has(['leetradar', 'leetcode', 'auc'])) k = 'leet';
+    else if (has(['assetadd', 'asset', 'saas', 'client project'])) k = 'asset';
+    else if (has(['codeatlas', 'atlas', 'github analytics', 'heatmap'])) k = 'atlas';
+    else if (has(['moodify', 'mood', 'music', 'spotify', 'emotion'])) k = 'mood';
+    else if (has(['sortitude', 'gmail', 'inbox', 'chrome extension'])) k = 'sort';
+    else if (has(['llm', 'gpt', 'triage', 'rag', 'agent', ' ai', 'ai ', 'genai'])) k = 'llm';
+    else if (has(['open', 'hire', 'hiring', 'available', 'job', 'role', 'graduat'])) k = 'open';
+    else if (has(['skill', 'language', 'stack', 'tech', 'strong', 'python', 'react'])) k = 'skills';
+    else if (has(['intern', 'work', 'experience', 'hitachi', 'freelanc', 'job', 'company'])) k = 'work';
+    else if (has(['school', 'degree', 'educat', 'gpa', 'university', 'study', 'northeastern'])) k = 'edu';
+    return { a: A[k][0], meta: k === 'none' ? '↳ no relevant chunks · demo response' : '↳ retrieved from ' + A[k][1] + ' · routed via Triage · demo response' };
+  }
+  ask(q) {
+    q = (q || '').trim(); if (!q) return;
+    const r = this.answerFor(q);
+    const chat = ((this.state && this.state.chat) || []).concat([{ q, a: r.a, meta: r.meta }]).slice(-2);
+    this.setState({ chat, typed: 0, q: '' });
+    clearInterval(this.typeTimer);
+    this.typeTimer = setInterval(() => {
+      const st = this.state || {}; const last = (st.chat || [])[(st.chat || []).length - 1];
+      if (!last || (st.typed || 0) >= last.a.length) { clearInterval(this.typeTimer); return; }
+      this.setState({ typed: (st.typed || 0) + 3 });
+    }, 18);
+  }
+  go(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (((this.state || {}).W || 1440) < 1000) this.setState({ panel: null });
+  }
+  setPanel(p) {
+    const cur = (this.state || {}).panel;
+    this.setState({ panel: cur === p ? null : p });
+    if (p === 'search' && cur !== p) setTimeout(() => { const q = document.getElementById('cmdq'); if (q) q.focus(); }, 60);
+  }
+  renderVals() {
+    const s = this.state || {};
+    const W = s.W || 1440, H = s.H || 900, i = s.i || 0, t = s.t || 0;
+    const mob = W < 1000;
+    const cx = mob ? W / 2 : 52 + (W - 52) / 2;
+    const off = Math.min((W - 52 - 96) / 2 - 170, 450);
+    const sides = [1, -1, 1, -1, 1, -1, 1, -1];
+    const wp = (k) => {
+      if (mob && k === 0) return { x: W / 2, y: s.heroY == null ? H * 0.75 : s.heroY, s: Math.min(0.85, (W - 40) / 300) };
+      if (mob) return { x: W - 54, y: H - 96, s: 0.32 };
+      if (k === 0) return { x: cx + off, y: Math.max(H * 0.5 + 50, 470), s: 1.3 };
+      if (k === 5) return { x: cx - off, y: s.projY == null ? H * 0.3 : s.projY, s: 0.66 };
+      return { x: cx + sides[k] * off, y: H * 0.55 + 30, s: 0.74 };
+    };
+    let e = Math.max(0, Math.min(1, (t - 0.55) / 0.4));
+    e = e * e * (3 - 2 * e);
+    const j = Math.min(i + 1, 7);
+    const a = wp(i), b = wp(j);
+    const L = (p, q) => p + (q - p) * e;
+    const x = L(a.x, b.x), y = L(a.y, b.y), sc = L(a.s, b.s);
+    const rot = Math.sin(e * Math.PI) * (b.x > a.x ? 9 : b.x < a.x ? -9 : 0);
+    this.tiltDeg = rot;
+    this.faceY = L(-sides[i] * 0.5, -sides[j] * 0.5);
+    const near = e > 0.5 ? j : i;
+    if (near !== this.lastNear) { this.lastNear = near; this.bubbleAt = Date.now(); clearTimeout(this.bT); this.bT = setTimeout(() => this.forceUpdate(), 2600); }
+    const files = ['hero.tsx', 'about.md', 'skills.json', 'education.yml', 'experience.log', 'projects/', 'ask_karan.py', 'contact.sh'];
+    const dots = ['#7AB8FF', '#5EEAD4', '#FFB454', '#FF8FB1', '#C3A6FF', '#A6E3A1', '#FFB454', '#E2E8F0'];
+    const bubbles = ['Hello coders! I\'m Karan', 'Get to know me', 'My toolkit', 'Where I studied', 'Where I\'ve worked', 'Things I\'ve built', 'Ask me anything!', 'Let\'s build together!'];
+    const pct = Math.round(Math.min(1, (i + t) / 7) * 100);
+    const ids = ['hero', 'about', 'skills', 'education', 'experience', 'projects', 'ask', 'contact'];
+    // --- autocomplete bio ---
+    const B1 = "I'm Karan, a software engineer finishing my M.S. in Computer Science at Northeastern University in Seattle. I like owning a product end to end: the React front end, the Node or Spring Boot API underneath, and lately the ML and LLM pieces that make it smarter.";
+    const B2 = "Before grad school I earned a B.Tech in Computer Engineering in Mumbai, built an Android device-management system in Kotlin at Hitachi Payment Services, and shipped 10+ client projects as a freelancer. At Northeastern I've been a graduate TA for web and mobile development, and I run events and ops for the GameCube club.";
+    const bp = s.bioP || 0;
+    const cut = (txt, f) => { if (f >= 1) return txt.length; if (f <= 0) return 0; let n = Math.round(txt.length * f); const sp = txt.indexOf(' ', n); return sp < 0 ? txt.length : sp; };
+    const c1 = cut(B1, bp * 2.1), c2 = cut(B2, bp * 2.1 - 1.05);
+    // --- chat ---
+    const chatS = s.chat || [], typed = s.typed || 0;
+    const lastI = chatS.length - 1;
+    const typing = lastI >= 0 && typed < chatS[lastI].a.length;
+    const chat = chatS.map((m, k) => ({ q: m.q, text: k === lastI ? m.a.slice(0, typed) : m.a, typing: k === lastI && typing, meta: k === lastI && typing ? '' : m.meta }));
+    const PQ = ['What has he built with LLMs?', 'Is he open to work?', 'What are his strongest skills?', 'Tell me about LeetRadar', 'Where has he worked?'];
+    // --- loss curve ---
+    const fr = Math.min(1, (i + t) / 7);
+    const extra = {
+      bio1a: B1.slice(0, c1), bio1g: B1.slice(c1), tab1: c1 > 0 && c1 < B1.length,
+      bio2a: B2.slice(0, c2), bio2g: B2.slice(c2), tab2: c2 > 0 && c2 < B2.length,
+      bioStatus: c2 >= B2.length ? 'suggestion accepted' : 'suggesting bio… scroll to accept',
+      chat, chatEmpty: chatS.length === 0, q: s.q || '',
+      onQ: (ev) => this.setState({ q: ev.target.value }),
+      onKey: (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); this.ask((this.state || {}).q); } },
+      send: () => this.ask((this.state || {}).q),
+      presets: PQ.map((label) => ({ label, ask: () => this.ask(label) })),
+      lossW: String(Math.round(fr * 110)),
+      lossLabel: fr >= 0.985 ? 'converged ✓' : 'loss ' + (2.3 * Math.exp(-4.5 * fr) + 0.04).toFixed(3) + ' · epoch ' + (1 + Math.floor(fr * 7.99)) + '/8'
+    };
+    // --- editor panels ---
+    const panel = s.panel || null;
+    const on = (p) => panel === p;
+    const G = (id) => () => this.go(id);
+    const TREE = [['hero.tsx', 'hero', '#7AB8FF', 1], ['about.md', 'about', '#5EEAD4', 1], ['skills.json', 'skills', '#FFB454', 1], ['education.yml', 'education', '#FF8FB1', 1], ['experience.log', 'experience', '#C3A6FF', 1], ['⌄ projects/', 'projects', '#A6E3A1', 1], ['triage/', 'proj-triage', '#5EEAD4', 2], ['leetradar.py', 'proj-leetradar', '#C3A6FF', 2], ['assetadd.tsx', 'proj-assetadd', '#FFB454', 2], ['codeatlas/', 'proj-codeatlas', '#A6E3A1', 2], ['moodify.jsx', 'proj-moodify', '#FF8FB1', 2], ['sortitude.ext', 'proj-sortitude', '#FF8FB1', 2], ['ask_karan.py', 'ask', '#FFB454', 1], ['contact.sh', 'contact', '#E2E8F0', 1]];
+    const SECT = ['hero', 'about', 'skills', 'education', 'experience', 'projects', 'ask', 'contact'];
+    const IDX = [
+      ['Home', 'section', 'hero.tsx', 'hero', 'hero intro karan sangvi'], ['About me', 'section', 'about.md', 'about', 'about bio seattle'], ['Skills', 'section', 'skills.json', 'skills', 'skills stack languages'], ['Education', 'section', 'education.yml', 'education', 'education northeastern somaiya diploma polytechnic gpa'], ['Experience', 'section', 'experience.log', 'experience', 'experience work hitachi freelance ta teaching intern'], ['Projects', 'section', 'projects/', 'projects', 'projects work built'], ['Ask Karan', 'section', 'ask_karan.py', 'ask', 'ask chat rag ai terminal'], ['Contact', 'section', 'contact.sh', 'contact', 'contact email linkedin github hire'],
+      ['Triage', 'project', 'projects/triage', 'proj-triage', 'llm router cost ai byok openai'], ['LeetRadar', 'project', 'projects/leetradar.py', 'proj-leetradar', 'ml leetcode lightgbm svm embeddings gemini'], ['AssetADD', 'project', 'projects/assetadd.tsx', 'proj-assetadd', 'saas react node firestore client'], ['Moodify', 'project', 'projects/moodify.jsx', 'proj-moodify', 'music mood emotion spotify tensorflow face ai playlist'], ['CodeAtlas', 'project', 'projects/codeatlas', 'proj-codeatlas', 'github analytics dashboard commits heatmap architecture graph postgresql'], ['Sortitude', 'project', 'projects/sortitude.ext', 'proj-sortitude', 'chrome extension gmail'],
+      ['Python', 'skill', 'skills.json', 'skills', 'python ml'], ['React', 'skill', 'skills.json', 'skills', 'react frontend'], ['Kotlin', 'skill', 'skills.json', 'skills', 'kotlin android mobile'], ['Node.js', 'skill', 'skills.json', 'skills', 'node express backend'], ['RAG & LLMs', 'skill', 'skills.json', 'skills', 'rag llm ai']
+    ];
+    const qq = (s.sq || '').trim().toLowerCase();
+    const hits = IDX.filter((r) => !qq || (r[0] + ' ' + r[4]).toLowerCase().indexOf(qq) >= 0).slice(0, qq ? 12 : 13);
+    const COMMITS = [
+      ['7d2e9b0', 'chore: AWS re:Invent 2026 · Early Career Participant', 'about', '#FFB454'],
+      ['a3f9c21', 'feat(triage): launch gettriage.dev · 99% of top-model quality, lower cost', 'proj-triage', '#5EEAD4'],
+      ['e41b7c2', 'feat: graduate teaching assistant @ Northeastern (CS 5610, CS 4520)', 'experience', '#5EEAD4'],
+      ['6e1d0f3', 'feat(codeatlas): architecture graphs + commit heatmaps', 'proj-codeatlas', '#A6E3A1'],
+      ['c81f4aa', 'feat(leetradar): 0.840 macro AUC-ROC · 59.6% top-10 hit rate', 'proj-leetradar', '#C3A6FF'],
+      ['4c9a2e7', 'feat(moodify): mood-based Spotify playlists from facial emotion', 'proj-moodify', '#FF8FB1'],
+      ['f2a8d51', 'feat: start M.S. Computer Science @ Northeastern · 3.8 GPA', 'education', '#7AB8FF'],
+      ['5b07e3d', 'feat(assetadd): GST billing, 2FA and SSE in production', 'proj-assetadd', '#FFB454'],
+      ['9a03df1', 'feat: freelance engineer @ NextGen · 10+ apps, 5K+ users', 'experience', '#FFB454'],
+      ['3d9a51f', 'feat: Android MDM for 100+ ATMs @ nStore Retech', 'experience', '#C3A6FF'],
+      ['0c4e7b2', 'feat(sortitude): AI Gmail sorting + 2-line summaries', 'proj-sortitude', '#FFB454'],
+      ['1a2b3c4', 'merge: B.Tech Computer Engineering · KJ Somaiya · 8.5 CGPA', 'education', '#A6E3A1'],
+      ['0b5e8c4', 'feat: ReactJS developer @ Exampil Solutions', 'experience', '#7AB8FF'],
+      ['000f1a9', 'init: Diploma in Computer Engineering · SBM Polytechnic · 92%', 'education', '#A6E3A1']
+    ];
+    const EXTS = [
+      ['Py', 'Python', 'ML pipelines for Triage, LeetRadar and Sortitude.', '#FFD43B'],
+      ['Re', 'React', 'Front ends for Triage, AssetADD, CodeAtlas and Moodify; taught MERN as a TA.', '#61DAFB'],
+      ['TS', 'TypeScript', 'Type-safe front end for Triage.', '#3178C6'],
+      ['No', 'Node.js + Express', 'APIs behind AssetADD, CodeAtlas, Moodify and Sortitude.', '#5FA04E'],
+      ['FA', 'FastAPI', 'The OpenAI-compatible routing API in Triage.', '#009688'],
+      ['sk', 'scikit-learn', 'Pattern and difficulty models in LeetRadar; the router in Triage.', '#F7931E'],
+      ['ST', 'Sentence-Transformers', 'MiniLM embeddings for semantic search in Triage and LeetRadar.', '#FF8FB1'],
+      ['OX', 'ONNX Runtime', 'Fast model inference inside Triage.', '#A6B2C2'],
+      ['TF', 'TensorFlow + face-api.js', 'Real-time facial emotion detection in Moodify.', '#FF6F00'],
+      ['HF', 'Hugging Face', 'Deep-learning email summaries in Sortitude.', '#FFD21E'],
+      ['AI', 'LLM APIs', 'OpenAI and Anthropic routing in Triage; Gemini explanations in LeetRadar.', '#5EEAD4'],
+      ['Pg', 'PostgreSQL', 'Data layer for Triage and CodeAtlas.', '#4169E1'],
+      ['Fb', 'Firebase', 'Firestore data layer for AssetADD.', '#FFCA28'],
+      ['My', 'MySQL + Sequelize', 'Storage for Sortitude.', '#4479A1'],
+      ['Dk', 'Docker + GitHub Actions', 'CI/CD and deploys for Triage; CI/CD pipelines at NextGen.', '#2496ED'],
+      ['Kt', 'Kotlin + Android', 'MDM system for 100+ ATMs at nStore Retech; taught CS 4520.', '#A97BFF'],
+      ['RN', 'React Native', 'Cross-platform apps shipped at NextGen Solutions.', '#61DAFB'],
+      ['GH', 'GitHub API', 'Repository analytics behind CodeAtlas.', '#E2E8F0'],
+      ['Sp', 'Spotify API + OAuth', 'Mood-matched playlists in Moodify.', '#1ED760'],
+      ['☁', 'AWS · Vercel · Render', 'Cloud and hosting for Triage, AssetADD and LeetRadar.', '#FF9900']
+    ];
+    const LIVE = [
+      ['triage', 'feat(checker): add answer verification step', '2 hours ago', '#5EEAD4'], ['triage', 'fix(router): fall back when the cheap model fails the check', '5 hours ago', '#5EEAD4'], ['portfolio', 'feat: 3D coder character + scroll choreography', 'yesterday', '#FFB454'], ['leetradar', 'chore: retrain pattern classifier', '3 days ago', '#C3A6FF'], ['triage', 'feat(api): OpenAI-compatible chat endpoint', '4 days ago', '#5EEAD4'], ['portfolio', 'feat: working editor panels (explorer, search, git)', '5 days ago', '#FFB454'], ['leetradar', 'docs: add eval results to README', '1 week ago', '#C3A6FF'], ['triage', 'test: log every routing decision', '1 week ago', '#5EEAD4']
+    ];
+    const LV = ['#161D27', '#0E4A45', '#13786D', '#2BB5A4', '#5EEAD4'];
+    let seed = 7; const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    const contrib = []; for (let w = 0; w < 17; w++) for (let d = 0; d < 7; d++) { const r = rnd() * (0.55 + w / 34); contrib.push(LV[r < 0.28 ? 0 : r < 0.48 ? 1 : r < 0.68 ? 2 : r < 0.85 ? 3 : 4]); }
+    const gt = s.gitTab || 'live';
+    const titles = { explorer: 'EXPLORER', search: 'SEARCH', git: 'SOURCE CONTROL', ext: 'EXTENSIONS' };
+    const ac = (p) => (on(p) ? '#E2E8F0' : '#7D8CA3'), ab = (p) => (on(p) ? '#5EEAD4' : 'transparent');
+    const panelVals = {
+      panelOpen: !!panel, panelTitle: titles[panel] || '', isExp: on('explorer'), isSearch: on('search'), isGit: on('git'), isExt: on('ext'),
+      openExp: () => this.setPanel('explorer'), openSearch: () => this.setPanel('search'), openGit: () => this.setPanel('git'), openExt: () => this.setPanel('ext'),
+      openTerm: () => { this.setState({ panel: null }); this.go('ask'); setTimeout(() => { const q = document.getElementById('askq'); if (q) q.focus({ preventScroll: true }); }, 700); },
+      closePanel: () => this.setState({ panel: null }),
+      cExp: ac('explorer'), cSearch: ac('search'), cGit: ac('git'), cExt: ac('ext'), bExp: ab('explorer'), bSearch: ab('search'), bGit: ab('git'), bExt: ab('ext'),
+      tree: TREE.map((f) => ({ label: f[0], dot: f[2], pad: (f[3] * 16 + 8) + 'px', bg: SECT[near] === f[1] ? '#13222A' : 'transparent', go: G(f[1]) })),
+      sq: s.sq || '', onSq: (ev) => this.setState({ sq: ev.target.value }),
+      onSqKey: (ev) => { if (ev.key === 'Enter' && hits.length) { ev.preventDefault(); this.go(hits[0][3]); } if (ev.key === 'Escape') this.setState({ panel: null }); },
+      results: hits.map((r) => ({ label: r[0], kind: r[1], path: r[2], go: G(r[3]) })),
+      resultCount: qq ? hits.length + (hits.length === 1 ? ' result' : ' results') : 'jump to anything · Enter opens the first result',
+      isLive: gt === 'live', isCareer: gt === 'career', liveSel: gt === 'live' ? 'true' : 'false', careerSel: gt === 'career' ? 'true' : 'false',
+      liveBg: gt === 'live' ? '#13222A' : 'transparent', liveFg: gt === 'live' ? '#5EEAD4' : '#94A3B8', careerBg: gt === 'career' ? '#13222A' : 'transparent', careerFg: gt === 'career' ? '#5EEAD4' : '#94A3B8',
+      tabLive: () => this.setState({ gitTab: 'live' }), tabCareer: () => this.setState({ gitTab: 'career' }),
+      live: LIVE.map((c) => ({ repo: c[0], msg: c[1], ago: c[2], color: c[3] })), contrib,
+      commits: COMMITS.map((c) => ({ hash: c[0], msg: c[1], color: c[3], go: G(c[2]) })), commitCount: String(COMMITS.length),
+      exts: EXTS.map((x) => ({ abbr: x[0], name: x[1], desc: x[2], color: x[3], tint: x[3] + '1F' })), extCount: String(EXTS.length)
+    };
+    const letters = (w, d0) => w.split('').map((c, k) => ({ c, d: (d0 + k * 0.07).toFixed(2) + 's' }));
+    return {
+      noGL: !!s.noGL,
+      first: letters('Karan', 0.35),
+      last: letters('Sangvi', 0.75),
+      mTransform: 'translate3d(' + (x - 150).toFixed(1) + 'px,' + (y - 150).toFixed(1) + 'px,0) scale(' + sc.toFixed(3) + ') rotate(' + (rot * 0.4).toFixed(2) + 'deg)',
+      showBubble: !mob || near === 0 || typing || Date.now() - (this.bubbleAt || 0) < 2500,
+      bubbleCss: (mob && near > 0 ? 'right: 24px; left: auto; transform-origin: right bottom' : 'left: -6px; transform-origin: left bottom') + '; transform: scale(' + (1 / Math.max(0.3, sc)).toFixed(3) + ')',
+      bubble: typing ? 'Let me think…' : bubbles[near],
+      ...extra,
+      ...panelVals,
+      tabs: files.map((f, k) => ({ label: f, href: '#' + ids[k], dot: dots[k], cls: k === near ? 'tab on' : 'tab' })),
+      pctW: pct + '%',
+      pctLabel: pct + '%',
+      statusFile: files[near],
+      ln: String(near * 120 + Math.round(t * 119) + 1),
+      skills: [
+        { ln: 2, key: 'languages', vals: ['Python', 'Java', 'JavaScript', 'TypeScript', 'Kotlin', 'SQL'] },
+        { ln: 3, key: 'frontend', vals: ['React', 'HTML/CSS', 'Streamlit', 'Figma'] },
+        { ln: 4, key: 'mobile', vals: ['React Native', 'Android', 'Android Studio', 'Xcode'] },
+        { ln: 5, key: 'backend', vals: ['Node.js', 'Express', 'FastAPI', 'Flask', 'REST APIs', 'WebSockets', 'Microservices', 'OAuth'] },
+        { ln: 6, key: 'databases', vals: ['PostgreSQL', 'MySQL', 'MongoDB', 'Firebase'] },
+        { ln: 7, key: 'machine_learning', vals: ['Machine Learning', 'scikit-learn', 'pandas', 'NumPy', 'Jupyter', 'Sentence-Transformers', 'ONNX', 'NLP', 'Model Evaluation'] },
+        { ln: 8, key: 'gen_ai', vals: ['LLMs', 'RAG', 'Prompt Engineering', 'LLM-as-a-Judge', 'Embeddings', 'Semantic Search', 'OpenAI API', 'Anthropic API'] },
+        { ln: 9, key: 'cloud_devops', vals: ['AWS', 'Docker', 'Git/GitHub', 'GitHub Actions', 'CI/CD', 'pytest'] },
+        { ln: 10, key: 'fundamentals', vals: ['Data Structures & Algorithms', 'OOP'] }
+      ],
+      jobs: [
+        { hash: 'e41b7c2', ref: '(HEAD -> main)', dates: 'Jan 2026 – Jun 2026', color: '#5EEAD4', role: 'Graduate Teaching Assistant', org: 'Northeastern University · Seattle, Washington', pts: ['Debugged MERN, Kotlin/Android and REST API code for 50–100 students; graded 50+ projects per semester.', 'Taught MERN and REST API design (CS 5610) and Android with Kotlin and Jetpack (CS 4520).'] },
+        { hash: '9a03df1', ref: '(freelance)', dates: 'Jan 2025 – Aug 2025', color: '#FFB454', role: 'Freelance Software Engineer', org: 'NextGen Solutions · Mumbai, India', pts: ['Shipped 10+ web and Android apps for startups with 5K+ users; Dialogflow chatbots lifted engagement 40%.', 'Built React Native apps and CI/CD pipelines, cutting crash rates 35% and load times 25%.'] },
+        { hash: '3d9a51f', ref: '(internship)', dates: 'Jan 2025 – Jul 2025', color: '#C3A6FF', role: 'Software Engineer Intern', org: 'nStore Retech Pvt Ltd · Thane, India', pts: ['Built a Kotlin and WebSockets MDM system controlling 100+ ATMs for Hitachi Payment Services, cutting manual work 60%.', 'Created a modular Kotlin SDK and 100+ Android screens (biometrics, NFC, printing), saving 2 weeks per feature.'] },
+        { hash: '0b5e8c4', ref: '(tag: first-role)', dates: 'Sep 2023 – Nov 2023', color: '#7AB8FF', role: 'ReactJS Developer', org: 'Exampil Solutions Pvt Ltd', pts: ['Built responsive React UIs with Formik validation and reusable components, reducing client-reported UI issues.', 'Optimized backend APIs and queries in an Agile team using code reviews and Git PR workflows.'] }
+      ],
+      projects: [
+        { cs: 4, rs: 1, num: '01', titleSize: '34px', descSize: '16px', id: 'triage', file: 'triage/', color: '#5EEAD4', name: 'Triage', desc: 'An OpenAI-compatible LLM router: it sends each request to the cheapest model that can answer it well, keeping 99% of the strongest model\'s quality at lower cost. Switching takes two lines of code.', metric: '99% of top-model quality · lower cost · 2-line integration', stack: ['Python', 'FastAPI', 'scikit-learn', 'ONNX Runtime', 'NumPy', 'MiniLM embeddings', 'React', 'TypeScript', 'Postgres', 'Docker', 'GitHub Actions', 'Render', 'Vercel'], link: 'https://gettriage.dev', linkLabel: 'Visit live site' },
+
+        { cs: 2, rs: 1, num: '02', titleSize: '26px', descSize: '15px', id: 'leetradar', file: 'leetradar.py', color: '#C3A6FF', name: 'LeetRadar', desc: 'ML-powered LeetCode interview prep: predicts patterns, difficulty and company tags across 2,932 problems, recommends similar problems with semantic search, and uses Gemini to explain why each pattern fits.', metric: '0.840 macro AUC-ROC · 59.6% top-10 hit rate (37× random)', stack: ['Python', 'scikit-learn', 'Sentence-Transformers', 'Gemini API', 'Streamlit', 'React', 'Vercel'], link: 'https://leetradar.netlify.app', linkLabel: 'Visit live site' },
+
+        { cs: 3, rs: 1, num: '03', titleSize: '26px', descSize: '15px', id: 'assetadd', file: 'assetadd.tsx', color: '#FFB454', name: 'AssetADD', desc: 'B2B SaaS asset-management platform for Indian businesses, built for a client: bulk Excel uploads with validation and duplicate detection, GST-compliant billing, 2FA, and a multi-company admin dashboard.', metric: 'In production · real-time SSE · SPF/DKIM/DMARC · SEO-ranked', stack: ['React', 'Vite', 'CSS', 'Node.js', 'Express', 'Firebase', 'Resend'], link: 'https://assetadd.com', linkLabel: 'Visit live site' },
+
+        { cs: 3, rs: 1, num: '04', titleSize: '26px', descSize: '15px', id: 'codeatlas', file: 'codeatlas/', color: '#A6E3A1', name: 'CodeAtlas', desc: 'GitHub analytics dashboard that maps a codebase with interactive architecture and dependency graphs, and shows how a team works through commit heatmaps, contributor stats, code churn and PR insights.', metric: 'architecture graphs · commit heatmaps · code churn · PR insights', stack: ['React', 'CSS', 'Node.js', 'Express', 'PostgreSQL', 'Firebase', 'GitHub API', 'Git'], link: 'https://github.com/karansangvi', linkLabel: 'View on GitHub' },
+        { cs: 3, rs: 1, num: '05', titleSize: '26px', descSize: '15px', id: 'moodify', file: 'moodify.jsx', color: '#FF8FB1', name: 'Moodify', desc: 'AI music companion that reads your facial expression in real time, detects one of seven moods, and builds a matching Spotify playlist, refining its picks from your listening habits.', metric: 'real-time emotion detection · 7 moods · personalized playlists', stack: ['React', 'Tailwind CSS', 'TensorFlow', 'face-api.js', 'Node.js', 'Spotify API', 'OAuth'], link: 'https://github.com/karansangvi', linkLabel: 'View on GitHub' },
+        { cs: 3, rs: 1, num: '06', titleSize: '26px', descSize: '15px', id: 'sortitude', file: 'sortitude.ext', color: '#FFB454', name: 'Sortitude', desc: 'Chrome extension that tames overflowing Gmail inboxes: one click sorts emails into 10 folders like Banking, Due/Pending and Work, and an AI model writes a two-line summary of each.', metric: '10 auto-folders · 2-line AI summaries · final-year degree project', stack: ['Python', 'Hugging Face', 'Deep Learning', 'Machine Learning', 'React', 'Node.js', 'Express', 'MySQL', 'Sequelize'], link: 'https://github.com/karansangvi', linkLabel: 'View on GitHub' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
