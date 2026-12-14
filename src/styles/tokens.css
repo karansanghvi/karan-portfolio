@@ -21,6 +21,8 @@
   --color-hover-bg: #141b24; /* panel row hover */
   --color-active-bg: #13222a; /* active panel row / selected tab */
   --color-tab-hover: #121821; /* file tab hover */
+  --color-chip-bg: #13241f; /* skill chips */
+  --color-chip-border: #1f3a33;
 
   /* ---- Text ---- */
   --color-text: #e2e8f0;
