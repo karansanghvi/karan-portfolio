@@ -21,3 +21,4 @@ export const activityBar: ActivityBarItem[] = [
 
 export const activityBarAriaLabel = 'Editor panels'
 export const fileTabsAriaLabel = 'Sections'
+export const skipLinkLabel = 'Skip to content'

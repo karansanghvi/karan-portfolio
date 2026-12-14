@@ -10,6 +10,8 @@ import type { HexColor, LiveCommit } from './types'
 export const liveGithubLabels = {
   profileUrl: 'https://github.com/karansangvi',
   profileLabel: 'github.com/karansangvi',
+  /** Status-bar text; becomes the latest real push once the GitHub API is wired up. */
+  lastPush: 'last push: triage · 2h ago',
   tab: '● Live',
   tablistAriaLabel: 'Source control views',
   contributionsLabel: 'contributions · last 4 months',

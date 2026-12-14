@@ -1,0 +1,53 @@
+import { liveGithubLabels } from '../../data/liveGithub'
+import { profile } from '../../data/profile'
+import LossCurve from './LossCurve'
+import './StatusBar.css'
+
+interface StatusBarProps {
+  /** File name of the current section, e.g. 'hero.tsx'. */
+  file: string
+  /** "Cursor" line number. */
+  line: number
+  /** Scroll progress through the page, 0–1. */
+  progress: number
+}
+
+function StatusBar({ file, line, progress }: StatusBarProps) {
+  const s = profile.statusBar
+  const pct = Math.round(Math.min(1, Math.max(0, progress)) * 100)
+
+  return (
+    <div className="status-bar">
+      <span className="status-bar__item">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+          <circle cx="6" cy="5" r="2" />
+          <circle cx="6" cy="19" r="2" />
+          <circle cx="18" cy="8" r="2" />
+          <path d="M6 7v10M18 10c0 4-6 3-12 7" />
+        </svg>
+        {s.branch}
+      </span>
+      <span className="status-bar__item status-bar__extra">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 19V5M5 12l7-7 7 7" />
+        </svg>
+        {liveGithubLabels.lastPush}
+      </span>
+      <span className="status-bar__extra">
+        <LossCurve progress={progress} />
+      </span>
+      <span>{file}</span>
+      <span className="status-bar__extra status-bar__push-right">
+        {s.lineLabel} {line}, {s.columnLabel}
+      </span>
+      <span className="status-bar__extra">{s.encoding}</span>
+      <span>{pct}%</span>
+      <span className="status-bar__item">
+        <span className="status-bar__pulse" aria-hidden="true" />
+        {s.openToWork}
+      </span>
+    </div>
+  )
+}
+
+export default StatusBar

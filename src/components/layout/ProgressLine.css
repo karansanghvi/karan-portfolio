@@ -1,0 +1,10 @@
+.progress-line {
+  height: 2px;
+  background: var(--color-border);
+}
+
+.progress-line__fill {
+  height: 2px;
+  background: var(--color-teal);
+  transition: width 0.15s linear;
+}

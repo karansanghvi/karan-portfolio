@@ -1,0 +1,38 @@
+.loss-curve {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.loss-curve__chart {
+  position: relative;
+  display: inline-block;
+  width: 110px;
+  height: 16px;
+}
+
+.loss-curve__track,
+.loss-curve__clip {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.loss-curve__clip {
+  height: 16px;
+  overflow: hidden;
+}
+
+.loss-curve path {
+  fill: none;
+}
+
+.loss-curve__track path {
+  stroke: var(--color-statusbar-dim);
+  stroke-width: 1.5;
+}
+
+.loss-curve__fill path {
+  stroke: var(--color-statusbar-text);
+  stroke-width: 1.8;
+}

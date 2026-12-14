@@ -94,9 +94,12 @@ export const profile: Profile = {
 
   statusBar: {
     branch: 'main',
-    lastPush: 'last push: triage · 2h ago',
     trainLabel: 'train',
+    lossLabel: 'loss',
+    epochLabel: 'epoch',
     convergedLabel: 'converged ✓',
+    lineLabel: 'Ln',
+    columnLabel: 'Col 1',
     encoding: 'UTF-8',
     openToWork: 'open to work',
   },

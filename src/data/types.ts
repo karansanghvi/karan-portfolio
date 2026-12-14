@@ -97,9 +97,14 @@ export interface Profile {
   footer: RichText
   statusBar: {
     branch: string
-    lastPush: string
     trainLabel: string
+    /** Loss readout, shown as `${lossLabel} 2.340 · ${epochLabel} 1/8`. */
+    lossLabel: string
+    epochLabel: string
     convergedLabel: string
+    /** Cursor position, shown as `${lineLabel} 12, ${columnLabel}`. */
+    lineLabel: string
+    columnLabel: string
     encoding: string
     openToWork: string
   }

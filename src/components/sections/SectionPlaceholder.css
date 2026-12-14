@@ -1,0 +1,18 @@
+/* TEMPORARY: removed when real sections land. */
+.section-placeholder {
+  max-width: var(--content-max);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: var(--space-25) var(--space-12);
+}
+
+.section-placeholder__label {
+  font: var(--weight-medium) var(--fs-base) var(--font-mono);
+  color: var(--color-comment);
+}
+
+@media (max-width: 1000px) {
+  .section-placeholder {
+    padding: 88px var(--space-5);
+  }
+}

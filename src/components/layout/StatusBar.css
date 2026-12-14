@@ -1,0 +1,42 @@
+.status-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  height: var(--statusbar-h);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 14px;
+  overflow: hidden;
+  background: var(--color-statusbar-bg);
+  color: var(--color-statusbar-text);
+  font: var(--weight-medium) var(--fs-xs) var(--font-mono);
+  white-space: nowrap;
+}
+
+.status-bar__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-bar__push-right {
+  margin-left: auto;
+}
+
+.status-bar__pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-green);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Below 1000px only branch, file, % and "open to work" stay. */
+@media (max-width: 1000px) {
+  .status-bar__extra {
+    display: none;
+  }
+}

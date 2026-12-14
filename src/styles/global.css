@@ -12,6 +12,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Anchor jumps land below the fixed editor header. */
+  scroll-padding-top: var(--header-h);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -72,6 +74,32 @@ a:hover {
 ::selection {
   background: rgba(94, 234, 212, 0.3);
   color: var(--color-text);
+}
+
+/* Status dots ("open to work", hero prompt). */
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Visually hidden until focused (skip link). */
+.skip-link {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-teal);
+  color: var(--color-on-accent);
+  font: var(--weight-semibold) var(--fs-base) var(--font-mono);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+  color: var(--color-on-accent);
 }
 
 @media (prefers-reduced-motion: reduce) {

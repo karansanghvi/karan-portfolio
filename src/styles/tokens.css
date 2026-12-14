@@ -20,6 +20,7 @@
   --color-border-strong: #2a3a48; /* secondary buttons, chips, inputs */
   --color-hover-bg: #141b24; /* panel row hover */
   --color-active-bg: #13222a; /* active panel row / selected tab */
+  --color-tab-hover: #121821; /* file tab hover */
 
   /* ---- Text ---- */
   --color-text: #e2e8f0;
@@ -44,6 +45,7 @@
   /* ---- Status bar ---- */
   --color-statusbar-bg: #0f3d38;
   --color-statusbar-text: #cffaf3;
+  --color-statusbar-dim: #2c6e66; /* unfilled loss curve */
 
   /* ---- Fonts ---- */
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
