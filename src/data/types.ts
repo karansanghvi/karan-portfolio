@@ -144,19 +144,20 @@ export interface SkillsFile {
 
 /* ---------------- education.ts ---------------- */
 
-export interface YamlField<K extends string> {
-  key: K
+/** 'text' values render green; 'highlight' values (dates, grades) render amber. */
+export type YamlValueKind = 'text' | 'highlight'
+
+export interface YamlField {
+  key: string
   value: string
+  kind: YamlValueKind
 }
 
 export interface EducationEntry {
   /** The yaml comment above the entry, e.g. 'current'. */
   comment: string
-  school: string
-  degree: string
-  place: YamlField<'campus' | 'city'>
-  period: YamlField<'graduating' | 'years'>
-  score: YamlField<'gpa' | 'cgpa' | 'score'>
+  /** Rendered in order; the first field gets the yaml list dash. */
+  fields: YamlField[]
 }
 
 export interface EducationFile {

@@ -1,6 +1,7 @@
 import EditorShell from './components/layout/EditorShell'
 import Footer from './components/layout/Footer'
 import About from './components/sections/About'
+import Education from './components/sections/Education'
 import Hero from './components/sections/Hero'
 import Skills from './components/sections/Skills'
 import SectionPlaceholder from './components/sections/SectionPlaceholder'
@@ -16,6 +17,8 @@ function App() {
           <About key={section.id} />
         ) : section.id === 'skills' ? (
           <Skills key={section.id} />
+        ) : section.id === 'education' ? (
+          <Education key={section.id} />
         ) : (
           <SectionPlaceholder key={section.id} section={section} />
         ),

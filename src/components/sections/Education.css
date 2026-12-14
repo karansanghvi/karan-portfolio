@@ -1,0 +1,55 @@
+.education__window {
+  margin-top: 30px;
+}
+
+.education__body {
+  margin: 0;
+  padding: 24px 26px;
+  list-style: none;
+  font: var(--weight-medium) var(--fs-md) / var(--lh-code) var(--font-mono);
+  color: var(--color-text);
+}
+
+.education__entry + .education__entry {
+  margin-top: 14px;
+}
+
+.education__comment {
+  color: var(--color-comment);
+}
+
+/* Prefix and key never wrap; only the value does, so wrapped
+   text lines up under the start of the value (hanging indent). */
+.education__line {
+  display: flex;
+  align-items: baseline;
+}
+
+.education__prefix {
+  flex: none;
+  width: 2ch;
+  white-space: pre;
+}
+
+.education__key {
+  flex: none;
+  white-space: pre;
+  color: var(--color-blue);
+}
+
+.education__colon {
+  color: var(--color-text);
+}
+
+.education__value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.education__value--text {
+  color: var(--color-green);
+}
+
+.education__value--highlight {
+  color: var(--color-amber);
+}
