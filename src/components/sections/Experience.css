@@ -1,0 +1,108 @@
+.experience__timeline {
+  position: relative;
+  margin: 36px 0 0;
+  padding: 0 0 0 38px;
+  list-style: none;
+}
+
+/* The vertical git-graph line. */
+.experience__timeline::before {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--color-border);
+}
+
+.experience__item {
+  position: relative;
+  margin-bottom: 26px;
+}
+
+.experience__node {
+  position: absolute;
+  left: -38px;
+  top: 22px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-bg);
+  border: 3px solid var(--node-color);
+}
+
+.experience__card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  padding: 22px 24px;
+  transition:
+    transform 0.35s,
+    border-color 0.35s,
+    box-shadow 0.35s;
+}
+
+.experience__card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-teal);
+  box-shadow: 0 24px 60px -24px rgba(94, 234, 212, 0.4);
+}
+
+.experience__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  font: var(--weight-medium) var(--fs-sm) var(--font-mono);
+}
+
+.experience__hash {
+  color: var(--color-amber);
+}
+
+.experience__ref {
+  color: var(--color-comment);
+}
+
+.experience__dates {
+  margin-left: auto;
+  color: var(--color-muted);
+}
+
+.experience__role {
+  margin: 10px 0 0;
+  font: var(--weight-bold) 20px var(--font-mono);
+  color: var(--color-text);
+}
+
+.experience__prefix {
+  color: var(--color-green);
+}
+
+.experience__org {
+  margin: 4px 0 0;
+  font-size: var(--fs-md);
+  color: var(--color-teal);
+}
+
+.experience__points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.experience__point {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+  color: var(--color-body);
+}
+
+.experience__marker {
+  flex: none;
+  font-family: var(--font-mono);
+  color: var(--color-comment);
+}
