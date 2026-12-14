@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { skipLinkLabel } from '../../data/panels'
 import { sections } from '../../data/sections'
+import CodeBackground from '../background/CodeBackground'
 import type { ActivityBarItem, PanelId, SectionId } from '../../data/types'
 import ActivityBar from './ActivityBar'
 import FileTabs from './FileTabs'
@@ -32,6 +33,8 @@ function EditorShell({ children }: EditorShellProps) {
 
   return (
     <div className="editor-shell">
+      <CodeBackground />
+
       <a className="skip-link" href="#main">
         {skipLinkLabel}
       </a>
