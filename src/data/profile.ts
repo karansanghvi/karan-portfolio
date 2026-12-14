@@ -10,8 +10,8 @@ export const profile: Profile = {
     greeting: { lineNumber: '01', comment: '//', text: "Hi, I'm" },
     roles: [
       'Software Engineer',
-      'Full-Stack Developer',
       'AI & ML Builder',
+      'Full-Stack Developer',
       'Mobile App Developer',
     ],
     rolePrompt: '>',
@@ -38,7 +38,7 @@ export const profile: Profile = {
         { text: "Hi, I'm " },
         { text: 'Karan Sanghvi', color: '#E2E8F0', bold: true },
         {
-          text: ", a software engineer pursuing my Master's in Computer Science at Northeastern University's Seattle campus. I build software products end to end, from React front ends and Node.js back ends to the AI, ML and LLM features that make them smarter.",
+          text: ", a software engineer pursuing my Master's in Computer Science at Northeastern University's Seattle campus. I build software products end to end, from React frontends and Node.js backends to the AI, ML and LLM features that make them smarter.",
         },
       ],
       [

@@ -1,0 +1,35 @@
+.section-layout {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-25) var(--space-12);
+}
+
+/*
+ * Never wraps above 1000px: at 1000px the container is ~852px wide,
+ * and 852 − 340 (zone) − 40 (gap) = 472 ≥ the 460px content basis.
+ */
+.section-layout__row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-10);
+  align-items: flex-start;
+}
+
+.section-layout__zone {
+  flex: 0 0 var(--mascot-zone-w);
+}
+
+.section-layout__content {
+  flex: 1 1 460px;
+  min-width: 0;
+}
+
+@media (max-width: 1000px) {
+  .section-layout {
+    padding: 88px var(--space-5);
+  }
+
+  .section-layout__zone {
+    display: none;
+  }
+}
