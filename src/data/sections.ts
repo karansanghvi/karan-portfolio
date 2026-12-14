@@ -31,7 +31,7 @@ export const sections: Section[] = [
     heading: [
       { text: 'import', color: '#C3A6FF' },
       { text: ' ' },
-      { text: '{ stack }', color: '#FFB454' },
+      { text: '{ skills }', color: '#FFB454' },
     ],
   },
   {

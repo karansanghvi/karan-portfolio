@@ -65,6 +65,8 @@ export interface ContactLink extends Link {
   /** The label shown in the terminal, e.g. 'email'. */
   key: string
   external: boolean
+  /** Full accessible name, for links that open in a new tab. */
+  ariaLabel?: string
 }
 
 export interface Profile {

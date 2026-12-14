@@ -1,0 +1,110 @@
+.section-layout.contact {
+  padding-bottom: 110px;
+}
+
+.contact__terminal {
+  margin-top: 30px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-terminal-bg);
+  overflow: hidden;
+}
+
+.contact__bar {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 16px;
+  background: var(--color-surface-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.contact__light {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.contact__light--red {
+  background: var(--color-red);
+}
+
+.contact__light--amber {
+  background: var(--color-amber);
+}
+
+.contact__light--green {
+  background: var(--color-green);
+}
+
+.contact__title {
+  margin-left: 10px;
+  font: var(--weight-medium) var(--fs-sm) var(--font-mono);
+  color: var(--color-muted);
+}
+
+.contact__body {
+  padding: 22px 24px;
+  font: var(--weight-medium) var(--fs-md) / 1.9 var(--font-mono);
+  color: var(--color-text);
+}
+
+.contact__user {
+  color: var(--color-green);
+}
+
+.contact__dir {
+  color: var(--color-blue);
+}
+
+.contact__symbol {
+  color: var(--color-purple);
+}
+
+/* From the design's `.cur`; reduced motion stops the blink and leaves it visible. */
+.contact__cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 6px;
+  vertical-align: -0.12em;
+  background: var(--color-teal);
+  animation: blink 1s steps(1) infinite;
+}
+
+.contact__tagline {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.contact__list {
+  margin: 0;
+}
+
+/* The label keeps its 11ch column; a long value wraps under itself. */
+.contact__row {
+  display: flex;
+}
+
+.contact__key {
+  flex: none;
+  width: 11ch;
+  color: var(--color-amber);
+}
+
+.contact__value {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.contact__value--plain {
+  color: var(--color-text);
+}
+
+@media (max-width: 1000px) {
+  .section-layout.contact {
+    padding-bottom: 88px;
+  }
+}
