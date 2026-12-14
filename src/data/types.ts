@@ -1,0 +1,320 @@
+/**
+ * Types for every content file in src/data.
+ * Components only render these objects; all copy lives in the data files.
+ */
+
+/** A hex color string, e.g. '#5EEAD4'. */
+export type HexColor = `#${string}`
+
+/** One run of text with optional styling, used for inline highlights. */
+export interface TextSegment {
+  text: string
+  color?: HexColor
+  bold?: boolean
+}
+
+/** A line of text built from styled segments. */
+export type RichText = TextSegment[]
+
+/** Section ids, in page order. */
+export type SectionId =
+  | 'hero'
+  | 'about'
+  | 'skills'
+  | 'education'
+  | 'experience'
+  | 'projects'
+  | 'ask'
+  | 'contact'
+
+/** Project ids (also used as `proj-<id>` anchor targets). */
+export type ProjectId =
+  | 'triage'
+  | 'leetradar'
+  | 'assetadd'
+  | 'codeatlas'
+  | 'moodify'
+  | 'sortitude'
+
+/** Anything a panel row can scroll to: a section or a project card. */
+export type ScrollTarget = SectionId | `proj-${ProjectId}`
+
+export interface Link {
+  label: string
+  href: string
+}
+
+/* ---------------- profile.ts ---------------- */
+
+export interface CurrentlyItem {
+  prefix: string
+  highlight: string
+  color: HexColor
+}
+
+export interface HeroAction extends Link {
+  variant: 'primary' | 'secondary' | 'ghost'
+}
+
+export interface CodeKeyValue {
+  key: string
+  value: string
+}
+
+export interface ContactLink extends Link {
+  /** The label shown in the terminal, e.g. 'email'. */
+  key: string
+  external: boolean
+}
+
+export interface Profile {
+  name: { first: string; last: string; full: string }
+  location: string
+  titleBar: string
+  hero: {
+    prompt: { path: string; symbol: string; command: string }
+    greeting: { lineNumber: string; comment: string; text: string }
+    /** The rotating hero titles, in order. */
+    roles: string[]
+    rolePrompt: string
+    intro: string
+    currentlyLabel: string
+    currently: CurrentlyItem[]
+    actions: HeroAction[]
+    scrollHint: string
+  }
+  about: {
+    paragraphs: RichText[]
+    code: CodeKeyValue[]
+  }
+  contact: {
+    terminalTitle: string
+    prompt: { user: string; dir: string; symbol: string; command: string }
+    tagline: string
+    links: ContactLink[]
+    location: CodeKeyValue
+  }
+  footer: RichText
+  statusBar: {
+    branch: string
+    lastPush: string
+    trainLabel: string
+    convergedLabel: string
+    encoding: string
+    openToWork: string
+  }
+}
+
+/* ---------------- sections.ts ---------------- */
+
+export interface Section {
+  id: SectionId
+  /** File-tab label, e.g. 'about.md'. */
+  file: string
+  /** Tab dot color. */
+  dot: HexColor
+  /** What the character says when it reaches this section. */
+  bubble: string
+  /** Comment line above the heading, e.g. '// 02 — about.md'. Hero has none. */
+  label?: string
+  /** Section heading as code-coloured segments. Hero has none. */
+  heading?: RichText
+  /** Closing line after the content (about's `}`). */
+  closing?: string
+  intro?: string
+}
+
+/* ---------------- skills.ts ---------------- */
+
+export interface SkillGroup {
+  key: string
+  skills: string[]
+}
+
+export interface SkillsFile {
+  fileName: string
+  dot: HexColor
+  groups: SkillGroup[]
+}
+
+/* ---------------- education.ts ---------------- */
+
+export interface YamlField<K extends string> {
+  key: K
+  value: string
+}
+
+export interface EducationEntry {
+  /** The yaml comment above the entry, e.g. 'current'. */
+  comment: string
+  school: string
+  degree: string
+  place: YamlField<'campus' | 'city'>
+  period: YamlField<'graduating' | 'years'>
+  score: YamlField<'gpa' | 'cgpa' | 'score'>
+}
+
+export interface EducationFile {
+  fileName: string
+  dot: HexColor
+  entries: EducationEntry[]
+}
+
+/* ---------------- experience.ts ---------------- */
+
+export interface Job {
+  hash: string
+  ref: string
+  dates: string
+  color: HexColor
+  role: string
+  org: string
+  points: string[]
+}
+
+export interface ExperienceFile {
+  /** Commit-type prefix shown before each role, e.g. 'feat:'. */
+  rolePrefix: string
+  jobs: Job[]
+}
+
+/* ---------------- projects.ts ---------------- */
+
+export interface Project {
+  id: ProjectId
+  number: string
+  file: string
+  color: HexColor
+  name: string
+  description: string
+  /** The amber metric line under the description. */
+  highlight: string
+  stack: string[]
+  link: Link
+  /** Bento column span out of 6. */
+  colSpan: number
+}
+
+/* ---------------- askKaran.ts ---------------- */
+
+export type AnswerKey =
+  | 'llm'
+  | 'open'
+  | 'skills'
+  | 'leet'
+  | 'work'
+  | 'edu'
+  | 'asset'
+  | 'atlas'
+  | 'mood'
+  | 'sort'
+  | 'contact'
+
+export interface Answer {
+  text: string
+  /** Where the answer was "retrieved" from, e.g. 'skills.json'. */
+  source: string
+}
+
+export interface KeywordRule {
+  answer: AnswerKey
+  /** Matched as lowercase substrings; first rule that matches wins. */
+  keywords: string[]
+}
+
+export interface AskKaranContent {
+  terminal: {
+    title: string
+    badge: string
+    banner: string
+    emptyHint: string
+    userPrompt: string
+    botPrompt: string
+    inputPrompt: string
+    placeholder: string
+    inputAriaLabel: string
+    sendLabel: string
+  }
+  /** Speech-bubble text while an answer is typing. */
+  thinkingBubble: string
+  presets: string[]
+  answers: Record<AnswerKey, Answer>
+  rules: KeywordRule[]
+  fallback: Answer
+  meta: {
+    retrievedPrefix: string
+    retrievedSuffix: string
+    fallback: string
+  }
+}
+
+/* ---------------- career.ts ---------------- */
+
+export interface CareerCommit {
+  hash: string
+  message: string
+  target: ScrollTarget
+  color: HexColor
+}
+
+/* ---------------- extensions.ts ---------------- */
+
+export interface Extension {
+  /** Two-character badge text, e.g. 'Py'. */
+  short: string
+  name: string
+  description: string
+  color: HexColor
+}
+
+/* ---------------- liveGithub.ts ---------------- */
+
+export interface LiveCommit {
+  repo: string
+  message: string
+  ago: string
+  color: HexColor
+}
+
+/* ---------------- explorer.ts ---------------- */
+
+export interface ExplorerItem {
+  label: string
+  target: ScrollTarget
+  dot: HexColor
+  /** Indent level: 1 = top level, 2 = inside projects/. */
+  depth: 1 | 2
+}
+
+/* ---------------- searchIndex.ts ---------------- */
+
+export interface SearchEntry {
+  label: string
+  kind: 'section' | 'project' | 'skill'
+  path: string
+  target: ScrollTarget
+  /** Extra words the search matches against. */
+  keywords: string
+}
+
+/* ---------------- panels.ts ---------------- */
+
+export type PanelId = 'explorer' | 'search' | 'git' | 'ext'
+
+export interface ActivityBarItem {
+  /** Panel to toggle, or 'terminal' to jump to Ask Karan. */
+  id: PanelId | 'terminal'
+  ariaLabel: string
+}
+
+/* ---------------- backgroundCode.ts ---------------- */
+
+/** Syntax roles: keyword, function, string, number, plain, comment, type. */
+export type CodeTokenKind = 'k' | 'f' | 's' | 'n' | 'p' | 'c' | 't'
+
+export type CodeToken = [kind: CodeTokenKind, text: string]
+
+export interface CodeLine {
+  indent: number
+  tokens: CodeToken[]
+}

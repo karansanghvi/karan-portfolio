@@ -1,121 +1,80 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+// TEMPORARY Phase 0 check page. Replaced by the editor shell in Phase 1.
+import './App.check.css'
+
+import { askKaran } from './data/askKaran'
+import { backgroundCode } from './data/backgroundCode'
+import { career } from './data/career'
+import { education } from './data/education'
+import { experience } from './data/experience'
+import { explorer } from './data/explorer'
+import { extensions } from './data/extensions'
+import { liveCommits } from './data/liveGithub'
+import { activityBar } from './data/panels'
+import { profile } from './data/profile'
+import { projects } from './data/projects'
+import { searchIndex } from './data/searchIndex'
+import { sections } from './data/sections'
+import { skills } from './data/skills'
+
+const tokens = [
+  'bg', 'surface', 'surface-2', 'border', 'terminal-bg', 'border-strong', 'hover-bg', 'active-bg',
+  'text', 'body', 'intro', 'muted', 'comment', 'line-number',
+  'teal', 'amber', 'purple', 'blue', 'green', 'pink', 'red',
+  'statusbar-bg', 'statusbar-text',
+]
+
+const counts: [string, number, string][] = [
+  ['profile.ts', profile.hero.roles.length, 'hero roles'],
+  ['profile.ts', profile.hero.currently.length, '"currently" items'],
+  ['profile.ts', profile.about.paragraphs.length, 'about paragraphs'],
+  ['profile.ts', profile.contact.links.length, 'contact links'],
+  ['sections.ts', sections.length, 'sections'],
+  ['skills.ts', skills.groups.length, 'skill groups'],
+  ['skills.ts', skills.groups.reduce((n, g) => n + g.skills.length, 0), 'skills'],
+  ['education.ts', education.entries.length, 'entries'],
+  ['experience.ts', experience.jobs.length, 'roles'],
+  ['projects.ts', projects.length, 'projects'],
+  ['askKaran.ts', askKaran.presets.length, 'preset questions'],
+  ['askKaran.ts', Object.keys(askKaran.answers).length, 'answers (+1 fallback)'],
+  ['askKaran.ts', askKaran.rules.length, 'keyword rules'],
+  ['career.ts', career.length, 'career commits'],
+  ['extensions.ts', extensions.length, 'extensions'],
+  ['liveGithub.ts', liveCommits.length, 'preview commits'],
+  ['explorer.ts', explorer.length, 'tree items'],
+  ['searchIndex.ts', searchIndex.length, 'search entries'],
+  ['panels.ts', activityBar.length, 'activity bar buttons'],
+  ['backgroundCode.ts', backgroundCode.length, 'code lines'],
+]
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <main className="check">
+      <h1 className="check__name">{profile.name.full}</h1>
+      <p className="check__body">{profile.hero.intro}</p>
 
-      <div className="ticks"></div>
+      <h2 className="check__heading">Color tokens</h2>
+      <ul className="check__swatches">
+        {tokens.map((t) => (
+          <li key={t} className="check__swatch">
+            <span className="check__chip" style={{ background: `var(--color-${t})` }} />
+            <code>--color-{t}</code>
+          </li>
+        ))}
+      </ul>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      <h2 className="check__heading">Data files</h2>
+      <table className="check__table">
+        <tbody>
+          {counts.map(([file, n, what]) => (
+            <tr key={file + what}>
+              <td>{file}</td>
+              <td className="check__count">{n}</td>
+              <td>{what}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </main>
   )
 }
 

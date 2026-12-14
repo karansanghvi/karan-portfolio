@@ -1,0 +1,118 @@
+/*
+ * Design tokens — single source for colors, type, spacing and layout.
+ * Values come from design-reference/portfolio-v3-design.html.
+ *
+ * Breakpoint: 1000px. CSS custom properties can't be used inside media
+ * queries, so write it literally:
+ *   @media (max-width: 1000px) { ... }
+ * Below it: single column, no activity bar, character parks bottom-right.
+ */
+
+:root {
+  /* ---- Surfaces ---- */
+  --color-bg: #0a0d12;
+  --color-surface: #0f141b;
+  --color-surface-2: #141a23;
+  --color-border: #1f2835;
+
+  /* Extra surfaces used in the design */
+  --color-terminal-bg: #070a0e; /* Ask Karan + contact terminals */
+  --color-border-strong: #2a3a48; /* secondary buttons, chips, inputs */
+  --color-hover-bg: #141b24; /* panel row hover */
+  --color-active-bg: #13222a; /* active panel row / selected tab */
+
+  /* ---- Text ---- */
+  --color-text: #e2e8f0;
+  --color-body: #cbd5e1;
+  --color-intro: #a8b4c6; /* hero + section intro paragraphs */
+  --color-muted: #94a3b8;
+  --color-comment: #7d8ca3;
+  --color-line-number: #4b5a6e;
+
+  /* ---- Accents ---- */
+  --color-teal: #5eead4; /* primary */
+  --color-amber: #ffb454;
+  --color-purple: #c3a6ff;
+  --color-blue: #7ab8ff;
+  --color-green: #a6e3a1;
+  --color-pink: #ff8fb1;
+  --color-red: #ff6b6b; /* window "close" dot */
+
+  --color-accent: var(--color-teal);
+  --color-on-accent: var(--color-bg);
+
+  /* ---- Status bar ---- */
+  --color-statusbar-bg: #0f3d38;
+  --color-statusbar-text: #cffaf3;
+
+  /* ---- Fonts ---- */
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-black: 800;
+
+  /* ---- Type scale ---- */
+  --fs-2xs: 11px; /* badges, panel meta */
+  --fs-xs: 12px; /* status bar, stack tags */
+  --fs-sm: 13px; /* tabs, file headers, mono labels */
+  --fs-base: 14px; /* code blocks, section comments */
+  --fs-md: 15px; /* card body, yaml/terminal text */
+  --fs-lg: 17px; /* section intros */
+  --fs-xl: 18px; /* hero intro, about paragraphs */
+  --fs-role: clamp(17px, 2vw, 24px); /* hero rotating title */
+  --fs-greeting: clamp(20px, 2.2vw, 28px); /* "// Hi, I'm" */
+  --fs-h2: clamp(32px, 4vw, 52px); /* section headings */
+  --fs-hero: clamp(52px, 8.4vw, 136px); /* hero name */
+
+  --lh-tight: 1.1;
+  --lh-body: 1.6;
+  --lh-relaxed: 1.75;
+  --lh-code: 2;
+
+  --tracking-tight: -0.02em;
+  --tracking-hero: -0.05em;
+  --tracking-caps: 0.12em;
+
+  /* ---- Spacing ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-25: 100px;
+
+  /* ---- Radius ---- */
+  --radius-xs: 2px; /* file-type dots */
+  --radius-sm: 4px;
+  --radius-md: 6px; /* chips, inputs */
+  --radius-lg: 8px; /* buttons */
+  --radius-xl: 12px; /* code cards */
+  --radius-2xl: 16px; /* project cards */
+  --radius-pill: 999px;
+
+  /* ---- Editor layout ---- */
+  --titlebar-h: 34px;
+  --tabs-h: 44px;
+  --header-h: 80px; /* titlebar + tabs + progress line */
+  --activitybar-w: 52px;
+  --sidepanel-w: 310px;
+  --statusbar-h: 26px;
+  --content-max: 1240px;
+  --mascot-zone-w: 340px;
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-fast: 0.2s;
+  --duration-base: 0.35s;
+}
