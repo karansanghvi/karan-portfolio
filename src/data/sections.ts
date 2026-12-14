@@ -51,7 +51,7 @@ export const sections: Section[] = [
     heading: [
       { text: 'git', color: '#C3A6FF' },
       { text: ' log ' },
-      { text: '--graph', color: '#FFB454' },
+      { text: 'experience.log', color: '#FFB454' },
     ],
   },
   {

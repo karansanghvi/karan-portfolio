@@ -4,6 +4,7 @@ import About from './components/sections/About'
 import Education from './components/sections/Education'
 import Experience from './components/sections/Experience'
 import Hero from './components/sections/Hero'
+import Projects from './components/sections/Projects'
 import Skills from './components/sections/Skills'
 import SectionPlaceholder from './components/sections/SectionPlaceholder'
 import { sections } from './data/sections'
@@ -22,6 +23,8 @@ function App() {
           <Education key={section.id} />
         ) : section.id === 'experience' ? (
           <Experience key={section.id} />
+        ) : section.id === 'projects' ? (
+          <Projects key={section.id} />
         ) : (
           <SectionPlaceholder key={section.id} section={section} />
         ),

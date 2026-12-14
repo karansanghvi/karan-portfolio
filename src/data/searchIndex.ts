@@ -21,10 +21,10 @@ export const searchIndex: SearchEntry[] = [
 
   { label: 'Triage', kind: 'project', path: 'projects/triage', target: 'proj-triage', keywords: 'llm router cost ai byok openai' },
   { label: 'LeetRadar', kind: 'project', path: 'projects/leetradar.py', target: 'proj-leetradar', keywords: 'ml leetcode lightgbm svm embeddings gemini' },
-  { label: 'AssetADD', kind: 'project', path: 'projects/assetadd.tsx', target: 'proj-assetadd', keywords: 'saas react node firestore client' },
-  { label: 'Moodify', kind: 'project', path: 'projects/moodify.jsx', target: 'proj-moodify', keywords: 'music mood emotion spotify tensorflow face ai playlist' },
-  { label: 'CodeAtlas', kind: 'project', path: 'projects/codeatlas', target: 'proj-codeatlas', keywords: 'github analytics dashboard commits heatmap architecture graph postgresql' },
   { label: 'Sortitude', kind: 'project', path: 'projects/sortitude.ext', target: 'proj-sortitude', keywords: 'chrome extension gmail' },
+  { label: 'AssetADD', kind: 'project', path: 'projects/assetadd.tsx', target: 'proj-assetadd', keywords: 'saas react node firestore client' },
+  { label: 'CodeAtlas', kind: 'project', path: 'projects/codeatlas', target: 'proj-codeatlas', keywords: 'github analytics dashboard commits heatmap architecture graph postgresql' },
+  { label: 'Moodify', kind: 'project', path: 'projects/moodify.jsx', target: 'proj-moodify', keywords: 'music mood emotion spotify tensorflow face ai playlist' },
 
   { label: 'Python', kind: 'skill', path: 'skills.json', target: 'skills', keywords: 'python ml' },
   { label: 'React', kind: 'skill', path: 'skills.json', target: 'skills', keywords: 'react frontend' },

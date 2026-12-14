@@ -34,3 +34,14 @@
 .btn--ghost:hover {
   color: var(--color-muted);
 }
+
+/* Smaller bordered button at the bottom of project cards. */
+.btn--card,
+.btn--card:hover {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  font-size: var(--fs-sm);
+}

@@ -193,12 +193,17 @@ export interface Project {
   color: HexColor
   name: string
   description: string
-  /** The amber metric line under the description. */
-  highlight: string
   stack: string[]
-  link: Link
+  link: ProjectLink
   /** Bento column span out of 6. */
   colSpan: number
+  /** Featured cards get the larger title and description sizes. */
+  featured?: boolean
+}
+
+export interface ProjectLink extends Link {
+  /** Full accessible name, e.g. 'Visit Triage live site (opens in a new tab)'. */
+  ariaLabel: string
 }
 
 /* ---------------- askKaran.ts ---------------- */

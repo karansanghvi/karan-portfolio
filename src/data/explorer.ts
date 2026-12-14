@@ -12,10 +12,10 @@ export const explorer: ExplorerItem[] = [
   { label: '⌄ projects/', target: 'projects', dot: '#A6E3A1', depth: 1 },
   { label: 'triage/', target: 'proj-triage', dot: '#5EEAD4', depth: 2 },
   { label: 'leetradar.py', target: 'proj-leetradar', dot: '#C3A6FF', depth: 2 },
+  { label: 'sortitude.ext', target: 'proj-sortitude', dot: '#FFB454', depth: 2 },
   { label: 'assetadd.tsx', target: 'proj-assetadd', dot: '#FFB454', depth: 2 },
   { label: 'codeatlas/', target: 'proj-codeatlas', dot: '#A6E3A1', depth: 2 },
   { label: 'moodify.jsx', target: 'proj-moodify', dot: '#FF8FB1', depth: 2 },
-  { label: 'sortitude.ext', target: 'proj-sortitude', dot: '#FFB454', depth: 2 },
   { label: 'ask_karan.py', target: 'ask', dot: '#FFB454', depth: 1 },
   { label: 'contact.sh', target: 'contact', dot: '#E2E8F0', depth: 1 },
 ]

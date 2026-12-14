@@ -10,7 +10,6 @@ export const projects: Project[] = [
     name: 'Triage',
     description:
       "An OpenAI-compatible LLM router: it sends each request to the cheapest model that can answer it well, keeping 99% of the strongest model's quality at lower cost. Switching takes two lines of code.",
-    highlight: '99% of top-model quality · lower cost · 2-line integration',
     stack: [
       'Python',
       'FastAPI',
@@ -26,8 +25,13 @@ export const projects: Project[] = [
       'Render',
       'Vercel',
     ],
-    link: { label: 'Visit live site', href: 'https://gettriage.dev' },
-    colSpan: 4,
+    link: {
+      label: 'Visit live site',
+      href: 'https://gettriage.dev',
+      ariaLabel: 'Visit Triage live site (opens in a new tab)',
+    },
+    colSpan: 6,
+    featured: true,
   },
   {
     id: 'leetradar',
@@ -36,8 +40,7 @@ export const projects: Project[] = [
     color: '#C3A6FF',
     name: 'LeetRadar',
     description:
-      'ML-powered LeetCode interview prep: predicts patterns, difficulty and company tags across 2,932 problems, recommends similar problems with semantic search, and uses Gemini to explain why each pattern fits.',
-    highlight: '0.840 macro AUC-ROC · 59.6% top-10 hit rate (37× random)',
+      'ML-powered LeetCode interview prep: predicts patterns, difficulty and company tags across 2,932 problems, recommends similar problems with semantic search, and uses Gemini to explain why each pattern fits (0.840 macro AUC-ROC, 59.6% top-10 hit rate).',
     stack: [
       'Python',
       'scikit-learn',
@@ -47,76 +50,21 @@ export const projects: Project[] = [
       'React',
       'Vercel',
     ],
-    link: { label: 'Visit live site', href: 'https://leetradar.netlify.app' },
+    link: {
+      label: 'Visit live site',
+      href: 'https://leetradar.netlify.app',
+      ariaLabel: 'Visit LeetRadar live site (opens in a new tab)',
+    },
     colSpan: 2,
   },
   {
-    id: 'assetadd',
-    number: '03',
-    file: 'assetadd.tsx',
-    color: '#FFB454',
-    name: 'AssetADD',
-    description:
-      'B2B SaaS asset-management platform for Indian businesses, built for a client: bulk Excel uploads with validation and duplicate detection, GST-compliant billing, 2FA, and a multi-company admin dashboard.',
-    highlight: 'In production · real-time SSE · SPF/DKIM/DMARC · SEO-ranked',
-    stack: ['React', 'Vite', 'CSS', 'Node.js', 'Express', 'Firebase', 'Resend'],
-    link: { label: 'Visit live site', href: 'https://assetadd.com' },
-    colSpan: 3,
-  },
-  {
-    id: 'codeatlas',
-    number: '04',
-    file: 'codeatlas/',
-    color: '#A6E3A1',
-    name: 'CodeAtlas',
-    description:
-      'GitHub analytics dashboard that maps a codebase with interactive architecture and dependency graphs, and shows how a team works through commit heatmaps, contributor stats, code churn and PR insights.',
-    highlight: 'architecture graphs · commit heatmaps · code churn · PR insights',
-    stack: [
-      'React',
-      'CSS',
-      'Node.js',
-      'Express',
-      'PostgreSQL',
-      'Firebase',
-      'GitHub API',
-      'Git',
-    ],
-    // TODO: points at the GitHub profile, not the CodeAtlas repo. Replace with the repo URL.
-    link: { label: 'View on GitHub', href: 'https://github.com/karansangvi' },
-    colSpan: 3,
-  },
-  {
-    id: 'moodify',
-    number: '05',
-    file: 'moodify.jsx',
-    color: '#FF8FB1',
-    name: 'Moodify',
-    description:
-      'AI music companion that reads your facial expression in real time, detects one of seven moods, and builds a matching Spotify playlist, refining its picks from your listening habits.',
-    highlight: 'real-time emotion detection · 7 moods · personalized playlists',
-    stack: [
-      'React',
-      'Tailwind CSS',
-      'TensorFlow',
-      'face-api.js',
-      'Node.js',
-      'Spotify API',
-      'OAuth',
-    ],
-    // TODO: points at the GitHub profile, not the Moodify repo. Replace with the repo URL.
-    link: { label: 'View on GitHub', href: 'https://github.com/karansangvi' },
-    colSpan: 3,
-  },
-  {
     id: 'sortitude',
-    number: '06',
+    number: '03',
     file: 'sortitude.ext',
     color: '#FFB454',
     name: 'Sortitude',
     description:
-      'Chrome extension that tames overflowing Gmail inboxes: one click sorts emails into 10 folders like Banking, Due/Pending and Work, and an AI model writes a two-line summary of each.',
-    highlight: '10 auto-folders · 2-line AI summaries · final-year degree project',
+      'Chrome extension that tames overflowing Gmail inboxes: one click sorts emails into 10 folders like Banking, Due/Pending and Work, and an AI model writes a two-line summary of each. Built so important emails and deadlines stop getting buried under newsletters and notifications. My final-year degree project.',
     stack: [
       'Python',
       'Hugging Face',
@@ -129,7 +77,78 @@ export const projects: Project[] = [
       'Sequelize',
     ],
     // TODO: points at the GitHub profile, not the Sortitude repo. Replace with the repo URL.
-    link: { label: 'View on GitHub', href: 'https://github.com/karansangvi' },
+    link: {
+      label: 'View on GitHub',
+      href: 'https://github.com/karansangvi',
+      ariaLabel: 'View Sortitude on GitHub (opens in a new tab)',
+    },
+    colSpan: 2,
+  },
+  {
+    id: 'assetadd',
+    number: '04',
+    file: 'assetadd.tsx',
+    color: '#FFB454',
+    name: 'AssetADD',
+    description:
+      'B2B SaaS asset-management platform for Indian businesses, built for a client: bulk Excel uploads with validation and duplicate detection, GST-compliant billing, 2FA, real-time SSE notifications and a multi-company admin dashboard. Live in production on Vercel and Render.',
+    stack: ['React', 'Vite', 'CSS', 'Node.js', 'Express', 'Firebase', 'Resend', 'SSE', 'Vercel', 'Render'],
+    link: {
+      label: 'Visit live site',
+      href: 'https://assetadd.com',
+      ariaLabel: 'Visit AssetADD live site (opens in a new tab)',
+    },
+    colSpan: 2,
+  },
+  {
+    id: 'codeatlas',
+    number: '05',
+    file: 'codeatlas/',
+    color: '#A6E3A1',
+    name: 'CodeAtlas',
+    description:
+      'GitHub analytics dashboard that maps a codebase with interactive architecture and dependency graphs, and shows how a team works through commit heatmaps, contributor stats, code churn and PR insights.',
+    stack: [
+      'React',
+      'CSS',
+      'Node.js',
+      'Express',
+      'PostgreSQL',
+      'Firebase',
+      'GitHub API',
+      'Git',
+    ],
+    // TODO: points at the GitHub profile, not the CodeAtlas repo. Replace with the repo URL.
+    link: {
+      label: 'View on GitHub',
+      href: 'https://github.com/karansangvi',
+      ariaLabel: 'View CodeAtlas on GitHub (opens in a new tab)',
+    },
+    colSpan: 3,
+  },
+  {
+    id: 'moodify',
+    number: '06',
+    file: 'moodify.jsx',
+    color: '#FF8FB1',
+    name: 'Moodify',
+    description:
+      'AI music companion that reads your facial expression in real time, detects one of seven moods, and builds a matching Spotify playlist, refining its picks from your listening habits.',
+    stack: [
+      'React',
+      'Tailwind CSS',
+      'TensorFlow',
+      'face-api.js',
+      'Node.js',
+      'Spotify API',
+      'OAuth',
+    ],
+    // TODO: points at the GitHub profile, not the Moodify repo. Replace with the repo URL.
+    link: {
+      label: 'View on GitHub',
+      href: 'https://github.com/karansangvi',
+      ariaLabel: 'View Moodify on GitHub (opens in a new tab)',
+    },
     colSpan: 3,
   },
 ]
