@@ -1,6 +1,6 @@
-# Karan Sangvi — Portfolio
+# Karan Sanghvi — Portfolio
 
-Personal portfolio for Karan Sangvi, a software engineer (M.S. CS, Northeastern University, Seattle) focused on full-stack and AI/ML.
+Personal portfolio for Karan Sanghvi, a software engineer (M.S. CS, Northeastern University, Seattle) focused on full-stack and AI/ML.
 The whole site looks and behaves like a dark code editor, with a 3D "mini-Karan" character who types at a desk and moves across the page as you scroll.
 
 ## Source of truth
