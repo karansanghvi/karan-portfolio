@@ -83,6 +83,37 @@ a:hover {
   }
 }
 
+/* Block text cursor (hero name, terminals). */
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Gentle vertical float (scroll hint). */
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Hidden visually, still read by screen readers. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* Visually hidden until focused (skip link). */
 .skip-link {
   position: fixed;

@@ -1,0 +1,70 @@
+.hero-name {
+  margin: 10px 0 0;
+  font: var(--weight-black) var(--fs-hero) / 0.96 var(--font-mono);
+  letter-spacing: var(--tracking-hero);
+  color: var(--color-text);
+  perspective: 600px;
+  animation: hero-glitch 7s 2.5s infinite;
+}
+
+.hero-name__line {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero-name__line--accent {
+  color: var(--color-teal);
+  text-shadow: 0 0 48px rgba(94, 234, 212, 0.35);
+}
+
+.hero-name__letter {
+  display: inline-block;
+}
+
+.hero-name:hover .hero-name__letter {
+  color: var(--color-amber);
+  transition: color var(--duration-fast);
+}
+
+.hero-name__cursor {
+  display: inline-block;
+  width: 0.45em;
+  height: 0.82em;
+  margin-left: 0.08em;
+  vertical-align: -0.12em;
+  background: var(--color-teal);
+  animation: blink 1s steps(1) infinite;
+}
+
+/* The design's `gl`: a brief RGB split and jitter near the end of each 7s cycle. */
+@keyframes hero-glitch {
+  0%,
+  90%,
+  100% {
+    text-shadow: none;
+    transform: none;
+  }
+  91% {
+    text-shadow:
+      -4px 0 #ff8fb1,
+      4px 0 #7ab8ff;
+    transform: translateX(3px);
+  }
+  93% {
+    text-shadow:
+      4px 0 #ffb454,
+      -4px 0 #5eead4;
+    transform: translateX(-3px);
+  }
+  95% {
+    text-shadow: none;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-name,
+  .hero-name__cursor {
+    animation: none;
+  }
+}

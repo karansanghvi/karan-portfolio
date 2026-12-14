@@ -1,0 +1,172 @@
+.hero {
+  position: relative;
+  min-height: 900px;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 116px var(--space-12) 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-10);
+  align-items: flex-start;
+}
+
+.hero__main {
+  flex: 1 1 560px;
+  min-width: 0;
+}
+
+/* ---- Prompt pill ---- */
+.hero__prompt {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: rgba(15, 20, 27, 0.85);
+  font: var(--weight-medium) var(--fs-base) var(--font-mono);
+  color: var(--color-muted);
+}
+
+.hero__pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-green);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.hero__path {
+  color: var(--color-blue);
+}
+
+.hero__symbol {
+  color: var(--color-purple);
+}
+
+/* Typed out one character per step after 0.5s (design's `type`). */
+.hero__typed {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 0;
+  vertical-align: bottom;
+  color: var(--color-text);
+  animation: hero-type 1s steps(var(--chars)) 0.5s forwards;
+}
+
+@keyframes hero-type {
+  to {
+    width: calc(var(--chars) * 1ch);
+  }
+}
+
+/* ---- Greeting ---- */
+.hero__greeting {
+  margin-top: 34px;
+  font: var(--weight-medium) var(--fs-greeting) var(--font-mono);
+  color: var(--color-muted);
+}
+
+.hero__line-number {
+  color: var(--color-line-number);
+}
+
+.hero__comment {
+  color: var(--color-comment);
+}
+
+/* ---- Intro + currently ---- */
+.hero__intro {
+  margin: 20px 0 0;
+  max-width: 600px;
+  font-size: var(--fs-xl);
+  line-height: var(--lh-body);
+  color: var(--color-intro);
+}
+
+.hero__currently {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  font: var(--weight-medium) var(--fs-sm) var(--font-mono);
+  color: var(--color-comment);
+}
+
+.hero__currently-item {
+  color: var(--color-body);
+}
+
+.hero__actions {
+  margin-top: var(--space-7);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* ---- Mascot zones ---- */
+.hero__zone {
+  flex: 0 0 var(--mascot-zone-w);
+}
+
+.hero__mascot-mobile {
+  display: none;
+  flex: 1 1 100%;
+  height: 300px;
+}
+
+.hero__mascot-placeholder {
+  height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-xl);
+  font: var(--weight-medium) var(--fs-xs) var(--font-mono);
+  color: var(--color-comment);
+}
+
+.hero__mascot-mobile .hero__mascot-placeholder {
+  height: 100%;
+}
+
+/* ---- Scroll hint ---- */
+.hero__scroll-hint {
+  position: absolute;
+  left: var(--space-12);
+  bottom: var(--space-7);
+  font: var(--weight-medium) var(--fs-sm) var(--font-mono);
+  color: var(--color-comment);
+  animation: bob 3s ease-in-out infinite;
+}
+
+@media (max-width: 1000px) {
+  .hero {
+    padding: 88px var(--space-5);
+  }
+
+  .hero__zone {
+    display: none;
+  }
+
+  .hero__mascot-mobile {
+    display: block;
+  }
+
+  .hero__scroll-hint {
+    left: var(--space-5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__pulse,
+  .hero__scroll-hint {
+    animation: none;
+  }
+
+  .hero__typed {
+    animation: none;
+    width: auto;
+  }
+}

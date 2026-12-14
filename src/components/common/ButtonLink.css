@@ -1,0 +1,36 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: var(--radius-lg);
+  font: var(--weight-semibold) var(--fs-base) var(--font-mono);
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px -10px rgba(94, 234, 212, 0.5);
+}
+
+/* Each variant pins its hover color so the global a:hover doesn't override it. */
+.btn--primary,
+.btn--primary:hover {
+  background: var(--color-teal);
+  color: var(--color-on-accent);
+}
+
+.btn--secondary,
+.btn--secondary:hover {
+  border: 1px solid var(--color-border-strong);
+  background: rgba(15, 20, 27, 0.85);
+  color: var(--color-text);
+}
+
+.btn--ghost,
+.btn--ghost:hover {
+  color: var(--color-muted);
+}
