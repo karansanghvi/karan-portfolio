@@ -1,19 +1,16 @@
 import { useEffect, useRef } from 'react'
 import { backgroundCode, codeTokenColors } from '../../data/backgroundCode'
+import { ACTIVE_LINE, activeLineIndex, codeOffset } from './activeLine'
 import './CodeBackground.css'
 
 /** Tunable values. Ported 1:1 from drawBg in the design reference. */
 const BG = {
   font: '500 13px "JetBrains Mono", monospace',
-  lineHeight: 26,
+  /** Line height, parallax and active-line position live in ./activeLine (shared with the status bar). */
+  lineHeight: ACTIVE_LINE.lineHeight,
   /** Fallback only: the real glyph width is measured with measureText once the font loads. */
   charWidth: 8.4,
   indentChars: 4,
-
-  /** Code scrolls at this fraction of page scroll. */
-  parallax: 0.55,
-  /** Active line sits at this fraction of the viewport height. */
-  activeLineAt: 0.45,
 
   /** Code text is fully visible until fadeStart px of scroll, then fades over fadeRange px. */
   fadeStart: 250,
@@ -65,8 +62,8 @@ const BG = {
 
 interface CodeBackgroundProps {
   /**
-   * Overall page progress 0–1 for the minimap viewport box. Phase 5 passes
-   * section-based progress; until then the document scroll fraction is used.
+   * Overall page progress 0–1 for the minimap viewport box (section-based,
+   * from useScrollSection). Falls back to the document scroll fraction.
    */
   progress?: number
 }
@@ -150,10 +147,10 @@ function CodeBackground({ progress }: CodeBackgroundProps) {
       const codeX = gx + BG.codeOffset
       const mmW = BG.minimapWidth
 
-      const off = reduced ? 0 : sp * BG.parallax
+      const off = codeOffset(sp, reduced)
       const first = Math.floor(off / LH)
       const dy = -(off % LH)
-      const act = Math.floor((off + h * BG.activeLineAt) / LH)
+      const act = activeLineIndex(sp, h, reduced)
       const fade = Math.max(BG.fadeMin, 1 - Math.max(0, sp - BG.fadeStart) / BG.fadeRange)
 
       // Gutter

@@ -1,8 +1,9 @@
 import { useState, type ReactNode } from 'react'
+import { ScrollSectionContext, useScrollTracker } from '../../hooks/useScrollSection'
 import { skipLinkLabel } from '../../data/panels'
 import { sections } from '../../data/sections'
 import CodeBackground from '../background/CodeBackground'
-import type { ActivityBarItem, PanelId, SectionId } from '../../data/types'
+import type { ActivityBarItem, PanelId } from '../../data/types'
 import ActivityBar from './ActivityBar'
 import FileTabs from './FileTabs'
 import ProgressLine from './ProgressLine'
@@ -16,10 +17,9 @@ interface EditorShellProps {
 
 /** The code-editor frame: fixed header, activity bar, status bar, and the scrolling main area. */
 function EditorShell({ children }: EditorShellProps) {
-  // Phase 5 replaces these constants with real scroll tracking.
-  const activeSectionId: SectionId = 'hero'
-  const progress = 0
-  const line = 1
+  // The tracker returns the same object when nothing changed, so it is a stable context value.
+  const scroll = useScrollTracker()
+  const { index, sectionId: activeSectionId, overall, displayProgress, line } = scroll
 
   // Phase 7 opens the matching side panel.
   const [activePanel, setActivePanel] = useState<PanelId | null>(null)
@@ -29,30 +29,32 @@ function EditorShell({ children }: EditorShellProps) {
     setActivePanel((current) => (current === id ? null : id))
   }
 
-  const activeFile = sections.find((s) => s.id === activeSectionId)?.file ?? ''
+  const activeFile = sections[index].file
 
   return (
-    <div className="editor-shell">
-      <CodeBackground />
+    <ScrollSectionContext.Provider value={scroll}>
+      <div className="editor-shell">
+        <CodeBackground progress={overall} />
 
-      <a className="skip-link" href="#main">
-        {skipLinkLabel}
-      </a>
+        <a className="skip-link" href="#main">
+          {skipLinkLabel}
+        </a>
 
-      <header className="editor-header">
-        <TitleBar />
-        <FileTabs activeSectionId={activeSectionId} />
-        <ProgressLine progress={progress} />
-      </header>
+        <header className="editor-header">
+          <TitleBar />
+          <FileTabs activeSectionId={activeSectionId} />
+          <ProgressLine progress={displayProgress} />
+        </header>
 
-      <ActivityBar activePanel={activePanel} onSelect={handleSelect} />
+        <ActivityBar activePanel={activePanel} onSelect={handleSelect} />
 
-      <main id="main" className="editor-main" tabIndex={-1}>
-        {children}
-      </main>
+        <main id="main" className="editor-main" tabIndex={-1}>
+          {children}
+        </main>
 
-      <StatusBar file={activeFile} line={line} progress={progress} />
-    </div>
+        <StatusBar file={activeFile} line={line} progress={displayProgress} />
+      </div>
+    </ScrollSectionContext.Provider>
   )
 }
 
