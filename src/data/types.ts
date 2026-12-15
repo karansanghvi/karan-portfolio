@@ -237,7 +237,13 @@ export interface KeywordRule {
 export interface AskKaranContent {
   terminal: {
     title: string
-    badge: string
+    /** "Live AI answers · coming soon" pill in the terminal header. */
+    badge: {
+      label: string
+      status: string
+      /** Read by screen readers in place of the visible pill. */
+      srText: string
+    }
     banner: string
     emptyHint: string
     userPrompt: string

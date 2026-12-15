@@ -8,7 +8,11 @@ import type { AskKaranContent } from './types'
 export const askKaran: AskKaranContent = {
   terminal: {
     title: 'ask_karan.py — rag · triage',
-    badge: 'DEMO',
+    badge: {
+      label: 'Live AI answers',
+      status: 'coming soon',
+      srText: 'Live AI answers coming soon; current answers are scripted',
+    },
     banner: 'ask_karan v0.1 · index: resume.pdf, projects/, experience.log · 42 chunks',
     emptyHint: '// pick a question below, or type your own',
     userPrompt: 'you › ',

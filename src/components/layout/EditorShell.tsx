@@ -7,7 +7,9 @@ import CodeBackground from '../background/CodeBackground'
 import MascotBubbleProvider from '../mascot/MascotBubbleProvider'
 import MascotStage from '../mascot/MascotStage'
 import type { ActivityBarItem, PanelId } from '../../data/types'
+import { focusAfterScroll } from '../../utils/focusAfterScroll'
 import { scrollToTarget } from '../../utils/scrollToTarget'
+import { ASK_INPUT_ID } from '../sections/askIds'
 import ActivityBar from './ActivityBar'
 import FileTabs from './FileTabs'
 import ProgressLine from './ProgressLine'
@@ -44,7 +46,8 @@ function EditorShell({ children }: EditorShellProps) {
     if (id === 'terminal') {
       setActivePanel(null)
       scrollToTarget('ask')
-      // TODO(Phase 8): focus the Ask Karan input.
+      const input = document.getElementById(ASK_INPUT_ID)
+      if (input) focusAfterScroll(input)
       return
     }
     opener.current = button

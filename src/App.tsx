@@ -1,6 +1,7 @@
 import EditorShell from './components/layout/EditorShell'
 import Footer from './components/layout/Footer'
 import About from './components/sections/About'
+import AskKaran from './components/sections/AskKaran'
 import Contact from './components/sections/Contact'
 import Education from './components/sections/Education'
 import Experience from './components/sections/Experience'
@@ -26,6 +27,8 @@ function App() {
           <Experience key={section.id} />
         ) : section.id === 'projects' ? (
           <Projects key={section.id} />
+        ) : section.id === 'ask' ? (
+          <AskKaran key={section.id} />
         ) : section.id === 'contact' ? (
           <Contact key={section.id} />
         ) : (

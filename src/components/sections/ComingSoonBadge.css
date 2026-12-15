@@ -1,0 +1,78 @@
+.ask-badge {
+  position: relative;
+  flex: none;
+  margin-left: auto;
+  overflow: hidden;
+  border: 1px solid rgba(255, 180, 84, 0.4);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 180, 84, 0.1);
+  padding: 4px 10px;
+  font: var(--weight-semibold) 11px / 1.2 var(--font-mono);
+  color: var(--color-amber);
+}
+
+.ask-badge__visible {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.ask-badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-amber);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.ask-badge__icon {
+  width: 12px;
+  height: 12px;
+}
+
+.ask-badge__divider {
+  width: 1px;
+  height: 11px;
+  background: rgba(255, 180, 84, 0.4);
+}
+
+/* A soft light band that crosses the pill, then rests (about every 4 s). */
+.ask-badge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 226, 184, 0.16) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: ask-badge-shimmer 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ask-badge-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  35%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Tight terminal header: keep dot, icon and "coming soon". */
+@container ask-header (max-width: 600px) {
+  .ask-badge__label,
+  .ask-badge__divider {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-badge__dot,
+  .ask-badge::after {
+    animation: none;
+  }
+
+  .ask-badge::after {
+    display: none;
+  }
+}

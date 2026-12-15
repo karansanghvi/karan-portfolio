@@ -102,10 +102,8 @@
 
 .project-card__subtitle {
   margin: 0;
-  font: var(--weight-semibold) 14px var(--font-mono);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font: var(--weight-semibold) 14px / 1.4 var(--font-mono);
+  text-wrap: balance;
 }
 
 .project-card--featured .project-card__subtitle {
