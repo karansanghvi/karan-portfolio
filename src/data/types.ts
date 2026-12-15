@@ -191,6 +191,8 @@ export interface Project {
   file: string
   color: HexColor
   name: string
+  /** One-line tagline under the title, in the card's accent colour. */
+  subtitle: string
   description: string
   stack: string[]
   link: ProjectLink

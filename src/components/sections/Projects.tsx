@@ -11,7 +11,7 @@ import './Projects.css'
 const section = sections.find((s) => s.id === 'projects')!
 
 function ProjectCard({ project }: { project: Project }) {
-  const { id, number, file, color, name, description, stack, link, featured } = project
+  const { id, number, file, color, name, subtitle, description, stack, link, featured } = project
 
   return (
     // The hover lift lives on the <article>, not on the Reveal wrapper.
@@ -26,7 +26,13 @@ function ProjectCard({ project }: { project: Project }) {
       </div>
 
       <div className="project-card__body">
-        <h3 className="project-card__title">{name}</h3>
+        {/* Title and subtitle sit 4px apart; the subtitle is a plain <p> read right after the heading. */}
+        <div className="project-card__heading">
+          <h3 className="project-card__title">{name}</h3>
+          <p className="project-card__subtitle" style={{ color }}>
+            {subtitle}
+          </p>
+        </div>
         <p className="project-card__description">{description}</p>
 
         <div className="project-card__stack">

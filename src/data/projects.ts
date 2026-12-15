@@ -8,6 +8,7 @@ export const projects: Project[] = [
     file: 'triage/',
     color: '#5EEAD4',
     name: 'Triage',
+    subtitle: 'LLM cost autopilot',
     description:
       "An OpenAI-compatible LLM router: it sends each request to the cheapest model that can answer it well, keeping 99% of the strongest model's quality at lower cost. Switching takes two lines of code.",
     stack: [
@@ -39,8 +40,9 @@ export const projects: Project[] = [
     file: 'leetradar.py',
     color: '#C3A6FF',
     name: 'LeetRadar',
+    subtitle: 'ML-powered LeetCode interview prep',
     description:
-      'ML-powered LeetCode interview prep: predicts patterns, difficulty and company tags across 2,932 problems, recommends similar problems with semantic search, and uses Gemini to explain why each pattern fits (0.840 macro AUC-ROC, 59.6% top-10 hit rate).',
+      'Predicts patterns, difficulty and company tags across 2,932 problems, recommends similar problems with semantic search, and uses Gemini to explain why each pattern fits (0.840 macro AUC-ROC, 59.6% top-10 hit rate).',
     stack: [
       'Python',
       'scikit-learn',
@@ -63,8 +65,9 @@ export const projects: Project[] = [
     file: 'sortitude.ext',
     color: '#FFB454',
     name: 'Sortitude',
+    subtitle: 'AI inbox organizer for Gmail',
     description:
-      'Chrome extension that tames overflowing Gmail inboxes: one click sorts emails into 10 folders like Banking, Due/Pending and Work, and an AI model writes a two-line summary of each. Built so important emails and deadlines stop getting buried under newsletters and notifications. My final-year degree project.',
+      'A Chrome extension where one click sorts emails into 10 folders like Banking, Due/Pending and Work, and an AI model writes a two-line summary of each. Built so important emails and deadlines stop getting buried under newsletters and notifications. My final-year degree project.',
     stack: [
       'Python',
       'Hugging Face',
@@ -90,8 +93,9 @@ export const projects: Project[] = [
     file: 'assetadd.tsx',
     color: '#FFB454',
     name: 'AssetADD',
+    subtitle: 'B2B asset-management SaaS',
     description:
-      'B2B SaaS asset-management platform for Indian businesses, built for a client: bulk Excel uploads with validation and duplicate detection, GST-compliant billing, 2FA, real-time SSE notifications and a multi-company admin dashboard. Live in production on Vercel and Render.',
+      'Built for a client serving Indian businesses: bulk Excel uploads with validation and duplicate detection, GST-compliant billing, 2FA, real-time SSE notifications and a multi-company admin dashboard. Live in production on Vercel and Render.',
     stack: ['React', 'Vite', 'CSS', 'Node.js', 'Express', 'Firebase', 'Resend', 'SSE', 'Vercel', 'Render'],
     link: {
       label: 'Visit live site',
@@ -106,8 +110,9 @@ export const projects: Project[] = [
     file: 'codeatlas/',
     color: '#A6E3A1',
     name: 'CodeAtlas',
+    subtitle: 'GitHub repository analytics',
     description:
-      'GitHub analytics dashboard that maps a codebase with interactive architecture and dependency graphs, and shows how a team works through commit heatmaps, contributor stats, code churn and PR insights.',
+      'Maps a codebase with interactive architecture and dependency graphs, and shows how a team works through commit heatmaps, contributor stats, code churn and PR insights.',
     stack: [
       'React',
       'CSS',
@@ -132,8 +137,9 @@ export const projects: Project[] = [
     file: 'moodify.jsx',
     color: '#FF8FB1',
     name: 'Moodify',
+    subtitle: 'Emotion-aware music playlists',
     description:
-      'AI music companion that reads your facial expression in real time, detects one of seven moods, and builds a matching Spotify playlist, refining its picks from your listening habits.',
+      'Reads your facial expression in real time, detects one of seven moods, and builds a matching Spotify playlist, refining its picks from your listening habits.',
     stack: [
       'React',
       'Tailwind CSS',

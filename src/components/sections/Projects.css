@@ -94,6 +94,24 @@
   color: var(--color-text);
 }
 
+.project-card__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.project-card__subtitle {
+  margin: 0;
+  font: var(--weight-semibold) 14px var(--font-mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.project-card--featured .project-card__subtitle {
+  font-size: 15px;
+}
+
 .project-card__description {
   margin: 0;
   font-size: var(--fs-md);
