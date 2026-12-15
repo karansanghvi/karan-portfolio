@@ -11,6 +11,8 @@ export interface TextSegment {
   text: string
   color?: HexColor
   bold?: boolean
+  /** Pure code syntax (e.g. a `//` marker): shown, but hidden from screen readers. */
+  decorative?: boolean
 }
 
 /** A line of text built from styled segments. */

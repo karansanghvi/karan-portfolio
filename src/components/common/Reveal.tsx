@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { m, useReducedMotion } from 'framer-motion'
 import type { ReactNode } from 'react'
 
 /** From the design's `rv` / `rvl` keyframes; plays once when ~10% is visible. */
@@ -28,7 +28,7 @@ function Reveal({ children, variant = 'up', className }: RevealProps) {
   if (reduced) return <div className={className}>{children}</div>
 
   return (
-    <motion.div
+    <m.div
       className={className}
       initial={hidden[variant]}
       whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
@@ -36,7 +36,7 @@ function Reveal({ children, variant = 'up', className }: RevealProps) {
       transition={{ duration: REVEAL.duration, ease: REVEAL.ease }}
     >
       {children}
-    </motion.div>
+    </m.div>
   )
 }
 

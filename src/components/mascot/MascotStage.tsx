@@ -6,9 +6,9 @@ import { MASCOT_CANVAS_SIZE } from './canvasSize'
 import { useMascotBubble } from './mascotBubble'
 import { moveAt, path, placementFor, type PathEnv } from './mascotPath'
 import { bubbleAnchor, type BubblePlacement } from './bubbleLayout'
+import { dodgeObstacles } from './dodge'
 import MascotSlot from './MascotSlot'
 import SpeechBubble from './SpeechBubble'
-import { isWebGLAvailable } from './webgl'
 import './MascotStage.css'
 
 /** The canvas is drawn at the design's largest scale (1.3); smaller spots scale it down. */
@@ -77,6 +77,8 @@ function MascotStage() {
   const { override } = useMascotBubble()
   /** True while the bubble types; the 3D loop reads it to move his mouth. */
   const talking = useRef(false)
+  /** The 3D scene has drawn (it loads after idle, and hides if WebGL fails). */
+  const [shown, setShown] = useState(false)
   const [view, setView] = useState<StageView>({
     near: 0,
     faceY: -path.sides[0] * path.faceAmount,
@@ -94,17 +96,21 @@ function MascotStage() {
     let raf = 0
 
     // The tracker's frames are the trigger; the move itself is timed from section edges.
-    const unsubscribe = subscribeScrollFrames(() => {
+    const update = () => {
       const { tops, remaining } = measureSections()
       const p = placementFor(
         moveAt(tops, window.innerHeight, remaining, reduced, mobile),
         measureEnv(mobile, reduced),
       )
+      // Phones: step up off the Ask Karan rows and focused fields, or fade out.
+      const dodge = mobile ? dodgeObstacles(p.x, p.y, p.s, window.innerHeight) : null
+      const y = dodge?.y ?? p.y
+      const opacity = dodge && !dodge.visible ? 0 : p.opacity
       const scale = p.s / CANVAS_SCALE
       el.style.transform =
-        `translate3d(${(p.x - HALF).toFixed(1)}px, ${(p.y - HALF).toFixed(1)}px, 0) ` +
+        `translate3d(${(p.x - HALF).toFixed(1)}px, ${(y - HALF).toFixed(1)}px, 0) ` +
         `scale(${scale.toFixed(3)}) rotate(${(p.tiltDeg * path.layerTilt).toFixed(2)}deg)`
-      el.style.opacity = p.opacity < 1 ? p.opacity.toFixed(3) : ''
+      el.style.opacity = opacity < 1 ? opacity.toFixed(3) : ''
       el.style.setProperty('--bubble-scale', (CANVAS_SCALE / Math.max(MIN_BUBBLE_SCALE, p.s)).toFixed(3))
 
       if (first) {
@@ -127,10 +133,29 @@ function MascotStage() {
           ? v
           : { near: p.near, faceY, tiltDeg, travelling, fresh: nearChanged || v.fresh },
       )
-    })
+    }
+    const unsubscribe = subscribeScrollFrames(update)
+
+    // Focus and the on-screen keyboard move obstacles without scrolling. Read
+    // focus a frame later, once activeElement has settled.
+    const viewport = window.visualViewport
+    let focusRaf = 0
+    const afterFocus = () => {
+      cancelAnimationFrame(focusRaf)
+      focusRaf = requestAnimationFrame(update)
+    }
+    if (mobile) {
+      document.addEventListener('focusin', afterFocus)
+      document.addEventListener('focusout', afterFocus)
+      viewport?.addEventListener('resize', update)
+    }
 
     return () => {
       unsubscribe()
+      document.removeEventListener('focusin', afterFocus)
+      document.removeEventListener('focusout', afterFocus)
+      viewport?.removeEventListener('resize', update)
+      cancelAnimationFrame(focusRaf)
       window.clearTimeout(timer)
       cancelAnimationFrame(raf)
     }
@@ -138,10 +163,11 @@ function MascotStage() {
 
   const corner = mobile && view.near > 0
   const hasOverride = override !== null
-  // Desktop: always up while resting, faded out mid-travel. Phones: in the hero
-  // and briefly after each change. An override (Phase 8) always shows.
+  // Only once he's on screen. Desktop: always up while resting, faded out
+  // mid-travel. Phones: in the hero and briefly after each change. An override
+  // (Phase 8) always shows.
   const visible =
-    isWebGLAvailable() &&
+    shown &&
     (hasOverride || (mobile ? view.near === 0 || view.fresh : !view.travelling))
   const section = sections[view.near]
   const text = override ?? section.bubble
@@ -160,6 +186,7 @@ function MascotStage() {
         pose={sections[view.near].mascotPose}
         thinkingFast={hasOverride}
         talking={talking}
+        onShownChange={setShown}
       />
       <SpeechBubble
         text={text}

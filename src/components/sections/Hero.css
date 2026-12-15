@@ -69,7 +69,7 @@
 }
 
 .hero__line-number {
-  color: var(--color-line-number);
+  color: var(--color-dim-text);
 }
 
 .hero__comment {

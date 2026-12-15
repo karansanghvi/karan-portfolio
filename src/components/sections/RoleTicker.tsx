@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { m, useReducedMotion } from 'framer-motion'
 import { profile } from '../../data/profile'
 import './RoleTicker.css'
 
@@ -40,7 +40,7 @@ function RoleTicker() {
         {rolePrompt}
       </span>
       <div className="role-ticker__window">
-        <motion.div
+        <m.div
           className="role-ticker__list"
           animate={animate ? { y } : undefined}
           transition={{ duration: TICK.duration, times, ease: TICK.ease, repeat: Infinity }}
@@ -49,7 +49,7 @@ function RoleTicker() {
           {items.map((role, i) => (
             <span key={i}>{role}</span>
           ))}
-        </motion.div>
+        </m.div>
         {/* Screen readers get the full list once instead of a moving ticker. */}
         <span className="visually-hidden">{roles.join(', ')}</span>
       </div>

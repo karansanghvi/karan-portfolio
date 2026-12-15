@@ -1,4 +1,5 @@
 import { liveGithubLabels } from '../../data/liveGithub'
+import { statusBarAriaLabel } from '../../data/panels'
 import { profile } from '../../data/profile'
 import LossCurve from './LossCurve'
 import './StatusBar.css'
@@ -17,7 +18,7 @@ function StatusBar({ file, line, progress }: StatusBarProps) {
   const pct = Math.round(Math.min(1, Math.max(0, progress)) * 100)
 
   return (
-    <div className="status-bar">
+    <aside className="status-bar" aria-label={statusBarAriaLabel}>
       <span className="status-bar__item">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
           <circle cx="6" cy="5" r="2" />
@@ -46,7 +47,7 @@ function StatusBar({ file, line, progress }: StatusBarProps) {
         <span className="status-bar__pulse" aria-hidden="true" />
         {s.openToWork}
       </span>
-    </div>
+    </aside>
   )
 }
 

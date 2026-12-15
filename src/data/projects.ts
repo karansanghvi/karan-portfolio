@@ -29,7 +29,7 @@ export const projects: Project[] = [
     link: {
       label: 'Visit live site',
       href: 'https://gettriage.dev',
-      ariaLabel: 'Visit Triage live site (opens in a new tab)',
+      ariaLabel: 'Visit live site: Triage (opens in a new tab)',
     },
     colSpan: 6,
     featured: true,
@@ -55,7 +55,7 @@ export const projects: Project[] = [
     link: {
       label: 'Visit live site',
       href: 'https://leetradar.netlify.app',
-      ariaLabel: 'Visit LeetRadar live site (opens in a new tab)',
+      ariaLabel: 'Visit live site: LeetRadar (opens in a new tab)',
     },
     colSpan: 2,
   },
@@ -83,7 +83,7 @@ export const projects: Project[] = [
     link: {
       label: 'View on GitHub',
       href: 'https://github.com/karansangvi',
-      ariaLabel: 'View Sortitude on GitHub (opens in a new tab)',
+      ariaLabel: 'View on GitHub: Sortitude (opens in a new tab)',
     },
     colSpan: 2,
   },
@@ -100,7 +100,7 @@ export const projects: Project[] = [
     link: {
       label: 'Visit live site',
       href: 'https://assetadd.com',
-      ariaLabel: 'Visit AssetADD live site (opens in a new tab)',
+      ariaLabel: 'Visit live site: AssetADD (opens in a new tab)',
     },
     colSpan: 2,
   },
@@ -127,7 +127,7 @@ export const projects: Project[] = [
     link: {
       label: 'View on GitHub',
       href: 'https://github.com/karansangvi',
-      ariaLabel: 'View CodeAtlas on GitHub (opens in a new tab)',
+      ariaLabel: 'View on GitHub: CodeAtlas (opens in a new tab)',
     },
     colSpan: 3,
   },
@@ -153,7 +153,7 @@ export const projects: Project[] = [
     link: {
       label: 'View on GitHub',
       href: 'https://github.com/karansangvi',
-      ariaLabel: 'View Moodify on GitHub (opens in a new tab)',
+      ariaLabel: 'View on GitHub: Moodify (opens in a new tab)',
     },
     colSpan: 3,
   },

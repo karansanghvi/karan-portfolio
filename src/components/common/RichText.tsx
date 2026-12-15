@@ -4,15 +4,16 @@ interface RichTextProps {
   segments: RichTextData
 }
 
-/** Renders text segments with their optional color and weight. */
+/** Renders text segments with their optional color and weight; decorative ones are aria-hidden. */
 function RichText({ segments }: RichTextProps) {
   return (
     <>
       {segments.map((seg, i) =>
-        seg.color || seg.bold ? (
+        seg.color || seg.bold || seg.decorative ? (
           <span
             key={i}
             style={{ color: seg.color, fontWeight: seg.bold ? 600 : undefined }}
+            aria-hidden={seg.decorative || undefined}
           >
             {seg.text}
           </span>

@@ -10,7 +10,6 @@ const Search = lazy(() => import('./Search'))
 const SourceControl = lazy(() => import('./SourceControl'))
 const Extensions = lazy(() => import('./Extensions'))
 
-
 interface SidePanelProps {
   panel: PanelId
   onClose: () => void
@@ -38,7 +37,14 @@ function SidePanel({ panel, onClose }: SidePanelProps) {
           <span aria-hidden="true">×</span>
         </button>
       </div>
-      <div className="side-panel__body">
+      <div
+        className="side-panel__body"
+        // Extensions has no focusable rows, so its scroll area takes focus
+        // itself for keyboard scrolling. Other panels scroll via their buttons.
+        tabIndex={panel === 'ext' ? 0 : undefined}
+        role={panel === 'ext' ? 'region' : undefined}
+        aria-label={panel === 'ext' ? title : undefined}
+      >
         <Suspense fallback={null}>
           {panel === 'explorer' && <Explorer />}
           {panel === 'search' && <Search />}

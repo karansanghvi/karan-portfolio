@@ -22,3 +22,6 @@ export const activityBar: ActivityBarItem[] = [
 export const activityBarAriaLabel = 'Editor panels'
 export const fileTabsAriaLabel = 'Sections'
 export const skipLinkLabel = 'Skip to content'
+
+/** Landmark name for the editor status bar. */
+export const statusBarAriaLabel = 'Status bar'

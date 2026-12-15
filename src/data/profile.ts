@@ -84,7 +84,7 @@ export const profile: Profile = {
     { text: '.exit(' },
     { text: '0', color: '#FFB454' },
     { text: ') ' },
-    { text: '//', color: '#4B5A6E' },
+    { text: '//', color: '#4B5A6E', decorative: true },
     { text: ' © 2026 Karan · designed & built in Seattle' },
   ],
 

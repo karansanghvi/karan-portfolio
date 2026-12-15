@@ -24,7 +24,7 @@ function Hero() {
         </div>
 
         <div className="hero__greeting">
-          <span className="hero__line-number">{greeting.lineNumber}</span>{' '}
+          <span className="hero__line-number" aria-hidden="true">{greeting.lineNumber}</span>{' '}
           <span className="hero__comment">{greeting.comment}</span> {greeting.text}
         </div>
 

@@ -34,6 +34,8 @@
   --color-muted: #94a3b8;
   --color-comment: #7d8ca3;
   --color-line-number: #4b5a6e;
+  /* Readable dim text: line-number hue, lightened just enough for 4.5:1 on the page (#0a0d12) and terminal (#070a0e). */
+  --color-dim-text: #677b97;
 
   /* ---- Accents ---- */
   --color-teal: #5eead4; /* primary */
@@ -44,7 +46,6 @@
   --color-pink: #ff8fb1;
   --color-red: #ff6b6b; /* window "close" dot */
 
-  --color-accent: var(--color-teal);
   --color-on-accent: var(--color-bg);
 
   /* ---- Status bar ---- */
@@ -53,17 +54,15 @@
   --color-statusbar-dim: #2c6e66; /* unfilled loss curve */
 
   /* ---- Fonts ---- */
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: 'Inter', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
   --weight-bold: 700;
   --weight-black: 800;
 
   /* ---- Type scale ---- */
-  --fs-2xs: 11px; /* badges, panel meta */
   --fs-xs: 12px; /* status bar, stack tags */
   --fs-sm: 13px; /* tabs, file headers, mono labels */
   --fs-base: 14px; /* code blocks, section comments */
@@ -82,21 +81,16 @@
 
   --tracking-tight: -0.02em;
   --tracking-hero: -0.05em;
-  --tracking-caps: 0.12em;
 
   /* ---- Spacing ---- */
-  --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
   --space-5: 20px;
   --space-6: 24px;
   --space-7: 28px;
-  --space-8: 32px;
   --space-10: 40px;
   --space-12: 48px;
-  --space-16: 64px;
-  --space-20: 80px;
   --space-25: 100px;
 
   /* ---- Radius ---- */
@@ -121,7 +115,5 @@
   --mascot-corner-clearance: 120px; /* mobile: room under the page for the corner character */
 
   /* ---- Motion ---- */
-  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --duration-fast: 0.2s;
-  --duration-base: 0.35s;
 }

@@ -1,5 +1,6 @@
-import { lazy, Suspense, type RefObject } from 'react'
+import { lazy, Suspense, useState, type RefObject } from 'react'
 import type { MascotPose } from '../../data/types'
+import { useIdle } from '../../hooks/useIdle'
 import { MASCOT_CANVAS_SIZE } from './canvasSize'
 import MascotErrorBoundary from './MascotErrorBoundary'
 import { isWebGLAvailable } from './webgl'
@@ -17,21 +18,40 @@ interface MascotSlotProps {
   thinkingFast?: boolean
   /** Set while the bubble types (see Mascot3D). */
   talking?: RefObject<boolean>
+  /** True once the scene has drawn, false if it can't be shown (no WebGL, error, lost context). */
+  onShownChange?: (shown: boolean) => void
 }
 
 /**
- * Lazy-loads Mascot3D after first paint. While it loads (or if WebGL is
- * missing or fails) an empty box of the same size keeps the layout stable.
+ * Loads Mascot3D once the page is idle. Until then (and for good if WebGL is
+ * missing, the chunk fails to load, the scene throws or the GPU context is
+ * lost) an empty box of the same size keeps the layout stable.
  */
-function MascotSlot({ faceY, tiltDeg, pose, thinkingFast, talking }: MascotSlotProps) {
+function MascotSlot({ faceY, tiltDeg, pose, thinkingFast, talking, onShownChange }: MascotSlotProps) {
+  const idle = useIdle()
+  const [failed, setFailed] = useState(false)
   const placeholder = <div style={{ width: MASCOT_CANVAS_SIZE, height: MASCOT_CANVAS_SIZE }} />
 
-  if (!isWebGLAvailable()) return placeholder
+  // The WebGL probe creates a context, so it also waits for idle.
+  if (!idle || failed || !isWebGLAvailable()) return placeholder
+
+  const fail = () => {
+    setFailed(true)
+    onShownChange?.(false)
+  }
 
   return (
-    <MascotErrorBoundary fallback={placeholder}>
+    <MascotErrorBoundary fallback={placeholder} onError={fail}>
       <Suspense fallback={placeholder}>
-        <Mascot3D faceY={faceY} tiltDeg={tiltDeg} pose={pose} thinkingFast={thinkingFast} talking={talking} />
+        <Mascot3D
+          faceY={faceY}
+          tiltDeg={tiltDeg}
+          pose={pose}
+          thinkingFast={thinkingFast}
+          talking={talking}
+          onReady={() => onShownChange?.(true)}
+          onContextLost={fail}
+        />
       </Suspense>
     </MascotErrorBoundary>
   )

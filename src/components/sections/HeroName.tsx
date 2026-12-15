@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { m, useReducedMotion } from 'framer-motion'
 import { profile } from '../../data/profile'
 import './HeroName.css'
 
@@ -21,7 +21,7 @@ function Letters({ word, startDelay, animate }: LettersProps) {
   return (
     <>
       {word.split('').map((char, i) => (
-        <motion.span
+        <m.span
           key={i}
           className="hero-name__letter"
           initial={animate ? { opacity: 0, y: '0.55em', rotateX: -90, filter: 'blur(8px)' } : false}
@@ -33,7 +33,7 @@ function Letters({ word, startDelay, animate }: LettersProps) {
           }}
         >
           {char}
-        </motion.span>
+        </m.span>
       ))}
     </>
   )

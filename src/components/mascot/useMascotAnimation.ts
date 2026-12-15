@@ -1,5 +1,5 @@
 import { useFrame } from '@react-three/fiber'
-import { useEffect, useRef, type RefObject } from 'react'
+import { useEffect, useRef, useState, type RefObject } from 'react'
 import type { Material, MeshBasicMaterial, Object3D } from 'three'
 import type { MascotPose } from '../../data/types'
 import { screenState, type Pose } from './animation'
@@ -262,7 +262,20 @@ export function useMascotAnimation(rig: MascotRig, controls: RefObject<MascotCon
     return () => window.removeEventListener('pointermove', onMove)
   }, [still])
 
+  // useFrame runs outside React's render, so a throw there would never reach
+  // an error boundary (and would repeat every frame). Catch it once and
+  // re-throw it during render, where MascotErrorBoundary hides the scene.
+  const [, rethrow] = useState()
+  const failed = useRef(false)
   useFrame((_, delta) => {
-    stepFrame(rig, frame.current, pointer.current, controls.current, still, delta)
+    if (failed.current) return
+    try {
+      stepFrame(rig, frame.current, pointer.current, controls.current, still, delta)
+    } catch (error) {
+      failed.current = true
+      rethrow(() => {
+        throw error
+      })
+    }
   })
 }

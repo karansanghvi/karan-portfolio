@@ -1,5 +1,5 @@
 import { Canvas } from '@react-three/fiber'
-import { useLayoutEffect, useRef, type RefObject } from 'react'
+import { useEffect, useLayoutEffect, useRef, type RefObject } from 'react'
 import { ACESFilmicToneMapping, SRGBColorSpace } from 'three'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
 import InvalidateOnChange from './InvalidateOnChange'
@@ -32,6 +32,10 @@ interface Mascot3DProps {
    * by the animation loop, so typing never re-renders the scene.
    */
   talking?: RefObject<boolean>
+  /** Called once the WebGL renderer exists and the first frame is queued. */
+  onReady?: () => void
+  /** Called if the browser drops the WebGL context (GPU reset, too many contexts). */
+  onContextLost?: () => void
 }
 
 /**
@@ -45,6 +49,8 @@ function Mascot3D({
   pose = 'typing',
   thinkingFast = false,
   talking = NOT_TALKING,
+  onReady,
+  onContextLost,
 }: Mascot3DProps) {
   const s = Math.min(1, Math.max(0, scale))
   const size = MASCOT_CANVAS_SIZE * s
@@ -57,6 +63,15 @@ function Mascot3D({
   const still = useMediaQuery('(prefers-reduced-motion: reduce)')
   // Animate only while visible; a still scene renders on demand.
   const frameloop = still ? 'demand' : active ? 'always' : 'never'
+
+  // A lost context means a blank canvas: let the slot hide him. The listener
+  // goes before R3F's own teardown, whose forceContextLoss() isn't a failure.
+  const lostCleanup = useRef<(() => void) | null>(null)
+  const onLost = useRef(onContextLost)
+  useLayoutEffect(() => {
+    onLost.current = onContextLost
+  }, [onContextLost])
+  useEffect(() => () => lostCleanup.current?.(), [])
 
   return (
     <div ref={wrapper} className="mascot3d" style={{ width: size, height: size }} aria-hidden="true">
@@ -77,7 +92,12 @@ function Mascot3D({
             gl.toneMapping = ACESFilmicToneMapping
             gl.toneMappingExposure = renderer.toneMappingExposure
             gl.setClearColor(0x000000, 0)
+            const canvas = gl.domElement
+            const handleLost = () => onLost.current?.()
+            canvas.addEventListener('webglcontextlost', handleLost)
+            lostCleanup.current = () => canvas.removeEventListener('webglcontextlost', handleLost)
             invalidate()
+            onReady?.()
           }}
         >
           <InvalidateOnChange deps={[faceY, tiltDeg, pose, still]} />

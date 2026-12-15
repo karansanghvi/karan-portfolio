@@ -1,3 +1,5 @@
+import { domAnimation, LazyMotion } from 'framer-motion'
+import type { ComponentType } from 'react'
 import EditorShell from './components/layout/EditorShell'
 import Footer from './components/layout/Footer'
 import About from './components/sections/About'
@@ -8,35 +10,34 @@ import Experience from './components/sections/Experience'
 import Hero from './components/sections/Hero'
 import Projects from './components/sections/Projects'
 import Skills from './components/sections/Skills'
-import SectionPlaceholder from './components/sections/SectionPlaceholder'
 import { sections } from './data/sections'
+import type { SectionId } from './data/types'
+
+/** One component per section id; the order comes from data/sections. */
+const sectionComponents: Record<SectionId, ComponentType> = {
+  hero: Hero,
+  about: About,
+  skills: Skills,
+  education: Education,
+  experience: Experience,
+  projects: Projects,
+  ask: AskKaran,
+  contact: Contact,
+}
 
 function App() {
   return (
-    <EditorShell>
-      {sections.map((section) =>
-        section.id === 'hero' ? (
-          <Hero key={section.id} />
-        ) : section.id === 'about' ? (
-          <About key={section.id} />
-        ) : section.id === 'skills' ? (
-          <Skills key={section.id} />
-        ) : section.id === 'education' ? (
-          <Education key={section.id} />
-        ) : section.id === 'experience' ? (
-          <Experience key={section.id} />
-        ) : section.id === 'projects' ? (
-          <Projects key={section.id} />
-        ) : section.id === 'ask' ? (
-          <AskKaran key={section.id} />
-        ) : section.id === 'contact' ? (
-          <Contact key={section.id} />
-        ) : (
-          <SectionPlaceholder key={section.id} section={section} />
-        ),
-      )}
-      <Footer />
-    </EditorShell>
+    // Only the animation features we use (animate, initial, whileInView), and
+    // `strict` makes any full `motion.*` component an error: use `m.*`.
+    <LazyMotion features={domAnimation} strict>
+      <EditorShell>
+        {sections.map(({ id }) => {
+          const SectionComponent = sectionComponents[id]
+          return <SectionComponent key={id} />
+        })}
+        <Footer />
+      </EditorShell>
+    </LazyMotion>
   )
 }
 

@@ -23,6 +23,12 @@ export const path = {
     heroMargin: 40,
     heroFallbackYRatio: 0.75,
     corner: { right: 54, bottom: 96, scale: 0.28 },
+    /**
+     * Phase 9: he moves up to clear `[data-mascot-avoid]` areas and focused
+     * text fields, `gap` px above them, as long as his centre stays in the
+     * bottom `maxLiftRatio` of the screen; past that he fades out instead.
+     */
+    dodge: { gap: 8, maxLiftRatio: 0.4 },
   },
   /**
    * Each move is centred on the moment the next section's top edge passes

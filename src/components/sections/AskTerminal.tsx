@@ -110,7 +110,7 @@ function AskTerminal() {
         {announcement}
       </div>
 
-      <div className="ask__presets">
+      <div className="ask__presets" data-mascot-avoid>
         {presets.map((q) => (
           <button key={q} type="button" className="ask__chip" onClick={() => ask(q)}>
             {q}
@@ -118,7 +118,7 @@ function AskTerminal() {
         ))}
       </div>
 
-      <form className="ask__form" onSubmit={submit}>
+      <form className="ask__form" onSubmit={submit} data-mascot-avoid>
         <label htmlFor={ASK_INPUT_ID} className="ask__prompt" aria-hidden="true">
           {terminal.inputPrompt}
         </label>

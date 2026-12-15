@@ -66,6 +66,11 @@
   padding-bottom: 16px;
 }
 
+/* Inset, so the scroll container doesn't clip its own focus ring. */
+.side-panel__body:focus-visible {
+  outline-offset: -2px;
+}
+
 /* Shared by every panel: one clickable line (design `.row`). */
 .panel-row {
   display: flex;

@@ -58,7 +58,7 @@
 
 .ask__hint {
   margin-top: 10px;
-  color: var(--color-line-number);
+  color: var(--color-dim-text);
 }
 
 .ask__question {
