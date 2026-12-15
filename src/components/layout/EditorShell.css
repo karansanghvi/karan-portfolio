@@ -28,7 +28,9 @@
 }
 
 @media (max-width: 1000px) {
+  /* Extra room at the bottom so the footer clears the corner character. */
   .editor-main {
     padding-left: 0;
+    padding-bottom: calc(var(--statusbar-h) + var(--mascot-corner-clearance));
   }
 }

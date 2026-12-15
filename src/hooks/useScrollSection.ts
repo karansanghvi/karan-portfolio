@@ -131,6 +131,24 @@ function measure(): ScrollState {
   }
 }
 
+type ScrollFrameListener = (state: ScrollState) => void
+const frameListeners = new Set<ScrollFrameListener>()
+let latestFrame: ScrollState = initialScrollState
+
+/**
+ * Called on every frame the tracker measures (scroll, resize, layout
+ * changes), even when the React state didn't change. For per-frame work that
+ * shouldn't re-render, like positioning the 3D character. Returns an
+ * unsubscribe function; the listener is called once right away.
+ */
+export function subscribeScrollFrames(listener: ScrollFrameListener): () => void {
+  frameListeners.add(listener)
+  listener(latestFrame)
+  return () => {
+    frameListeners.delete(listener)
+  }
+}
+
 /**
  * Measures scroll position against the sections. Call it once (EditorShell);
  * other components should use `useScrollSection()` instead.
@@ -144,6 +162,8 @@ export function useScrollTracker(): ScrollState {
     const update = () => {
       raf = 0
       const next = measure()
+      latestFrame = next
+      frameListeners.forEach((listener) => listener(next))
       setState((prev) =>
         prev.index === next.index &&
         Math.abs(prev.progress - next.progress) <= THRESHOLD &&

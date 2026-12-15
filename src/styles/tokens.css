@@ -115,6 +115,7 @@
   --content-max: 1240px;
   --mascot-zone-w: 340px;
   --mascot-hero-size: 390px; /* design: 300px mascot at 1.3× */
+  --mascot-corner-clearance: 120px; /* mobile: room under the page for the corner character */
 
   /* ---- Motion ---- */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);

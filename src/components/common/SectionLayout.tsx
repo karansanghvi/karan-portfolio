@@ -27,7 +27,7 @@ function SectionLayout({
   below,
   children,
 }: SectionLayoutProps) {
-  const zoneEl = <div id={zoneId} className="section-layout__zone" aria-hidden="true" />
+  const zoneEl = <div id={zoneId} className="section-layout__zone" data-mascot-zone aria-hidden="true" />
 
   return (
     <section

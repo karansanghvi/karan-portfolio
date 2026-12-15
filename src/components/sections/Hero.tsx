@@ -1,26 +1,11 @@
 import type { CSSProperties } from 'react'
 import { profile } from '../../data/profile'
-import { useMediaQuery } from '../../hooks/useMediaQuery'
-import { useViewportWidth } from '../../hooks/useViewportWidth'
-import MascotSlot from '../mascot/MascotSlot'
 import ButtonLink from '../common/ButtonLink'
 import HeroName from './HeroName'
 import RoleTicker from './RoleTicker'
 import './Hero.css'
 
-/**
- * Mascot display scale relative to its 390px canvas. The design shows its
- * 300px mascot at 1.3× on desktop (= 390px) and at min(0.85, (W − 40) / 300)
- * in the mobile hero.
- */
-const DESIGN_CANVAS = 300
-const DESKTOP_SCALE = 1
-const mobileScale = (width: number) =>
-  (Math.min(0.85, (width - 40) / DESIGN_CANVAS) * DESIGN_CANVAS) / 390
-
 function Hero() {
-  const isMobile = useMediaQuery('(max-width: 1000px)')
-  const viewportWidth = useViewportWidth()
   const { prompt, greeting, intro, actions, scrollHint } = profile.hero
 
   return (
@@ -57,14 +42,12 @@ function Hero() {
         </div>
       </div>
 
-      {/* Spots that reserve space for the 3D character; only the visible one
-          mounts a canvas. Phase 6c moves it into a fixed, travelling layer. */}
-      <div className="hero__zone" aria-hidden="true">
-        <div className="hero__mascot-spot">{!isMobile && <MascotSlot scale={DESKTOP_SCALE} />}</div>
+      {/* Empty spots that reserve space; the 3D character (MascotStage) is
+          positioned over them. */}
+      <div className="hero__zone" data-mascot-zone aria-hidden="true">
+        <div className="hero__mascot-spot" />
       </div>
-      <div id="hero-mascot-mobile" className="hero__mascot-mobile" aria-hidden="true">
-        {isMobile && <MascotSlot scale={mobileScale(viewportWidth)} />}
-      </div>
+      <div id="hero-mascot-mobile" className="hero__mascot-mobile" aria-hidden="true" />
 
       <div className="hero__scroll-hint" aria-hidden="true">
         {scrollHint}

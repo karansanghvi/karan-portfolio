@@ -6,7 +6,18 @@
   padding: var(--space-25) var(--space-12);
 }
 
+.section-placeholder__zone {
+  flex: 0 0 var(--mascot-zone-w);
+}
+
+.section-placeholder__row {
+  display: flex;
+  gap: var(--space-10);
+}
+
 .section-placeholder__label {
+  flex: 1 1 460px;
+  min-width: 0;
   font: var(--weight-medium) var(--fs-base) var(--font-mono);
   color: var(--color-comment);
 }
@@ -14,5 +25,9 @@
 @media (max-width: 1000px) {
   .section-placeholder {
     padding: 88px var(--space-5);
+  }
+
+  .section-placeholder__zone {
+    display: none;
   }
 }

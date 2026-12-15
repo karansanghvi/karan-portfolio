@@ -3,6 +3,8 @@ import { ScrollSectionContext, useScrollTracker } from '../../hooks/useScrollSec
 import { skipLinkLabel } from '../../data/panels'
 import { sections } from '../../data/sections'
 import CodeBackground from '../background/CodeBackground'
+import MascotBubbleProvider from '../mascot/MascotBubbleProvider'
+import MascotStage from '../mascot/MascotStage'
 import type { ActivityBarItem, PanelId } from '../../data/types'
 import ActivityBar from './ActivityBar'
 import FileTabs from './FileTabs'
@@ -33,27 +35,32 @@ function EditorShell({ children }: EditorShellProps) {
 
   return (
     <ScrollSectionContext.Provider value={scroll}>
-      <div className="editor-shell">
-        <CodeBackground progress={overall} />
+      <MascotBubbleProvider>
+        <div className="editor-shell">
+          <CodeBackground progress={overall} />
 
-        <a className="skip-link" href="#main">
-          {skipLinkLabel}
-        </a>
+          <a className="skip-link" href="#main">
+            {skipLinkLabel}
+          </a>
 
-        <header className="editor-header">
-          <TitleBar />
-          <FileTabs activeSectionId={activeSectionId} />
-          <ProgressLine progress={displayProgress} />
-        </header>
+          <header className="editor-header">
+            <TitleBar />
+            <FileTabs activeSectionId={activeSectionId} />
+            <ProgressLine progress={displayProgress} />
+          </header>
 
-        <ActivityBar activePanel={activePanel} onSelect={handleSelect} />
+          <ActivityBar activePanel={activePanel} onSelect={handleSelect} />
 
-        <main id="main" className="editor-main" tabIndex={-1}>
-          {children}
-        </main>
+          <main id="main" className="editor-main" tabIndex={-1}>
+            {children}
+          </main>
 
-        <StatusBar file={activeFile} line={line} progress={displayProgress} />
-      </div>
+          {/* The one 3D character: fixed, above the content, below the chrome. */}
+          <MascotStage />
+
+          <StatusBar file={activeFile} line={line} progress={displayProgress} />
+        </div>
+      </MascotBubbleProvider>
     </ScrollSectionContext.Provider>
   )
 }

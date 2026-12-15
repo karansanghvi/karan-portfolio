@@ -9,7 +9,11 @@ interface SectionPlaceholderProps {
 function SectionPlaceholder({ section }: SectionPlaceholderProps) {
   return (
     <section id={section.id} className="section-placeholder">
-      <div className="section-placeholder__label">{section.label}</div>
+      <div className="section-placeholder__row">
+        <div className="section-placeholder__label">{section.label}</div>
+        {/* Right-side zone so the 3D character has a spot to land. */}
+        <div className="section-placeholder__zone" data-mascot-zone aria-hidden="true" />
+      </div>
     </section>
   )
 }

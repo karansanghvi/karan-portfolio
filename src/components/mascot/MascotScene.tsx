@@ -1,4 +1,4 @@
-import { useEffect, useMemo, type RefObject } from 'react'
+import { memo, useEffect, useMemo, type RefObject } from 'react'
 import { MaterialsContext, createKeyMaterials, createMaterials, disposeMaterials } from './materials'
 import Character from './parts/Character'
 import Desk from './parts/Desk'
@@ -50,4 +50,5 @@ function MascotScene({ controls, still }: MascotSceneProps) {
   )
 }
 
-export default MascotScene
+/** Memoised: Mascot3D re-renders while he travels, the scene doesn't need to. */
+export default memo(MascotScene)

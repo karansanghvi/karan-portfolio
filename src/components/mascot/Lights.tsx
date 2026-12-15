@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { lights } from './mascotTheme'
 
 const { hemisphere, key, rim, fill, screenGlow } = lights
@@ -38,4 +39,4 @@ function Lights() {
   )
 }
 
-export default Lights
+export default memo(Lights)

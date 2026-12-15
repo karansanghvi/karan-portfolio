@@ -6,24 +6,25 @@ import { isWebGLAvailable } from './webgl'
 const Mascot3D = lazy(() => import('./Mascot3D'))
 
 interface MascotSlotProps {
-  /** Display scale, at most 1 (see Mascot3D). */
-  scale?: number
+  /** Base facing angle in radians (see Mascot3D). */
+  faceY?: number
+  /** Travel tilt in degrees (see Mascot3D). */
+  tiltDeg?: number
 }
 
 /**
  * Lazy-loads Mascot3D after first paint. While it loads (or if WebGL is
  * missing or fails) an empty box of the same size keeps the layout stable.
  */
-function MascotSlot({ scale = 1 }: MascotSlotProps) {
-  const size = MASCOT_CANVAS_SIZE * Math.min(1, Math.max(0, scale))
-  const placeholder = <div style={{ width: size, height: size }} aria-hidden="true" />
+function MascotSlot({ faceY, tiltDeg }: MascotSlotProps) {
+  const placeholder = <div style={{ width: MASCOT_CANVAS_SIZE, height: MASCOT_CANVAS_SIZE }} />
 
   if (!isWebGLAvailable()) return placeholder
 
   return (
     <MascotErrorBoundary fallback={placeholder}>
       <Suspense fallback={placeholder}>
-        <Mascot3D scale={scale} />
+        <Mascot3D faceY={faceY} tiltDeg={tiltDeg} />
       </Suspense>
     </MascotErrorBoundary>
   )

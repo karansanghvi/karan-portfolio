@@ -1,0 +1,155 @@
+import { useLayoutEffect, useRef, useState } from 'react'
+import { sections } from '../../data/sections'
+import { useMediaQuery } from '../../hooks/useMediaQuery'
+import { subscribeScrollFrames } from '../../hooks/useScrollSection'
+import { MASCOT_CANVAS_SIZE } from './canvasSize'
+import { useMascotBubble } from './mascotBubble'
+import { moveAt, path, placementFor, type PathEnv } from './mascotPath'
+import MascotSlot from './MascotSlot'
+import { isWebGLAvailable } from './webgl'
+import './MascotStage.css'
+
+/** The canvas is drawn at the design's largest scale (1.3); smaller spots scale it down. */
+const CANVAS_SCALE = MASCOT_CANVAS_SIZE / 300
+const HALF = MASCOT_CANVAS_SIZE / 2
+/** How long the bubble stays up after a section change on phones. */
+const MOBILE_BUBBLE_MS = 2500
+/** Keeps the bubble readable when he is tiny (the design's max(0.3, scale)). */
+const MIN_BUBBLE_SCALE = 0.3
+
+function rectOf(selector: string): DOMRect | null {
+  const el = document.querySelector(selector)
+  if (!el) return null
+  const r = el.getBoundingClientRect()
+  return r.width > 0 || r.height > 0 ? r : null
+}
+
+/** Measures only what this frame needs, so a scroll frame reads at most a few rects. */
+function measureEnv(mobile: boolean, reduced: boolean): PathEnv {
+  return {
+    W: document.documentElement.clientWidth || window.innerWidth,
+    H: window.innerHeight,
+    mobile,
+    reduced,
+    zoneX: (k) => {
+      const r = rectOf(`#${sections[k].id} [data-mascot-zone]`)
+      return r ? r.left + r.width / 2 : null
+    },
+    get projectsY() {
+      const r = rectOf('#projhead')
+      return r ? r.top + (r.height || 240) / 2 : null
+    },
+    get heroMobileY() {
+      const r = rectOf('#hero-mascot-mobile')
+      return r ? r.top + r.height / 2 : null
+    },
+  }
+}
+
+/** Viewport tops of all sections, and how far the page can still scroll. */
+function measureSections() {
+  const tops = sections.map((s) => document.getElementById(s.id)?.getBoundingClientRect().top ?? Infinity)
+  const remaining = Math.max(0, document.documentElement.scrollHeight - window.innerHeight - window.scrollY)
+  return { tops, remaining }
+}
+
+interface StageView {
+  near: number
+  faceY: number
+  tiltDeg: number
+  /** Bubble recently changed (phones show it briefly). */
+  fresh: boolean
+  /** Mid-travel on desktop: the section bubble fades out. */
+  travelling: boolean
+}
+
+/**
+ * The single fixed layer the 3D character lives in. It follows the scroll
+ * tracker frame by frame and moves by CSS transform, written straight to the
+ * DOM; React only re-renders when the bubble or his facing changes.
+ */
+function MascotStage() {
+  const layer = useRef<HTMLDivElement>(null)
+  const mobile = useMediaQuery('(max-width: 1000px)')
+  const reduced = useMediaQuery('(prefers-reduced-motion: reduce)')
+  const { override } = useMascotBubble()
+  const [view, setView] = useState<StageView>({
+    near: 0,
+    faceY: -path.sides[0] * path.faceAmount,
+    tiltDeg: 0,
+    fresh: false,
+    travelling: false,
+  })
+
+  useLayoutEffect(() => {
+    const el = layer.current
+    if (!el) return
+    let first = true
+    let lastNear = -1
+    let timer = 0
+    let raf = 0
+
+    // The tracker's frames are the trigger; the move itself is timed from section edges.
+    const unsubscribe = subscribeScrollFrames(() => {
+      const { tops, remaining } = measureSections()
+      const p = placementFor(
+        moveAt(tops, window.innerHeight, remaining, reduced, mobile),
+        measureEnv(mobile, reduced),
+      )
+      const scale = p.s / CANVAS_SCALE
+      el.style.transform =
+        `translate3d(${(p.x - HALF).toFixed(1)}px, ${(p.y - HALF).toFixed(1)}px, 0) ` +
+        `scale(${scale.toFixed(3)}) rotate(${(p.tiltDeg * path.layerTilt).toFixed(2)}deg)`
+      el.style.opacity = p.opacity < 1 ? p.opacity.toFixed(3) : ''
+      el.style.setProperty('--bubble-scale', (CANVAS_SCALE / Math.max(MIN_BUBBLE_SCALE, p.s)).toFixed(3))
+
+      if (first) {
+        // Place him before the first paint, then turn on the smoothing.
+        first = false
+        raf = requestAnimationFrame(() => el.classList.add('mascot-stage--ready'))
+      }
+
+      const nearChanged = lastNear !== -1 && p.near !== lastNear
+      lastNear = p.near
+      if (nearChanged) {
+        window.clearTimeout(timer)
+        timer = window.setTimeout(() => setView((v) => ({ ...v, fresh: false })), MOBILE_BUBBLE_MS)
+      }
+      const faceY = Math.round(p.faceY * 1000) / 1000
+      const tiltDeg = Math.round(p.tiltDeg * 100) / 100
+      const travelling = !mobile && p.e > path.bubbleHidden.from && p.e <= path.bubbleHidden.to
+      setView((v) =>
+        v.near === p.near && v.faceY === faceY && v.tiltDeg === tiltDeg && v.travelling === travelling && !nearChanged
+          ? v
+          : { near: p.near, faceY, tiltDeg, travelling, fresh: nearChanged || v.fresh },
+      )
+    })
+
+    return () => {
+      unsubscribe()
+      window.clearTimeout(timer)
+      cancelAnimationFrame(raf)
+    }
+  }, [mobile, reduced])
+
+  const corner = mobile && view.near > 0
+  const hasOverride = override !== null
+  // Desktop: always up while resting, faded out mid-travel. Phones: in the hero
+  // and briefly after each change. An override (Phase 8) always shows.
+  const visible =
+    isWebGLAvailable() &&
+    (hasOverride || (mobile ? view.near === 0 || view.fresh : !view.travelling))
+  const text = override ?? sections[view.near].bubble
+  const bubbleClass = ['mascot-stage__bubble', corner && 'mascot-stage__bubble--right', !visible && 'mascot-stage__bubble--hidden']
+    .filter(Boolean)
+    .join(' ')
+
+  return (
+    <div ref={layer} className="mascot-stage" aria-hidden="true">
+      <div className={bubbleClass}>{text}</div>
+      <MascotSlot faceY={view.faceY} tiltDeg={view.tiltDeg} />
+    </div>
+  )
+}
+
+export default MascotStage
