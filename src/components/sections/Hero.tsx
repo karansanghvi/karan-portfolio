@@ -21,7 +21,7 @@ const mobileScale = (width: number) =>
 function Hero() {
   const isMobile = useMediaQuery('(max-width: 1000px)')
   const viewportWidth = useViewportWidth()
-  const { prompt, greeting, intro, currentlyLabel, currently, actions, scrollHint } = profile.hero
+  const { prompt, greeting, intro, actions, scrollHint } = profile.hero
 
   return (
     <section id="hero" className="hero">
@@ -47,15 +47,6 @@ function Hero() {
         <RoleTicker />
 
         <p className="hero__intro">{intro}</p>
-
-        <div className="hero__currently">
-          <span>{currentlyLabel}</span>
-          {currently.map((item) => (
-            <span key={item.highlight} className="hero__currently-item">
-              {item.prefix} <span style={{ color: item.color }}>{item.highlight}</span>
-            </span>
-          ))}
-        </div>
 
         <div className="hero__actions">
           {actions.map((action) => (

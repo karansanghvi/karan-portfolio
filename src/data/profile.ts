@@ -17,12 +17,6 @@ export const profile: Profile = {
     rolePrompt: '>',
     intro:
       'M.S. Computer Science at Northeastern University, Seattle. I build full-stack products, ML tools and mobile apps, and I ship them to production.',
-    currentlyLabel: '// currently:',
-    currently: [
-      { prefix: 'building', highlight: 'Triage', color: '#5EEAD4' },
-      { prefix: 'events & ops', highlight: '@GameCube', color: '#FFB454' },
-      { prefix: 'mentor', highlight: '@NU Buddies', color: '#C3A6FF' },
-    ],
     actions: [
       { label: './view-projects', href: '#projects', variant: 'primary' },
       { label: 'contact --me', href: '#contact', variant: 'secondary' },

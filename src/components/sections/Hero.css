@@ -76,26 +76,13 @@
   color: var(--color-comment);
 }
 
-/* ---- Intro + currently ---- */
+/* ---- Intro + actions ---- */
 .hero__intro {
   margin: 20px 0 0;
   max-width: 600px;
   font-size: var(--fs-xl);
   line-height: var(--lh-body);
   color: var(--color-intro);
-}
-
-.hero__currently {
-  margin-top: 18px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
-  font: var(--weight-medium) var(--fs-sm) var(--font-mono);
-  color: var(--color-comment);
-}
-
-.hero__currently-item {
-  color: var(--color-body);
 }
 
 .hero__actions {

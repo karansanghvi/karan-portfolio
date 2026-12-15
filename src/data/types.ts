@@ -46,12 +46,6 @@ export interface Link {
 
 /* ---------------- profile.ts ---------------- */
 
-export interface CurrentlyItem {
-  prefix: string
-  highlight: string
-  color: HexColor
-}
-
 export interface HeroAction extends Link {
   variant: 'primary' | 'secondary' | 'ghost'
 }
@@ -80,8 +74,6 @@ export interface Profile {
     roles: string[]
     rolePrompt: string
     intro: string
-    currentlyLabel: string
-    currently: CurrentlyItem[]
     actions: HeroAction[]
     scrollHint: string
   }
