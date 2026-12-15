@@ -147,7 +147,14 @@ function MascotStage() {
   return (
     <div ref={layer} className="mascot-stage" aria-hidden="true">
       <div className={bubbleClass}>{text}</div>
-      <MascotSlot faceY={view.faceY} tiltDeg={view.tiltDeg} />
+      <MascotSlot
+        faceY={view.faceY}
+        tiltDeg={view.tiltDeg}
+        // `near` flips to the next section at the travel midpoint (e > 0.5), so the
+        // pose swaps while he is smallest and most faded.
+        pose={sections[view.near].mascotPose}
+        thinkingFast={hasOverride}
+      />
     </div>
   )
 }

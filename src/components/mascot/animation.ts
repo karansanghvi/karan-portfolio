@@ -1,5 +1,5 @@
 import { CODE_LENGTH } from './textures'
-import { flatColors, motion, restingPose, type IdleWindow } from './mascotTheme'
+import { flatColors, motion, poses, restingPose, type IdleWindow } from './mascotTheme'
 
 /** Inputs that steer the scene from outside (pointer and Phase 6c travel). */
 export interface PoseInput {
@@ -15,7 +15,17 @@ export interface PoseInput {
 export interface ArmPose {
   rx: number
   rz: number
+  /** Wrist turns (waving, holding the diploma). */
+  handRy: number
+  handRz: number
   fingerY: number[]
+}
+
+export interface LegPose {
+  /** Heel lift (about the toe). */
+  rx: number
+  /** Lean from the ankle, so the top follows the hips while the foot stays put. */
+  rz: number
 }
 
 export interface SteamPose {
@@ -28,14 +38,48 @@ export interface SteamPose {
 export interface Pose {
   rootX: number
   rootY: number
+  /** Scene shift and size (standing poses step the scene aside to fit). */
+  rootPosX: number
+  rootPosY: number
+  rootScale: number
+  /** Where he stands, relative to his seat (moves only during a pose blend). */
+  charX: number
+  charY: number
+  charZ: number
+  /** Hip shift (root space): the upper body moves, the feet don't. */
+  hipX: number
+  hipZ: number
+  /** The legs' turn (root space): cancels the scene's sway so the feet stay planted. */
+  legsYaw: number
+  /** Upper body turn / lean around `poses.pivot`. */
+  charRotX: number
+  charRotY: number
+  charRotZ: number
   headX: number
   headY: number
+  headZ: number
+  /** Eyes glancing up. */
+  eyeY: number
   glassesY: number
   mouthScaleX: number
   mouthScaleY: number
   bodyX: number
   eyeScaleY: number
   arms: ArmPose[]
+  legs: LegPose[]
+  /** Prop weights, 0 (hidden) … 1 (full size). */
+  deskShow: number
+  phonesShow: number
+  legsShow: number
+  capShow: number
+  diplomaShow: number
+  tasselX: number
+  tasselZ: number
+  /** Floor shadow centre and size (root space). */
+  shadowX: number
+  shadowZ: number
+  shadowScaleX: number
+  shadowScaleZ: number
   steam: SteamPose[]
   haloOpacity: number
   /** 1 while typing, 0 during the idle moments. */
@@ -51,19 +95,56 @@ export const smoothstep = (a: number, b: number, v: number) => {
 export const idleWeight = (phase: number, [start, end, blend]: IdleWindow) =>
   smoothstep(start, start + blend, phase) * (1 - smoothstep(end - blend, end, phase))
 
-const ARM_SIDES = [-1, 1]
-const FINGERS = [0, 1, 2, 3]
+export const ARM_SIDES = [-1, 1]
+export const FINGERS = [0, 1, 2, 3]
+
+/**
+ * The scene's turn: base facing, slow sway and pointer yaw (both × `gain`),
+ * plus the travel tilt.
+ */
+export function sceneYaw(t: number, input: PoseInput, gain = 1) {
+  const { sway, pointer } = motion
+  const tilt = (input.tiltDeg * Math.PI) / 180
+  return input.faceY + (Math.sin(t * sway.speed) * sway.amount + input.mx * pointer.yaw) * gain + tilt * motion.tiltGain
+}
 const STEAM_OFFSETS = [0, 1, 2].map((k) => k / 3)
 
-/** The full animated pose at time `t` (seconds), ported from the design's `loop()`. */
+/** Scene and figure transforms of the seated poses (the Phase 6a placement). */
+const SEATED = {
+  rootPosX: 0,
+  rootPosY: 0,
+  rootScale: 1,
+  charX: 0,
+  charY: 0,
+  charZ: 0,
+  hipX: 0,
+  hipZ: 0,
+  legsYaw: 0,
+  charRotX: 0,
+  charRotY: 0,
+  charRotZ: 0,
+  legs: ARM_SIDES.map(() => ({ rx: 0, rz: 0 })),
+  deskShow: 1,
+  phonesShow: 1,
+  legsShow: 0,
+  capShow: 0,
+  diplomaShow: 0,
+  tasselX: 0,
+  tasselZ: 0,
+  shadowX: poses.floorShadow.typing.x,
+  shadowZ: poses.floorShadow.typing.z,
+  shadowScaleX: poses.floorShadow.typing.scaleX,
+  shadowScaleZ: poses.floorShadow.typing.scaleZ,
+}
+
+/** The full animated typing pose at time `t` (seconds), ported from the design's `loop()`. */
 export function computePose(t: number, input: PoseInput): Pose {
-  const { idle, arms, fingers, head, sway, pointer, blink, halo, steam } = motion
+  const { idle, arms, fingers, head, pointer, blink, halo, steam } = motion
   const phase = t % idle.period
   const wLook = idleWeight(phase, idle.look)
   const wGlasses = idleWeight(phase, idle.glasses)
   const wStretch = idleWeight(phase, idle.stretch)
   const wType = 1 - idleWeight(phase, idle.typingPause)
-  const tilt = (input.tiltDeg * Math.PI) / 180
 
   const armPoses = ARM_SIDES.map((side, k) => {
     const tap = arms.tap.reduce((sum, s) => sum + Math.sin(t * s.freq + k * s.phase) * s.amp, 0) * wType
@@ -82,16 +163,13 @@ export function computePose(t: number, input: PoseInput): Pose {
           fingers.lift *
           wType,
     )
-    return { rx, rz, fingerY }
+    return { rx, rz, handRy: 0, handRz: 0, fingerY }
   })
 
   return {
-    rootY:
-      input.faceY +
-      Math.sin(t * sway.speed) * sway.amount +
-      input.mx * pointer.yaw +
-      tilt * motion.tiltGain,
+    rootY: sceneYaw(t, input),
     rootX: input.my * pointer.pitch,
+    ...SEATED,
     headY:
       Math.sin(t * head.swaySpeed) * head.swayAmount * (1 - wLook) +
       Math.sin(t * head.lookSwaySpeed) * head.lookSwayAmount * wLook,
@@ -102,6 +180,8 @@ export function computePose(t: number, input: PoseInput): Pose {
     mouthScaleX: 1 + motion.smile.x * wLook,
     mouthScaleY: 1 + motion.smile.y * wLook,
     bodyX: motion.bodyStretchLean * wStretch,
+    headZ: 0,
+    eyeY: 0,
     eyeScaleY: t % blink.period < blink.duration ? blink.closedScale : 1,
     arms: armPoses,
     steam: STEAM_OFFSETS.map((o) => {

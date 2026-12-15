@@ -1,15 +1,19 @@
-import { flatColors } from '../mascotTheme'
+import { flatColors, props } from '../mascotTheme'
 import { useMaterials } from '../materials'
 import { REST_POSE, useRig } from '../rig'
 import Glasses from './Glasses'
+import GradCap from './GradCap'
+import OwnMaterials from '../OwnMaterials'
 import Hair from './Hair'
 import Headphones from './Headphones'
 import Part from './Part'
 
-/** Head: skin, ears, eyes, mouth, stubble, mustache, hair, glasses and headphones. */
+const { ears } = props
+
+/** Head: skin, ears, eyes, mouth, stubble, mustache, hair, glasses, headphones and the graduation cap. */
 function Head() {
   const m = useMaterials()
-  const { head, eyes, glasses, mouth } = useRig()
+  const { head, eyes, glasses, mouth, headphones } = useRig()
 
   return (
     <group ref={head} position={[0, 3.34, -0.3]} rotation={[REST_POSE.headX, REST_POSE.headY, 0]}>
@@ -17,9 +21,15 @@ function Head() {
         <sphereGeometry args={[0.66, 40, 40]} />
       </Part>
       <Hair />
-      {[-0.65, 0.65].map((x) => (
-        <Part key={x} material={m.skin} position={[x, -0.02, 0]}>
-          <sphereGeometry args={[0.13, 16, 16]} />
+      {[-1, 1].map((side) => (
+        <Part
+          key={side}
+          material={m.skin}
+          position={[side * ears.x, ears.y, 0]}
+          rotation={[0, side * ears.turn, 0]}
+          scale={ears.scale}
+        >
+          <sphereGeometry args={[ears.radius, 20, 16]} />
         </Part>
       ))}
       {[-0.23, 0.23].map((x, k) => (
@@ -47,7 +57,13 @@ function Head() {
         <capsuleGeometry args={[0.032, 0.18, 6, 12]} />
         <meshStandardMaterial color={flatColors.mustache} roughness={1} transparent opacity={flatColors.mustacheOpacity} />
       </mesh>
-      <Headphones />
+      {/* Own materials, so they can fade out without fading the cap's amber. */}
+      <OwnMaterials>
+        <group ref={headphones}>
+          <Headphones />
+        </group>
+      </OwnMaterials>
+      <GradCap />
     </group>
   )
 }

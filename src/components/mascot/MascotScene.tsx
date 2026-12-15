@@ -1,12 +1,11 @@
 import { memo, useEffect, useMemo, type RefObject } from 'react'
 import { MaterialsContext, createKeyMaterials, createMaterials, disposeMaterials } from './materials'
+import { lights } from './mascotTheme'
 import Character from './parts/Character'
-import Desk from './parts/Desk'
-import DeskProps from './parts/DeskProps'
+import DeskSetup from './parts/DeskSetup'
+import FloorMat from './parts/FloorMat'
 import FloorShadow from './parts/FloorShadow'
-import GamingChair from './parts/GamingChair'
-import Keyboard, { KEY_COUNT } from './parts/Keyboard'
-import Monitor from './parts/Monitor'
+import { KEY_COUNT } from './parts/Keyboard'
 import { REST_POSE, RigContext, createRig } from './rig'
 import { createCodeScreenTexture } from './textures'
 import { useMascotAnimation, type MascotControls } from './useMascotAnimation'
@@ -31,20 +30,27 @@ function MascotScene({ controls, still }: MascotSceneProps) {
   )
 
   useMascotAnimation(rig, controls, still)
-  const { root } = rig
+  const { root, glow } = rig
+  const { screenGlow } = lights
 
   return (
     <MaterialsContext.Provider value={materials}>
       <RigContext.Provider value={rig}>
         <group ref={root} rotation={[REST_POSE.rootX, REST_POSE.rootY, 0]}>
+          <FloorMat />
           <FloorShadow />
-          <GamingChair />
+          <DeskSetup />
           <Character />
-          <Desk />
-          <Keyboard />
-          <Monitor />
-          <DeskProps />
         </group>
+        {/* The monitor's glow stays in world space, as in the design; it dims with the desk setup. */}
+        <pointLight
+          ref={glow}
+          color={screenGlow.color}
+          intensity={screenGlow.intensity}
+          distance={screenGlow.distance}
+          decay={0}
+          position={screenGlow.position}
+        />
       </RigContext.Provider>
     </MaterialsContext.Provider>
   )

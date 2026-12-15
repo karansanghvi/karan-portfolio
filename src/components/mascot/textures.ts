@@ -121,14 +121,19 @@ export function createLogoTexture() {
 }
 
 /** Soft radial shadow under the desk and chair. */
-export function createFloorShadowTexture() {
+/** A black radial gradient; `stops` are [position 0–1, opacity] pairs. */
+export function createFloorShadowTexture(
+  stops: [number, number][] = [
+    [0, 0.6],
+    [1, 0],
+  ],
+) {
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = 128
   const ctx = canvas.getContext('2d')
   if (ctx) {
     const gradient = ctx.createRadialGradient(64, 64, 0, 64, 64, 64)
-    gradient.addColorStop(0, 'rgba(0,0,0,.6)')
-    gradient.addColorStop(1, 'rgba(0,0,0,0)')
+    stops.forEach(([at, alpha]) => gradient.addColorStop(at, `rgba(0,0,0,${alpha})`))
     ctx.fillStyle = gradient
     ctx.fillRect(0, 0, 128, 128)
   }

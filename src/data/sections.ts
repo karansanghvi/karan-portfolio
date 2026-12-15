@@ -7,12 +7,14 @@ export const sections: Section[] = [
     file: 'hero.tsx',
     dot: '#7AB8FF',
     bubble: "Hello coders! I'm Karan",
+    mascotPose: 'typing',
   },
   {
     id: 'about',
     file: 'about.md',
     dot: '#5EEAD4',
     bubble: 'Get to know me',
+    mascotPose: 'waving',
     label: '// 02 — about.md',
     heading: [
       { text: 'const', color: '#C3A6FF' },
@@ -27,6 +29,7 @@ export const sections: Section[] = [
     file: 'skills.json',
     dot: '#FFB454',
     bubble: 'My toolkit',
+    mascotPose: 'typing',
     label: '// 03 — skills.json',
     heading: [
       { text: 'import', color: '#C3A6FF' },
@@ -39,6 +42,7 @@ export const sections: Section[] = [
     file: 'education.yml',
     dot: '#FF8FB1',
     bubble: 'Where I studied',
+    mascotPose: 'graduate',
     label: '// 04 — education.yml',
     heading: [{ text: 'cat', color: '#C3A6FF' }, { text: ' education.yml' }],
   },
@@ -47,6 +51,7 @@ export const sections: Section[] = [
     file: 'experience.log',
     dot: '#C3A6FF',
     bubble: "Where I've worked",
+    mascotPose: 'typing',
     label: '// 05 — experience.log',
     heading: [
       { text: 'git', color: '#C3A6FF' },
@@ -59,6 +64,7 @@ export const sections: Section[] = [
     file: 'projects/',
     dot: '#A6E3A1',
     bubble: "Things I've built",
+    mascotPose: 'typing',
     label: '// 06 — projects/',
     heading: [
       { text: 'ls', color: '#C3A6FF' },
@@ -73,6 +79,7 @@ export const sections: Section[] = [
     file: 'ask_karan.py',
     dot: '#FFB454',
     bubble: 'Ask me anything!',
+    mascotPose: 'thinking',
     label: '// 07 — ask_karan.py',
     heading: [
       { text: 'await', color: '#C3A6FF' },
@@ -90,6 +97,7 @@ export const sections: Section[] = [
     file: 'contact.sh',
     dot: '#E2E8F0',
     bubble: "Let's build together!",
+    mascotPose: 'waving',
     label: '// 08 — contact.sh',
     heading: [
       { text: "Let's build " },

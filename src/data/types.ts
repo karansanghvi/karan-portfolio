@@ -106,6 +106,9 @@ export interface Profile {
 
 /* ---------------- sections.ts ---------------- */
 
+/** What the 3D character acts out while resting at a section. */
+export type MascotPose = 'typing' | 'waving' | 'graduate' | 'thinking'
+
 export interface Section {
   id: SectionId
   /** File-tab label, e.g. 'about.md'. */
@@ -114,6 +117,8 @@ export interface Section {
   dot: HexColor
   /** What the character says when it reaches this section. */
   bubble: string
+  /** The pose the character switches to on his way here. */
+  mascotPose: MascotPose
   /** Comment line above the heading, e.g. '// 02 — about.md'. Hero has none. */
   label?: string
   /** Section heading as code-coloured segments. Hero has none. */

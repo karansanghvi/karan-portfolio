@@ -1,13 +1,16 @@
 import { useMaterials } from '../materials'
 import { REST_POSE, useRig } from '../rig'
+import Diploma from './Diploma'
 import Part from './Part'
 
 const SIDES = [-1, 1]
+/** The right hand (viewer's right) holds the diploma. */
+const RIGHT = 1
 
-/** Blazer sleeves reaching to the keyboard, with hands and four fingers each. */
+/** Blazer sleeves reaching to the keyboard, with hands and four fingers each (and the diploma). */
 function Arms() {
   const m = useMaterials()
-  const { arms, fingers } = useRig()
+  const { arms, hands, fingers } = useRig()
 
   return (
     <group>
@@ -21,7 +24,7 @@ function Arms() {
           <Part material={m.blazer} position={[0, -0.5, 0]}>
             <capsuleGeometry args={[0.17, 0.75, 8, 16]} />
           </Part>
-          <group position={[0, -1.05, 0]}>
+          <group ref={hands[k]} position={[0, -1.05, 0]}>
             <Part material={m.skin}>
               <sphereGeometry args={[0.16, 20, 20]} />
             </Part>
@@ -30,6 +33,7 @@ function Arms() {
                 <capsuleGeometry args={[0.035, 0.1, 4, 8]} />
               </Part>
             ))}
+            {k === RIGHT && <Diploma />}
           </group>
         </group>
       ))}

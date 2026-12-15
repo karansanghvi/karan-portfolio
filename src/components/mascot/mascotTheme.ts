@@ -44,6 +44,11 @@ export const materialSpecs = {
   coffee: mat(0x3b2414, 0.4),
   pot: mat(0xc2603f, 0.8),
   leaf: mat(0x4ade80, 0.7),
+  /** Phase 6d props: trousers and shoes, graduation cap, diploma. */
+  trousers: mat(0x111216, 0.75),
+  shoe: mat(0x1b1d22, 0.4, 0.15),
+  capCloth: mat(0x0c0d10, 0.85),
+  paper: mat(0xf3efe2, 0.75),
 } satisfies Record<string, MaterialSpec>
 
 export type MaterialName = keyof typeof materialSpecs
@@ -60,6 +65,11 @@ export const flatColors = {
   steam: 0xcbd5e1,
   steamOpacity: 0.5,
   keyIdle: 0x2f3a4c,
+  /**
+   * Standing poses' floor mat, unlit so it stays the site's surface-2 colour:
+   * a touch lighter than the page background (#0A0D12).
+   */
+  floorMat: 0x141a23,
 } as const
 
 export const camera = {
@@ -201,4 +211,171 @@ export const motion = {
 
   /** Longest step the clock takes in one frame (avoids jumps after a pause). */
   maxStep: 0.1,
+}
+
+/** A loop window: [start, end, blend] seconds within a pose's period (see `idleWeight`). */
+export type PoseWindow = IdleWindow
+
+/**
+ * Phase 6d section poses. Angles in radians, times in seconds, lengths in
+ * scene units (the head is 0.66 across). Arm angles are the arm group's
+ * rotation: rx swings it forward/up, rz out to the side (× side for both arms).
+ * "Right hand" is the viewer's right arm (k = 1), as in the idle cycle.
+ */
+export const poses = {
+  /** Blend time between the outgoing and incoming pose (lands in the travel dip). */
+  blendSeconds: 0.5,
+  /** The character turns and leans around this point (his seat / hips). */
+  pivot: [0, 1.1, -0.4] as Vec3,
+
+  /**
+   * Desk setup and headphones: shown only while typing. They shrink toward
+   * `minScale` as they fade during the pose blend, then are hidden.
+   */
+  deskSetup: { centre: [0, 1.4, 0.2] as Vec3, minScale: 0.6 },
+  headphones: { minScale: 0.85 },
+
+  /** The soft floor shadow: under the desk setup while typing, under him when standing. */
+  floorShadow: {
+    typing: { x: 0, z: -0.1, scaleX: 1, scaleZ: 1 },
+    /** Round (the texture plane is 5.6 × 2.4), so turning never changes its shape. */
+    standing: { scaleX: 0.32, scaleZ: 0.75 },
+  },
+
+  /** Shared by waving, graduate and thinking (no desk: he stands alone, centred). */
+  standing: {
+    /** Where he stands, relative to his seat: on the scene's turning axis, so he stays centred. */
+    spot: [0, 0, 0.4] as Vec3,
+    /**
+     * Scene shift and size while standing (the camera never moves). Sized so
+     * the mat's front edge and the cap's top have equal margins in the canvas.
+     */
+    scene: { x: 0, y: 0.36, scale: 0.92 },
+    /** Share of the scene's sway and pointer yaw kept while standing. */
+    swayGain: 0.4,
+    /** How much he turns back toward the camera (1 = faces it fully; less leaves a turn toward the content). */
+    faceCamera: 0.65,
+    /** Relaxed hanging arm. */
+    armHang: { rx: 0.06, rz: 0.12 },
+    headX: 0.02,
+    /** Gentle idle sway of his body. */
+    idleSway: { speed: 0.9, amount: 0.015 },
+  },
+
+  waving: {
+    period: 7,
+    /** Arm up for a few waves, then down. */
+    raise: [0, 3.4, 0.45] as PoseWindow,
+    /** Small weight shift while the arm rests. */
+    shift: [4.0, 6.4, 0.7] as PoseWindow,
+    /**
+     * Raised arm. It comes up in front of him (rx), not out to the side, so the
+     * hand never swings past the canvas edge; the wave is a side-to-side rz.
+     */
+    arm: { rx: -2.75, rz: 0.35 },
+    wave: { speed: 8.5, amount: 0.2, wrist: 0.32 },
+    /** Wrist turn so the palm and fingers face the camera with the arm up. */
+    palmTurn: Math.PI,
+    shiftSide: { x: 0.07, tilt: 0.035 },
+    /** Still (reduced motion): arm up, mid-wave. */
+    stillWave: 0.5,
+  },
+
+  graduate: {
+    period: 6,
+    lift: [2.8, 5.0, 0.6] as PoseWindow,
+    /** Right hand holding the diploma in front of his chest, and lifted up. */
+    hold: { rx: -1.2, rz: -0.32, handRz: 0 },
+    raised: { rx: -2.7, rz: 0.32, handRz: 0.25 },
+    /** He looks up a little as he lifts it. */
+    liftHeadX: -0.12,
+    tassel: { speed: 1.8, amount: 0.2, sideSpeed: 1.3, sideAmount: 0.1, liftKick: 0.25 },
+  },
+
+  thinking: {
+    /** Weight on one leg: hips shifted and tilted (feet stay planted). */
+    weight: { x: 0.08, tilt: 0.04 },
+    /** A slight lean back. */
+    lean: -0.04,
+    /** Right hand up at the right side of his chin (aimed so the arm doesn't cross his chest). */
+    arm: { rx: -1.98, rz: -0.6, handRz: -0.4 },
+    /** Left arm folded across his waist. */
+    fold: { rx: -0.71, rz: 0.61, handRz: 0.5 },
+    head: { x: -0.14, y: 0.12, z: 0.16 },
+    /** Eyes glance up. */
+    eyeLift: 0.05,
+    sway: { speed: 0.5, amount: 0.02, headAmount: 0.04 },
+    /** Chin taps: rate in rad/s (eased when it changes), and how far the hand lifts. */
+    tap: { rate: 2.6, fastRate: 6.5, ease: 3, amount: 0.06, finger: 0.05 },
+  },
+} satisfies Record<string, unknown>
+
+/** Sizes of the Phase 6d props. */
+export const props = {
+  /** Below this weight a prop is hidden instead of drawn tiny. */
+  hideBelow: 0.01,
+  /**
+   * Ears: flattened ovals, turned slightly forward. Only seen without the
+   * headphones (the cups cover them while typing).
+   */
+  ears: { x: 0.64, y: -0.02, radius: 0.13, scale: [0.55, 1.1, 0.85] as Vec3, turn: 0.35 },
+  legs: {
+    /** Feet apart (each leg's x, from his centre). */
+    footX: 0.28,
+    /** Trousers run from the ankle (where they lean from) up into the hips. */
+    ankleY: 0.16,
+    hipY: 1.12,
+    trouserRadius: 0.19,
+    /** Shoe: a flattened sphere whose bottom rests exactly on the floor (y = 0). */
+    shoe: { radius: 0.2, scale: [1, 0.5, 1.45] as Vec3, z: 0.09 },
+    /** Heel lift (radians, about the toe) on the unweighted leg during a weight shift. */
+    heelLift: 0.14,
+  },
+  /** A small, dark, tight shadow under each shoe, on top of the soft floor shadow. */
+  contactShadow: {
+    /** A little larger than the shoe, so it shows around it from the camera's low angle. */
+    radius: 0.36,
+    /** Stretched along the shoe. */
+    scaleZ: 1.35,
+    y: 0.006,
+    /** Nudged back and left, away from the key light. */
+    offsetX: -0.04,
+    offsetZ: -0.05,
+    /** Radial gradient stops: [position, opacity]. */
+    stops: [
+      [0, 0.95],
+      [0.45, 0.7],
+      [1, 0],
+    ] as [number, number][],
+  },
+  /**
+   * Round floor mat he stands on (standing poses only; it replaces the desk as
+   * his ground). Its top is the floor, y = 0.
+   */
+  floorMat: {
+    /** About 1.5 × his shoulder width (≈ 1.8). */
+    radius: 1.35,
+    thickness: 0.05,
+    rim: { tube: 0.016, opacity: 0.75 },
+    /** Faint glow just outside the rim, flat on the floor. */
+    glow: { width: 0.22, opacity: 0.18, y: 0.002 },
+    minScale: 0.8,
+  },
+  cap: {
+    /** Snug on his head (no headphone band under it any more). */
+    skull: { radius: 0.6, y: 0.42, scale: [1.08, 0.85, 1.1] as Vec3, coverage: 0.42 },
+    board: { size: 1.35, thickness: 0.06, y: 0.92 },
+    tilt: -0.12,
+    button: { radius: 0.06, height: 0.03 },
+    cord: { radius: 0.012, length: 0.56 },
+    /** The tassel hangs from the front-right edge of the board. */
+    tassel: { x: 0.52, z: 0.24, string: 0.3, radius: 0.04, length: 0.16 },
+  },
+  diploma: {
+    radius: 0.075,
+    length: 0.72,
+    /** Where it sits in the hand. */
+    offset: [0, -0.06, 0.12] as Vec3,
+    ribbon: { radius: 0.082, tube: 0.018, bow: 0.04 },
+  },
 }

@@ -1,9 +1,9 @@
 import { memo } from 'react'
 import { lights } from './mascotTheme'
 
-const { hemisphere, key, rim, fill, screenGlow } = lights
+const { hemisphere, key, rim, fill } = lights
 
-/** Hemisphere, key light with soft shadows, teal rim, amber fill and teal screen glow. */
+/** Hemisphere, key light with soft shadows, teal rim and amber fill (the screen glow lives in MascotScene). */
 function Lights() {
   return (
     <>
@@ -27,13 +27,6 @@ function Lights() {
         distance={fill.distance}
         decay={0}
         position={fill.position}
-      />
-      <pointLight
-        color={screenGlow.color}
-        intensity={screenGlow.intensity}
-        distance={screenGlow.distance}
-        decay={0}
-        position={screenGlow.position}
       />
     </>
   )
