@@ -51,12 +51,24 @@ design-reference/
 
 ## How we work
 - We build in phases, one phase per session. Phase order:
-  0 foundations · 1 editor shell · 2 background · 3 hero · 4 content sections · 5 scroll tracking · 6 3D character (model → animations → scroll movement) · 7 editor panels · 8 Ask Karan UI (scripted answers) · 9 polish · 10 launch
+  0 foundations · 1 editor shell · 2 background · 3 hero · 4 content sections ·
+  5 scroll tracking · 6 3D character · 7 editor panels · 8 Ask Karan UI
+  (scripted answers) · 9 polish · 9.5 pre-launch features · 10 launch
 - At the start of each phase, propose a short plan and wait for my OK before writing code.
 - Only work on the current phase. Do not refactor or restyle other parts unless I ask.
 - After each phase, make sure `npm run build` passes with no TypeScript errors, then summarise what changed.
 
-## Later (not now)
-- Live GitHub activity in the Source control panel (Vercel serverless function + GitHub API)
-- Real Ask Karan (RAG over resume and project notes)
-- Ctrl+K command palette
+## Before launch (required) — phase 9.5
+- Live GitHub activity in the Source control panel and status bar (Vercel
+  serverless function + GitHub API). The current Live tab and "last push" are
+  PREVIEW sample data and must not be visible at launch: make them real, or
+  hide them.
+- Ctrl+K / Cmd+K opens the Search panel (desktop), Escape closes it.
+- More mascot poses: "juggling" for Skills (glowing tech cubes he juggles) and
+  "pointing" for Projects (points toward the project cards).
+- Ask Karan launches with its scripted answers, clearly marked as a demo with
+  a "Live AI answers coming soon" note (no backend yet).
+
+## After launch (later)
+- Real Ask Karan: RAG over resume and project notes, routed through Triage;
+  then remove the demo/coming-soon labels.
