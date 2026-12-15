@@ -379,3 +379,59 @@ export const props = {
     ribbon: { radius: 0.082, tube: 0.018, bow: 0.04 },
   },
 }
+
+/**
+ * The speech bubble. Positions are in the 390 px canvas (before the layer is
+ * scaled); the bubble grows up and away from its tail tip, so it never covers
+ * his face.
+ */
+export const speechBubble = {
+  /** Slightly lighter than the surface colour (#0F141B). */
+  background: '#161E28',
+  border: 'rgba(94, 234, 212, 0.28)',
+  text: '#E2E8F0',
+  caret: '#5EEAD4',
+  shadow: 'drop-shadow(0 10px 18px rgba(0, 0, 0, 0.5))',
+  radius: 14,
+  fontSize: 14,
+  padding: { x: 14, y: 9 },
+  /** Tail: base width, height, sideways slant toward him, and distance from the bubble's corner. */
+  tail: { base: 14, height: 11, slant: 9, inset: 18 },
+  /**
+   * His head in the canvas, from the camera: x = x + sideShift × side (he
+   * turns toward the content), and the top of his hair (or cap).
+   */
+  head: {
+    seated: { x: 195, sideShift: 10.6, top: 49 },
+    standing: { x: 195, sideShift: -3.4, top: 35 },
+  },
+  /** Tail tip: `dx` to the bubble's side of his head centre, and its height. */
+  tip: {
+    seated: { dx: 50, y: 60 },
+    standing: { dx: 64, y: 42 },
+    /** Phones: straight above his head, this far over the top. */
+    aboveGap: 8,
+  },
+  /** Pop-in from the tail (with a slight overshoot) and fade-out toward it. */
+  popInMs: 250,
+  popOvershoot: 1.08,
+  popOutMs: 180,
+  /** Letter-by-letter typing. */
+  typing: { charsPerSecond: 35, delayMs: 180 },
+  caretBlinkMs: 900,
+}
+
+/** His mouth while the bubble types: quick, small, slightly irregular. */
+export const talking = {
+  /** How fast talking eases in and out (per second). */
+  ease: 12,
+  /** Sum of sines (rad/s, weight, phase), clamped to 0–1: the mouth's openness. */
+  waves: [
+    { freq: 17, amp: 0.55, phase: 0 },
+    { freq: 11.3, amp: 0.35, phase: 1.3 },
+    { freq: 26.5, amp: 0.2, phase: 2.1 },
+  ],
+  /** Mouth scale at full openness: taller and a bit narrower. */
+  openY: 0.9,
+  openX: -0.18,
+}

@@ -4,7 +4,7 @@ import type { Material, MeshBasicMaterial, Object3D } from 'three'
 import type { MascotPose } from '../../data/types'
 import { screenState, type Pose } from './animation'
 import { createFader, setFade, type Fader } from './fade'
-import { lights, motion, poses, props } from './mascotTheme'
+import { lights, motion, poses, props, talking as talk } from './mascotTheme'
 import { mixPose, poseFor } from './poses'
 import type { MascotRig } from './rig'
 import { drawCodeScreen } from './textures'
@@ -17,6 +17,8 @@ export interface MascotControls {
   pose: MascotPose
   /** The bubble's say() override is on: thinking taps his chin faster. */
   thinkingFast: boolean
+  /** True while the speech bubble types: his mouth moves. */
+  talking: RefObject<boolean>
 }
 
 /** Scales a prop in or out, hiding it once it is too small to see. */
@@ -141,6 +143,8 @@ interface FrameState {
   tapPhase: number
   tapRate: number
   faders: Faders | null
+  /** Eased talking weight, 0–1. */
+  talk: number
 }
 
 interface Pointer {
@@ -153,7 +157,7 @@ function stepFrame(
   rig: MascotRig,
   state: FrameState,
   pointer: Pointer,
-  { faceY, tiltDeg, pose: name, thinkingFast }: MascotControls,
+  { faceY, tiltDeg, pose: name, thinkingFast, talking }: MascotControls,
   still: boolean,
   delta: number,
 ) {
@@ -198,6 +202,13 @@ function stepFrame(
     pose = mixPose(state.blendFrom, target, state.blend)
     if (state.blend >= 1) state.blendFrom = null
   }
+  // Talking while the bubble types: the mouth opens and closes over the pose's smile.
+  state.talk += ((talking.current ? 1 : 0) - state.talk) * Math.min(1, dt * talk.ease)
+  if (state.talk > 0.001) {
+    const wave = talk.waves.reduce((sum, w) => sum + Math.sin(state.t * w.freq + w.phase) * w.amp, 0)
+    const open = state.talk * Math.max(0, Math.min(1, 0.5 + wave))
+    pose = { ...pose, mouthScaleX: pose.mouthScaleX * (1 + talk.openX * open), mouthScaleY: pose.mouthScaleY * (1 + talk.openY * open) }
+  }
   applyPose(rig, pose, state.faders)
   state.last = pose
 
@@ -237,6 +248,7 @@ export function useMascotAnimation(rig: MascotRig, controls: RefObject<MascotCon
     tapPhase: 0,
     tapRate: poses.thinking.tap.rate,
     faders: null,
+    talk: 0,
   })
   const pointer = useRef<Pointer>({ mx: 0, my: 0 })
 

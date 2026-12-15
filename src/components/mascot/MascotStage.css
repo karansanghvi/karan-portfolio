@@ -18,44 +18,8 @@
     opacity 0.18s linear;
 }
 
-/* Design: top −30px, left −6px on the 300px layer (× 1.3 here). */
-.mascot-stage__bubble {
-  position: absolute;
-  top: -39px;
-  left: -8px;
-  white-space: nowrap;
-  padding: 8px 14px;
-  font: var(--weight-semibold) 14px var(--font-sans);
-  color: var(--color-text);
-  background: var(--color-surface-2);
-  border: 1px solid var(--color-border-strong);
-  border-radius: 12px 12px 12px 4px;
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
-  transform: scale(var(--bubble-scale, 1));
-  transform-origin: left bottom;
-}
-
-.mascot-stage--ready .mascot-stage__bubble {
-  transition:
-    transform 0.18s linear,
-    opacity 0.2s ease;
-}
-
-/* Faded out while he travels (and on phones between section changes). */
-.mascot-stage__bubble--hidden {
-  opacity: 0;
-}
-
-/* Phones, after the hero: right-aligned so it stays on screen. */
-.mascot-stage__bubble--right {
-  left: auto;
-  right: 31px;
-  transform-origin: right bottom;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .mascot-stage--ready,
-  .mascot-stage--ready .mascot-stage__bubble {
+  .mascot-stage--ready {
     transition: none;
   }
 }

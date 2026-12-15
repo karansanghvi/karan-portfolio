@@ -1,5 +1,5 @@
 import { Canvas } from '@react-three/fiber'
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, type RefObject } from 'react'
 import { ACESFilmicToneMapping, SRGBColorSpace } from 'three'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
 import InvalidateOnChange from './InvalidateOnChange'
@@ -10,6 +10,8 @@ import { useCanvasActive } from './useCanvasActive'
 import type { MascotPose } from '../../data/types'
 import type { MascotControls } from './useMascotAnimation'
 import './Mascot3D.css'
+
+const NOT_TALKING: RefObject<boolean> = { current: false }
 
 interface Mascot3DProps {
   /**
@@ -25,6 +27,11 @@ interface Mascot3DProps {
   pose?: MascotPose
   /** The bubble's say() override is on: the thinking pose taps faster. */
   thinkingFast?: boolean
+  /**
+   * Set while the speech bubble types its text: his mouth moves. A ref, read
+   * by the animation loop, so typing never re-renders the scene.
+   */
+  talking?: RefObject<boolean>
 }
 
 /**
@@ -37,14 +44,15 @@ function Mascot3D({
   tiltDeg = 0,
   pose = 'typing',
   thinkingFast = false,
+  talking = NOT_TALKING,
 }: Mascot3DProps) {
   const s = Math.min(1, Math.max(0, scale))
   const size = MASCOT_CANVAS_SIZE * s
   const wrapper = useRef<HTMLDivElement>(null)
-  const controls = useRef<MascotControls>({ faceY, tiltDeg, pose, thinkingFast })
+  const controls = useRef<MascotControls>({ faceY, tiltDeg, pose, thinkingFast, talking })
   useLayoutEffect(() => {
-    controls.current = { faceY, tiltDeg, pose, thinkingFast }
-  }, [faceY, tiltDeg, pose, thinkingFast])
+    controls.current = { faceY, tiltDeg, pose, thinkingFast, talking }
+  }, [faceY, tiltDeg, pose, thinkingFast, talking])
   const active = useCanvasActive(wrapper)
   const still = useMediaQuery('(prefers-reduced-motion: reduce)')
   // Animate only while visible; a still scene renders on demand.

@@ -5,7 +5,9 @@ import { subscribeScrollFrames } from '../../hooks/useScrollSection'
 import { MASCOT_CANVAS_SIZE } from './canvasSize'
 import { useMascotBubble } from './mascotBubble'
 import { moveAt, path, placementFor, type PathEnv } from './mascotPath'
+import { bubbleAnchor, type BubblePlacement } from './bubbleLayout'
 import MascotSlot from './MascotSlot'
+import SpeechBubble from './SpeechBubble'
 import { isWebGLAvailable } from './webgl'
 import './MascotStage.css'
 
@@ -73,6 +75,8 @@ function MascotStage() {
   const mobile = useMediaQuery('(max-width: 1000px)')
   const reduced = useMediaQuery('(prefers-reduced-motion: reduce)')
   const { override } = useMascotBubble()
+  /** True while the bubble types; the 3D loop reads it to move his mouth. */
+  const talking = useRef(false)
   const [view, setView] = useState<StageView>({
     near: 0,
     faceY: -path.sides[0] * path.faceAmount,
@@ -139,14 +143,15 @@ function MascotStage() {
   const visible =
     isWebGLAvailable() &&
     (hasOverride || (mobile ? view.near === 0 || view.fresh : !view.travelling))
-  const text = override ?? sections[view.near].bubble
-  const bubbleClass = ['mascot-stage__bubble', corner && 'mascot-stage__bubble--right', !visible && 'mascot-stage__bubble--hidden']
-    .filter(Boolean)
-    .join(' ')
+  const section = sections[view.near]
+  const text = override ?? section.bubble
+  const side = path.sides[view.near]
+  // Desktop: beside his head, on the side toward the middle of the page. Phones: above him.
+  const placement: BubblePlacement = mobile ? (corner ? 'aboveLeft' : 'above') : side === 1 ? 'left' : 'right'
+  const anchor = bubbleAnchor(placement, section.mascotPose !== 'typing', side)
 
   return (
     <div ref={layer} className="mascot-stage" aria-hidden="true">
-      <div className={bubbleClass}>{text}</div>
       <MascotSlot
         faceY={view.faceY}
         tiltDeg={view.tiltDeg}
@@ -154,6 +159,15 @@ function MascotStage() {
         // pose swaps while he is smallest and most faded.
         pose={sections[view.near].mascotPose}
         thinkingFast={hasOverride}
+        talking={talking}
+      />
+      <SpeechBubble
+        text={text}
+        visible={visible}
+        placement={placement}
+        anchor={anchor}
+        reduced={reduced}
+        talking={talking}
       />
     </div>
   )
