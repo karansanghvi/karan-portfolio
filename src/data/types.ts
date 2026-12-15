@@ -269,12 +269,33 @@ export interface CareerCommit {
 
 /* ---------------- extensions.ts ---------------- */
 
+/** Technology logos the Extensions panel can show (simple-icons slugs). */
+export type ExtensionLogo =
+  | 'python'
+  | 'react'
+  | 'typescript'
+  | 'nodedotjs'
+  | 'fastapi'
+  | 'scikitlearn'
+  | 'onnx'
+  | 'tensorflow'
+  | 'huggingface'
+  | 'postgresql'
+  | 'firebase'
+  | 'mysql'
+  | 'docker'
+  | 'kotlin'
+  | 'github'
+  | 'spotify'
+
 export interface Extension {
-  /** Two-character badge text, e.g. 'Py'. */
+  /** Two-character badge text, e.g. 'Py' (the tile when there is no logo). */
   short: string
   name: string
   description: string
   color: HexColor
+  /** The technology's logo, shown in its brand colour; omitted where none exists. */
+  logo?: ExtensionLogo
 }
 
 /* ---------------- liveGithub.ts ---------------- */

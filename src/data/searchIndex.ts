@@ -6,6 +6,7 @@ export const searchLabels = {
   emptyHint: 'jump to anything · Enter opens the first result',
   resultSingular: ' result',
   resultPlural: ' results',
+  resultsAriaLabel: 'Search results',
 }
 
 /** What the Search panel can find. Matches against `${label} ${keywords}`, lowercased. */

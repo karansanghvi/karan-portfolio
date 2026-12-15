@@ -1,0 +1,167 @@
+.git__profile {
+  padding: 0 16px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 12px var(--font-mono);
+  color: var(--color-green);
+}
+
+.git__tabs {
+  display: flex;
+  margin: 0 16px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.git__tab {
+  flex: 1;
+  min-height: 36px;
+  border: 0;
+  cursor: pointer;
+  font: 600 12px var(--font-mono);
+  background: transparent;
+  color: var(--color-muted);
+}
+
+.git__tab + .git__tab {
+  border-left: 1px solid var(--color-border);
+}
+
+.git__tab--selected {
+  background: var(--color-active-bg);
+  color: var(--color-teal);
+}
+
+.git__tab:focus-visible {
+  outline-offset: -2px;
+}
+
+.git__live {
+  padding: 0 16px;
+}
+
+.git__contrib-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font: 500 11px var(--font-mono);
+  color: var(--color-comment);
+}
+
+.git__badge {
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--color-on-accent);
+  background: var(--color-amber);
+  border-radius: 3px;
+  padding: 1px 5px;
+}
+
+.git__grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, 12px);
+  gap: 3px;
+}
+
+.git__cell {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.git__legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  font: 500 11px var(--font-mono);
+  color: var(--color-comment);
+}
+
+.git__legend-cell {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-xs);
+}
+
+.git__heading {
+  margin: 16px 0 0;
+  font: 600 11px var(--font-mono);
+  letter-spacing: 0.1em;
+  color: var(--color-muted);
+}
+
+.git__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.git__commit {
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.git__repo {
+  flex: none;
+  margin-top: 1px;
+  font-size: 10px;
+  font-weight: 700;
+  border: 1px solid;
+  border-radius: var(--radius-sm);
+  padding: 1px 6px;
+}
+
+.git__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.git__message {
+  color: var(--color-text);
+  white-space: normal;
+  line-height: 1.45;
+}
+
+.git__ago {
+  font-size: 11px;
+  color: var(--color-comment);
+}
+
+.git__view-all {
+  padding: 10px 16px 0;
+}
+
+.git__view-all-link {
+  font: 600 13px var(--font-mono);
+  color: var(--color-teal);
+}
+
+.git__career {
+  gap: 12px;
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+
+.git__node {
+  width: 12px;
+  height: 12px;
+  margin-top: 3px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--color-surface);
+  border: 2px solid;
+}
+
+.git__hash {
+  font-size: 11px;
+  color: var(--color-amber);
+}

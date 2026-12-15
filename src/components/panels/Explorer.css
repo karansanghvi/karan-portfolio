@@ -1,0 +1,22 @@
+.explorer__root {
+  padding: 4px 16px 8px;
+  font: 700 12px var(--font-mono);
+  color: var(--color-text);
+}
+
+.explorer__tree {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.explorer__row--current {
+  background: var(--color-active-bg);
+}
+
+.explorer__dot {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: var(--radius-xs);
+}

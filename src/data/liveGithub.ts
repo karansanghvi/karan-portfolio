@@ -20,6 +20,8 @@ export const liveGithubLabels = {
   legendMore: 'more',
   recentCommitsHeading: 'RECENT COMMITS',
   viewAll: 'View all on GitHub ↗',
+  /** Screen-reader note on links that open a new tab. */
+  opensInNewTab: '(opens in a new tab)',
 }
 
 /** Contribution-grid colors, from no activity to most. */
@@ -31,6 +33,28 @@ export const contributionLevels: HexColor[] = [
   '#5EEAD4',
 ]
 
+/**
+ * PREVIEW: a made-up contribution grid (17 weeks × 7 days, oldest week first),
+ * as indices into `contributionLevels`. Seeded, so it looks the same on every
+ * visit; busier toward recent weeks. The design's generator, kept as is.
+ */
+export function previewContributions(weeks = 17, days = 7): number[] {
+  let seed = 7
+  const rnd = () => {
+    seed = (seed * 9301 + 49297) % 233280
+    return seed / 233280
+  }
+  const levels: number[] = []
+  for (let w = 0; w < weeks; w++) {
+    for (let d = 0; d < days; d++) {
+      const r = rnd() * (0.55 + w / 34)
+      levels.push(r < 0.28 ? 0 : r < 0.48 ? 1 : r < 0.68 ? 2 : r < 0.85 ? 3 : 4)
+    }
+  }
+  return levels
+}
+
+/** PREVIEW: sample commits (see the note at the top of this file). */
 export const liveCommits: LiveCommit[] = [
   { repo: 'triage', message: 'feat(checker): add answer verification step', ago: '2 hours ago', color: '#5EEAD4' },
   { repo: 'triage', message: 'fix(router): fall back when the cheap model fails the check', ago: '5 hours ago', color: '#5EEAD4' },

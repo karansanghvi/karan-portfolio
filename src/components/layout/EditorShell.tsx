@@ -1,4 +1,5 @@
-import { useState, type ReactNode } from 'react'
+import { lazy, Suspense, useCallback, useRef, useState, type ReactNode } from 'react'
+import { useMediaQuery } from '../../hooks/useMediaQuery'
 import { ScrollSectionContext, useScrollTracker } from '../../hooks/useScrollSection'
 import { skipLinkLabel } from '../../data/panels'
 import { sections } from '../../data/sections'
@@ -6,12 +7,16 @@ import CodeBackground from '../background/CodeBackground'
 import MascotBubbleProvider from '../mascot/MascotBubbleProvider'
 import MascotStage from '../mascot/MascotStage'
 import type { ActivityBarItem, PanelId } from '../../data/types'
+import { scrollToTarget } from '../../utils/scrollToTarget'
 import ActivityBar from './ActivityBar'
 import FileTabs from './FileTabs'
 import ProgressLine from './ProgressLine'
 import StatusBar from './StatusBar'
 import TitleBar from './TitleBar'
 import './EditorShell.css'
+
+// The side panel and its contents load on first open.
+const SidePanel = lazy(() => import('../panels/SidePanel'))
 
 interface EditorShellProps {
   children: ReactNode
@@ -23,11 +28,26 @@ function EditorShell({ children }: EditorShellProps) {
   const scroll = useScrollTracker()
   const { index, sectionId: activeSectionId, overall, displayProgress, line } = scroll
 
-  // Phase 7 opens the matching side panel.
   const [activePanel, setActivePanel] = useState<PanelId | null>(null)
+  // Panels are desktop-only: below the breakpoint the activity bar is hidden.
+  const mobile = useMediaQuery('(max-width: 1000px)')
+  const panel = mobile ? null : activePanel
+  // The activity button that opened the panel gets focus back on close.
+  const opener = useRef<HTMLElement | null>(null)
 
-  const handleSelect = (id: ActivityBarItem['id']) => {
-    if (id === 'terminal') return // Phase 8: jump to Ask Karan.
+  const closePanel = useCallback(() => {
+    setActivePanel(null)
+    opener.current?.focus()
+  }, [])
+
+  const handleSelect = (id: ActivityBarItem['id'], button: HTMLElement) => {
+    if (id === 'terminal') {
+      setActivePanel(null)
+      scrollToTarget('ask')
+      // TODO(Phase 8): focus the Ask Karan input.
+      return
+    }
+    opener.current = button
     setActivePanel((current) => (current === id ? null : id))
   }
 
@@ -49,7 +69,12 @@ function EditorShell({ children }: EditorShellProps) {
             <ProgressLine progress={displayProgress} />
           </header>
 
-          <ActivityBar activePanel={activePanel} onSelect={handleSelect} />
+          <ActivityBar activePanel={panel} onSelect={handleSelect} />
+          {panel && (
+            <Suspense fallback={null}>
+              <SidePanel panel={panel} onClose={closePanel} />
+            </Suspense>
+          )}
 
           <main id="main" className="editor-main" tabIndex={-1}>
             {children}

@@ -23,6 +23,9 @@
   --color-tab-hover: #121821; /* file tab hover */
   --color-chip-bg: #13241f; /* skill chips */
   --color-chip-border: #1f3a33;
+  --color-divider: #161d27; /* extension rows */
+  --color-search-border: #2d7f76; /* search input */
+  --shadow-panel: 24px 0 60px -20px rgba(0, 0, 0, 0.7); /* side panel */
 
   /* ---- Text ---- */
   --color-text: #e2e8f0;

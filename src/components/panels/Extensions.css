@@ -1,0 +1,57 @@
+.ext__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ext__row {
+  display: flex;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.ext__tile {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid;
+  border-radius: 10px;
+  font: 800 14px var(--font-mono);
+  letter-spacing: -0.02em;
+}
+
+.ext__logo {
+  width: 22px;
+  height: 22px;
+}
+
+.ext__body {
+  min-width: 0;
+}
+
+.ext__name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 700 13px var(--font-mono);
+  color: var(--color-text);
+}
+
+.ext__badge {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--color-on-accent);
+  background: var(--color-teal);
+  border-radius: 3px;
+  padding: 1px 5px;
+}
+
+.ext__desc {
+  margin: 3px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-intro);
+}
