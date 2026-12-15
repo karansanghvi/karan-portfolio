@@ -1,0 +1,51 @@
+import { flatColors, restingPose } from '../mascotTheme'
+import { useMaterials } from '../materials'
+import Glasses from './Glasses'
+import Hair from './Hair'
+import Headphones from './Headphones'
+import Part from './Part'
+
+/** Head: skin, ears, eyes, mouth, stubble, mustache, hair, glasses and headphones. */
+function Head() {
+  const m = useMaterials()
+
+  return (
+    <group position={[0, 3.34, -0.3]} rotation={[restingPose.headTilt, 0, 0]}>
+      <Part material={m.skin}>
+        <sphereGeometry args={[0.66, 40, 40]} />
+      </Part>
+      <Hair />
+      {[-0.65, 0.65].map((x) => (
+        <Part key={x} material={m.skin} position={[x, -0.02, 0]}>
+          <sphereGeometry args={[0.13, 16, 16]} />
+        </Part>
+      ))}
+      {[-0.23, 0.23].map((x) => (
+        <Part key={x} material={m.eye} position={[x, 0, 0.61]}>
+          <sphereGeometry args={[0.075, 16, 16]} />
+        </Part>
+      ))}
+      <Glasses />
+      <Part material={m.mouth} position={[0, -0.29, 0.6]} rotation={[0, 0, Math.PI]}>
+        <torusGeometry args={[0.1, 0.018, 8, 20, Math.PI]} />
+      </Part>
+      <mesh>
+        <sphereGeometry args={[0.664, 40, 24, Math.PI * 0.12, Math.PI * 0.76, Math.PI * 0.66, Math.PI * 0.24]} />
+        <meshStandardMaterial
+          color={flatColors.stubble}
+          roughness={1}
+          transparent
+          opacity={flatColors.stubbleOpacity}
+          depthWrite={false}
+        />
+      </mesh>
+      <mesh position={[0, -0.215, 0.64]} rotation={[0, 0, Math.PI / 2]}>
+        <capsuleGeometry args={[0.032, 0.18, 6, 12]} />
+        <meshStandardMaterial color={flatColors.mustache} roughness={1} transparent opacity={flatColors.mustacheOpacity} />
+      </mesh>
+      <Headphones />
+    </group>
+  )
+}
+
+export default Head
