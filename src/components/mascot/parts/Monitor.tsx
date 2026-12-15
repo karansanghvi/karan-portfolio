@@ -1,7 +1,8 @@
 import { useEffect, useMemo } from 'react'
 import { flatColors } from '../mascotTheme'
 import { useMaterials } from '../materials'
-import { createCodeScreenTexture, createLogoTexture } from '../textures'
+import { REST_POSE, useRig } from '../rig'
+import { createLogoTexture } from '../textures'
 import Part from './Part'
 
 /**
@@ -10,15 +11,9 @@ import Part from './Part'
  */
 function Monitor() {
   const m = useMaterials()
-  const screenTexture = useMemo(() => createCodeScreenTexture(), [])
+  const { screen: screenTexture, halo } = useRig()
   const logoTexture = useMemo(() => createLogoTexture(), [])
-  useEffect(
-    () => () => {
-      screenTexture.dispose()
-      logoTexture.dispose()
-    },
-    [screenTexture, logoTexture],
-  )
+  useEffect(() => () => logoTexture.dispose(), [logoTexture])
 
   return (
     <group position={[0, 1.71, 0.92]}>
@@ -39,7 +34,13 @@ function Monitor() {
         </Part>
         <mesh position={[0, 0, -0.035]}>
           <planeGeometry args={[1.62, 0.96]} />
-          <meshBasicMaterial color={flatColors.teal} transparent opacity={flatColors.haloOpacity} depthWrite={false} />
+          <meshBasicMaterial
+            ref={halo}
+            color={flatColors.teal}
+            transparent
+            opacity={REST_POSE.haloOpacity}
+            depthWrite={false}
+          />
         </mesh>
         <mesh position={[0, 0, -0.032]} rotation={[0, Math.PI, 0]}>
           <planeGeometry args={[1.42, 0.78]} />

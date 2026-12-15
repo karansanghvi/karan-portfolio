@@ -1,20 +1,15 @@
 import { flatColors } from '../mascotTheme'
 import { useMaterials } from '../materials'
+import { REST_POSE, useRig } from '../rig'
 import Part from './Part'
 
-/** Steam puffs at the design's first frame (t = 0): progress p = k / 3. */
-const STEAM = [0, 1, 2].map((k) => {
-  const p = k / 3
-  return {
-    position: [1.6 + Math.sin(p * 6 + p * 5) * 0.06, 2.1 + p * 0.7, 0.6] as [number, number, number],
-    opacity: flatColors.steamOpacity * (1 - p),
-    scale: 0.6 + p * 1.2,
-  }
-})
+/** Steam puffs sit 0.6 deep on the mug; x, y, size and fade are animated. */
+const STEAM_Z = 0.6
 
 /** Coffee mug with steam, and a low-poly plant. */
 function DeskProps() {
   const m = useMaterials()
+  const { steam } = useRig()
 
   return (
     <group>
@@ -27,8 +22,8 @@ function DeskProps() {
       <Part material={m.coffee} position={[1.6, 2.021, 0.6]} rotation={[-Math.PI / 2, 0, 0]}>
         <circleGeometry args={[0.145, 24]} />
       </Part>
-      {STEAM.map((s, k) => (
-        <mesh key={k} position={s.position} scale={s.scale}>
+      {REST_POSE.steam.map((s, k) => (
+        <mesh key={k} ref={steam[k]} position={[s.x, s.y, STEAM_Z]} scale={s.scale}>
           <sphereGeometry args={[0.06, 10, 10]} />
           <meshBasicMaterial color={flatColors.steam} transparent opacity={s.opacity} depthWrite={false} />
         </mesh>

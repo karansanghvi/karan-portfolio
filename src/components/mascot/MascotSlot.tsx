@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { MASCOT_CANVAS_SIZE } from './mascotTheme'
+import { MASCOT_CANVAS_SIZE } from './canvasSize'
 import MascotErrorBoundary from './MascotErrorBoundary'
 import { isWebGLAvailable } from './webgl'
 

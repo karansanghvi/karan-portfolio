@@ -1,34 +1,19 @@
-import { useEffect, useMemo } from 'react'
-import { MeshStandardMaterial } from 'three'
-import { flatColors } from '../mascotTheme'
 import { useMaterials } from '../materials'
+import { useRig } from '../rig'
 import Part from './Part'
 
 const ROWS = 3
 const COLS = 11
+export const KEY_COUNT = ROWS * COLS
 const KEYS = Array.from({ length: ROWS * COLS }, (_, i) => ({
   row: Math.floor(i / COLS),
   col: i % COLS,
 }))
 
-/** Mechanical keyboard. Each key has its own material so Phase 6b can light keys up. */
+/** Mechanical keyboard. Each key has its own material so it can flash while he types. */
 function Keyboard() {
   const m = useMaterials()
-  const keyMaterials = useMemo(
-    () =>
-      KEYS.map(
-        () =>
-          new MeshStandardMaterial({
-            color: flatColors.keyIdle,
-            roughness: 0.5,
-            metalness: 0.1,
-            emissive: flatColors.teal,
-            emissiveIntensity: 0,
-          }),
-      ),
-    [],
-  )
-  useEffect(() => () => keyMaterials.forEach((km) => km.dispose()), [keyMaterials])
+  const { keys: keyMaterials } = useRig()
 
   return (
     <group position={[0, 1.73, 0.36]}>

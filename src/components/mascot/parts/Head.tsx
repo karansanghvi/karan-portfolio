@@ -1,5 +1,6 @@
-import { flatColors, restingPose } from '../mascotTheme'
+import { flatColors } from '../mascotTheme'
 import { useMaterials } from '../materials'
+import { REST_POSE, useRig } from '../rig'
 import Glasses from './Glasses'
 import Hair from './Hair'
 import Headphones from './Headphones'
@@ -8,9 +9,10 @@ import Part from './Part'
 /** Head: skin, ears, eyes, mouth, stubble, mustache, hair, glasses and headphones. */
 function Head() {
   const m = useMaterials()
+  const { head, eyes, glasses, mouth } = useRig()
 
   return (
-    <group position={[0, 3.34, -0.3]} rotation={[restingPose.headTilt, 0, 0]}>
+    <group ref={head} position={[0, 3.34, -0.3]} rotation={[REST_POSE.headX, REST_POSE.headY, 0]}>
       <Part material={m.skin}>
         <sphereGeometry args={[0.66, 40, 40]} />
       </Part>
@@ -20,13 +22,15 @@ function Head() {
           <sphereGeometry args={[0.13, 16, 16]} />
         </Part>
       ))}
-      {[-0.23, 0.23].map((x) => (
-        <Part key={x} material={m.eye} position={[x, 0, 0.61]}>
+      {[-0.23, 0.23].map((x, k) => (
+        <Part key={x} ref={eyes[k]} material={m.eye} position={[x, 0, 0.61]}>
           <sphereGeometry args={[0.075, 16, 16]} />
         </Part>
       ))}
-      <Glasses />
-      <Part material={m.mouth} position={[0, -0.29, 0.6]} rotation={[0, 0, Math.PI]}>
+      <group ref={glasses} position={[0, REST_POSE.glassesY, 0]}>
+        <Glasses />
+      </group>
+      <Part ref={mouth} material={m.mouth} position={[0, -0.29, 0.6]} rotation={[0, 0, Math.PI]}>
         <torusGeometry args={[0.1, 0.018, 8, 20, Math.PI]} />
       </Part>
       <mesh>

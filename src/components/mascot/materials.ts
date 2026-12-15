@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react'
 import { MeshStandardMaterial } from 'three'
-import { materialSpecs, type MaterialName } from './mascotTheme'
+import { flatColors, materialSpecs, type MaterialName } from './mascotTheme'
 
 export type MascotMaterials = Record<MaterialName, MeshStandardMaterial>
 
@@ -13,7 +13,22 @@ export function createMaterials(): MascotMaterials {
   return Object.fromEntries(entries) as MascotMaterials
 }
 
-export function disposeMaterials(materials: MascotMaterials) {
+/** One material per keyboard key, so each key can flash on its own. */
+export function createKeyMaterials(count: number): MeshStandardMaterial[] {
+  return Array.from(
+    { length: count },
+    () =>
+      new MeshStandardMaterial({
+        color: flatColors.keyIdle,
+        roughness: 0.5,
+        metalness: 0.1,
+        emissive: flatColors.teal,
+        emissiveIntensity: 0,
+      }),
+  )
+}
+
+export function disposeMaterials(materials: MascotMaterials | MeshStandardMaterial[]) {
   Object.values(materials).forEach((m) => m.dispose())
 }
 

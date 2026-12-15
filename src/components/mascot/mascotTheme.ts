@@ -59,8 +59,6 @@ export const flatColors = {
   mustacheOpacity: 0.6,
   steam: 0xcbd5e1,
   steamOpacity: 0.5,
-  /** Halo behind the monitor; the design's first frame sets 0.14. */
-  haloOpacity: 0.14,
   keyIdle: 0x2f3a4c,
 } as const
 
@@ -119,15 +117,10 @@ export const renderer = {
   toneMappingExposure: 1.2,
 }
 
-/**
- * The canvas is rendered at its largest display size (the design's 300px
- * canvas shown at 1.3×) and only ever scaled down with CSS, so it stays sharp.
- */
-export const MASCOT_CANVAS_SIZE = 390
+export { MASCOT_CANVAS_SIZE } from './canvasSize'
 
-/** The design's first frame (t = 0, pointer centred, hero section). */
+/** Base values of the pose the animation moves around (the design's first frame). */
 export const restingPose = {
-  rootRotation: [0, -0.5, 0] as Vec3,
   headTilt: 0.1,
   armRaise: -0.85,
   armSpread: 0.13,
@@ -141,4 +134,71 @@ export const screenColors = {
   lineNumber: '#3A4558',
   cursor: '#5EEAD4',
   logo: '#5EEAD4',
+}
+
+/**
+ * Animation numbers from the design's `loop()` and `drawCode()`.
+ * Times are in seconds, angles in radians.
+ */
+/** An idle window: [start, end, blend] seconds within the cycle. */
+export type IdleWindow = [number, number, number]
+
+export const motion = {
+  /** Slow side-to-side sway of the whole scene: sin(t × speed) × amount. */
+  sway: { speed: 0.45, amount: 0.22 },
+  /** Tilt toward the pointer (mx, my in −1…1) and the travel tilt (deg → rad × gain). */
+  pointer: { yaw: 0.22, pitch: 0.05 },
+  tiltGain: 2.2,
+  /** Default base facing angle (the design's faceY in the hero). */
+  faceY: -0.5,
+
+  /** 16 s idle cycle; windows are [start, end, blend] (the design's `win()`). */
+  idle: {
+    period: 16,
+    look: [10, 15.6, 0.5] as IdleWindow,
+    glasses: [11.8, 13.4, 0.4] as IdleWindow,
+    stretch: [13.4, 15.5, 0.45] as IdleWindow,
+    /** Typing stops over the same span as the look, with a shorter blend. */
+    typingPause: [10, 15.6, 0.35] as IdleWindow,
+  },
+
+  arms: {
+    /** Two-sine tapping rhythm: sin(t × f + k × phase) × amp, k = arm index. */
+    tap: [
+      { freq: 19, phase: 2.1, amp: 0.06 },
+      { freq: 31, phase: 1, amp: 0.03 },
+    ],
+    stretchRaise: -3.05,
+    stretchSpread: 0.32,
+    /** Right hand pushing the glasses up. */
+    glassesRaise: -2.25,
+    glassesSpread: -0.36,
+  },
+  fingers: { freq: 24, fingerPhase: 1.7, armPhase: 3, lift: 0.045, restY: -0.13 },
+
+  head: {
+    swayAmount: 0.08,
+    swaySpeed: 0.6,
+    lookSwayAmount: 0.06,
+    lookSwaySpeed: 0.9,
+    bobAmount: 0.025,
+    bobSpeed: 4.2,
+    stretchLean: -0.22,
+  },
+  glassesLift: 0.04,
+  /** Bigger smile while looking at the camera: scale x/y grow by these. */
+  smile: { x: 0.35, y: 0.6 },
+  bodyStretchLean: -0.08,
+
+  blink: { period: 4.2, duration: 0.12, closedScale: 0.12 },
+  halo: { base: 0.14, amount: 0.04, speed: 3 },
+  steam: { speed: 0.5, baseY: 2.1, rise: 0.7, baseX: 1.6, drift: 0.06, driftFreq: 6, driftPhase: 5, startScale: 0.6, grow: 1.2 },
+
+  /** Random key flashes while typing, tuned per 60 fps frame like the design. */
+  keys: { typingThreshold: 0.6, chancePerFrame: 0.5, flash: 1.5, decayPerFrame: 0.86 },
+
+  screen: { typeSpeed: 300, loopPause: 500, redrawEvery: 0.09, cursorRate: 2.2 },
+
+  /** Longest step the clock takes in one frame (avoids jumps after a pause). */
+  maxStep: 0.1,
 }
