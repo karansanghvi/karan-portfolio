@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://karansanghvi.netlify.app/sitemap.xml
