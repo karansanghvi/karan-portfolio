@@ -80,3 +80,16 @@ design-reference/
 ## After launch (next)
 - Real Ask Karan: RAG over resume and project notes, routed through Triage;
   then remove the demo/coming-soon labels.
+- Answers come from Triage (OpenAI-compatible API at
+  https://api.gettriage.dev/v1, model "auto"), called only from a Netlify
+  Function `/api/ask`. The key is `TRIAGE_API_KEY` in Netlify env vars
+  (secret; never sent to the browser).
+- Retrieval: BM25 keyword search over a small knowledge base in `knowledge/`,
+  designed so embeddings can be added later.
+- Limits: 10 questions per visitor per hour, 200 per day overall.
+- Phases:
+  - [x] A knowledge base (`knowledge/*.md`)
+  - [ ] B chunking + retrieval + test set
+  - [ ] C `/api/ask` Netlify Function
+  - [ ] D front end
+  - [ ] E hardening and launch
