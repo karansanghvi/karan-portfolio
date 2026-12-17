@@ -1,6 +1,9 @@
 import { githubProfileLabel, githubProfileUrl } from './github'
 import type { Profile } from './types'
 
+/** The resume PDF, served from public/. */
+export const resumeUrl = '/Karan_Sanghvi_Resume.pdf'
+
 export const profile: Profile = {
   name: { first: 'Karan', last: 'Sanghvi', full: 'Karan Sanghvi' },
   location: 'Seattle, WA',
@@ -21,8 +24,13 @@ export const profile: Profile = {
     actions: [
       { label: './view-projects', href: '#projects', variant: 'primary' },
       { label: 'contact --me', href: '#contact', variant: 'secondary' },
-      // TODO: no resume file yet. Add the PDF (e.g. public/resume.pdf) and point this at it.
-      { label: 'cat resume.pdf', href: '#', variant: 'ghost' },
+      {
+        label: 'cat resume.pdf',
+        href: resumeUrl,
+        variant: 'ghost',
+        external: true,
+        ariaLabel: "cat resume.pdf: Karan's resume (PDF, opens in a new tab)",
+      },
     ],
     scrollHint: '// scroll to compile ↓',
   },

@@ -35,7 +35,13 @@ function Hero() {
 
         <div className="hero__actions">
           {actions.map((action) => (
-            <ButtonLink key={action.label} href={action.href} variant={action.variant}>
+            <ButtonLink
+              key={action.label}
+              href={action.href}
+              variant={action.variant}
+              external={action.external}
+              ariaLabel={action.ariaLabel}
+            >
               {action.label}
             </ButtonLink>
           ))}

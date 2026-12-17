@@ -50,6 +50,10 @@ export interface Link {
 
 export interface HeroAction extends Link {
   variant: 'primary' | 'secondary' | 'ghost'
+  /** Opens in a new tab (e.g. the resume PDF). */
+  external?: boolean
+  /** Full accessible name, when the visible label alone doesn't say where it goes. */
+  ariaLabel?: string
 }
 
 export interface CodeKeyValue {
