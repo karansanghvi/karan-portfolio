@@ -10,6 +10,12 @@ import './Search.css'
 const MAX_EMPTY = 13
 const MAX_RESULTS = 12
 
+/** Scrolls to a place on the page, or opens a file in a new tab. */
+function open(entry: SearchEntry) {
+  if (entry.kind === 'file') window.open(entry.href, '_blank', 'noopener')
+  else scrollToTarget(entry.target)
+}
+
 function find(query: string): SearchEntry[] {
   const q = query.trim().toLowerCase()
   if (!q) return searchIndex.slice(0, MAX_EMPTY)
@@ -43,7 +49,7 @@ function Search() {
       setActive((a) => (a <= 0 ? results.length - 1 : a - 1))
     } else if (e.key === 'Enter') {
       e.preventDefault()
-      scrollToTarget((results[active] ?? results[0]).target)
+      open(results[active] ?? results[0])
     }
   }
 
@@ -96,11 +102,17 @@ function Search() {
             className={k === active ? 'panel-row search__result search__result--active' : 'panel-row search__result'}
             onMouseEnter={() => setActive(k)}
             onMouseDown={(e) => e.preventDefault()}
-            onClick={() => scrollToTarget(r.target)}
+            onClick={() => open(r)}
           >
             <span className="search__label">{r.label}</span>
             <span className="search__where">
               {r.kind} · {r.path}
+              {r.kind === 'file' && (
+                <>
+                  <span aria-hidden="true"> ↗</span>
+                  <span className="visually-hidden"> {searchLabels.newTab}</span>
+                </>
+              )}
             </span>
           </li>
         ))}

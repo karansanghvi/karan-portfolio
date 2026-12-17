@@ -354,14 +354,26 @@ export interface ExplorerItem {
 
 /* ---------------- searchIndex.ts ---------------- */
 
-export interface SearchEntry {
+interface SearchEntryBase {
   label: string
-  kind: 'section' | 'project' | 'skill'
   path: string
-  target: ScrollTarget
   /** Extra words the search matches against. */
   keywords: string
 }
+
+/** A place on the page: choosing it scrolls there. */
+export interface SearchPageEntry extends SearchEntryBase {
+  kind: 'section' | 'project' | 'skill'
+  target: ScrollTarget
+}
+
+/** A file (e.g. the resume PDF): choosing it opens it in a new tab. */
+export interface SearchFileEntry extends SearchEntryBase {
+  kind: 'file'
+  href: string
+}
+
+export type SearchEntry = SearchPageEntry | SearchFileEntry
 
 /* ---------------- panels.ts ---------------- */
 

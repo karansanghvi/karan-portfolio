@@ -1,3 +1,4 @@
+import { resumeUrl } from './profile'
 import type { SearchEntry } from './types'
 
 export const searchLabels = {
@@ -8,6 +9,8 @@ export const searchLabels = {
   resultSingular: ' result',
   resultPlural: ' results',
   resultsAriaLabel: 'Search results',
+  /** Read after a file result's name (it opens in a new tab). */
+  newTab: '(opens in a new tab)',
 }
 
 /** What the Search panel can find. Matches against `${label} ${keywords}`, lowercased. */
@@ -27,6 +30,7 @@ export const searchIndex: SearchEntry[] = [
   { label: 'AssetADD', kind: 'project', path: 'projects/assetadd.tsx', target: 'proj-assetadd', keywords: 'saas react node firestore client' },
   { label: 'CodeAtlas', kind: 'project', path: 'projects/codeatlas', target: 'proj-codeatlas', keywords: 'github analytics dashboard commits heatmap architecture graph postgresql' },
   { label: 'Moodify', kind: 'project', path: 'projects/moodify.jsx', target: 'proj-moodify', keywords: 'music mood emotion spotify tensorflow face ai playlist' },
+  { label: 'resume.pdf', kind: 'file', path: resumeUrl.slice(1), href: resumeUrl, keywords: 'resume cv pdf' },
 
   { label: 'Python', kind: 'skill', path: 'skills.json', target: 'skills', keywords: 'python ml' },
   { label: 'React', kind: 'skill', path: 'skills.json', target: 'skills', keywords: 'react frontend' },
