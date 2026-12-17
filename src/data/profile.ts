@@ -66,8 +66,8 @@ export const profile: Profile = {
     links: [
       {
         key: 'email',
-        label: 'karansangvi1303@gmail.com',
-        href: 'mailto:karansangvi1303@gmail.com',
+        label: 'karansanghvi1303@gmail.com',
+        href: 'mailto:karansanghvi1303@gmail.com',
         external: false,
       },
       {

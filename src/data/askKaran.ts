@@ -76,7 +76,7 @@ export const askKaran: AskKaranContent = {
       source: 'projects/sortitude.md',
     },
     contact: {
-      text: `You can reach Karan at karansangvi1303@gmail.com, on LinkedIn at linkedin.com/in/karansanghvi03, or see his code at ${githubProfileLabel}. He's based in Seattle and open to full-time software engineering roles from May 2027.`,
+      text: `You can reach Karan at karansanghvi1303@gmail.com, on LinkedIn at linkedin.com/in/karansanghvi03, or see his code at ${githubProfileLabel}. He's based in Seattle and open to full-time software engineering roles from May 2027.`,
       source: 'contact.sh',
     },
   },
@@ -115,7 +115,7 @@ export const askKaran: AskKaranContent = {
   ],
 
   fallback: {
-    text: "I couldn't find that in Karan's notes. Try asking about his projects, skills or experience, or email him at karansangvi1303@gmail.com.",
+    text: "I couldn't find that in Karan's notes. Try asking about his projects, skills or experience, or email him at karansanghvi1303@gmail.com.",
     source: 'no match',
   },
 
