@@ -1,4 +1,3 @@
-import { githubProfileUrl } from './github'
 import type { Project } from './types'
 
 /** The 6 projects, in bento order. colSpan is out of a 6-column grid. */
@@ -27,11 +26,13 @@ export const projects: Project[] = [
       'Render',
       'Vercel',
     ],
-    link: {
-      label: 'Visit live site',
-      href: 'https://gettriage.dev',
-      ariaLabel: 'Visit live site: Triage (opens in a new tab)',
-    },
+    links: [
+      {
+        label: 'Visit live site',
+        href: 'https://gettriage.dev',
+        ariaLabel: 'Visit live site: Triage (opens in a new tab)',
+      },
+    ],
     colSpan: 6,
     featured: true,
   },
@@ -53,11 +54,13 @@ export const projects: Project[] = [
       'React',
       'Vercel',
     ],
-    link: {
-      label: 'Visit live site',
-      href: 'https://leetradar.netlify.app',
-      ariaLabel: 'Visit live site: LeetRadar (opens in a new tab)',
-    },
+    links: [
+      {
+        label: 'Visit live site',
+        href: 'https://leetradar.netlify.app',
+        ariaLabel: 'Visit live site: LeetRadar (opens in a new tab)',
+      },
+    ],
     colSpan: 2,
   },
   {
@@ -80,12 +83,13 @@ export const projects: Project[] = [
       'MySQL',
       'Sequelize',
     ],
-    // TODO: points at the GitHub profile, not the Sortitude repo. Replace with the repo URL.
-    link: {
-      label: 'View on GitHub',
-      href: githubProfileUrl,
-      ariaLabel: 'View on GitHub: Sortitude (opens in a new tab)',
-    },
+    links: [
+      {
+        label: 'View on GitHub',
+        href: 'https://github.com/karansanghvi/sortitude',
+        ariaLabel: 'View on GitHub: Sortitude (opens in a new tab)',
+      },
+    ],
     colSpan: 2,
   },
   {
@@ -98,11 +102,13 @@ export const projects: Project[] = [
     description:
       'Built for a client serving Indian businesses: bulk Excel uploads with validation and duplicate detection, GST-compliant billing, 2FA, real-time SSE notifications and a multi-company admin dashboard. Live in production on Vercel and Render.',
     stack: ['React', 'Vite', 'CSS', 'Node.js', 'Express', 'Firebase', 'Resend', 'SSE', 'Vercel', 'Render'],
-    link: {
-      label: 'Visit live site',
-      href: 'https://assetadd.com',
-      ariaLabel: 'Visit live site: AssetADD (opens in a new tab)',
-    },
+    links: [
+      {
+        label: 'Visit live site',
+        href: 'https://assetadd.com',
+        ariaLabel: 'Visit live site: AssetADD (opens in a new tab)',
+      },
+    ],
     colSpan: 2,
   },
   {
@@ -124,12 +130,13 @@ export const projects: Project[] = [
       'GitHub API',
       'Git',
     ],
-    // TODO: points at the GitHub profile, not the CodeAtlas repo. Replace with the repo URL.
-    link: {
-      label: 'View on GitHub',
-      href: githubProfileUrl,
-      ariaLabel: 'View on GitHub: CodeAtlas (opens in a new tab)',
-    },
+    links: [
+      {
+        label: 'View on GitHub',
+        href: 'https://github.com/karansanghvi/codeatlas',
+        ariaLabel: 'View on GitHub: CodeAtlas (opens in a new tab)',
+      },
+    ],
     colSpan: 3,
   },
   {
@@ -150,12 +157,18 @@ export const projects: Project[] = [
       'Spotify API',
       'OAuth',
     ],
-    // TODO: points at the GitHub profile, not the Moodify repo. Replace with the repo URL.
-    link: {
-      label: 'View on GitHub',
-      href: githubProfileUrl,
-      ariaLabel: 'View on GitHub: Moodify (opens in a new tab)',
-    },
+    links: [
+      {
+        label: 'frontend',
+        href: 'https://github.com/karansanghvi/moodify',
+        ariaLabel: 'View on GitHub: Moodify frontend (opens in a new tab)',
+      },
+      {
+        label: 'backend',
+        href: 'https://github.com/karansanghvi/moodify-backend',
+        ariaLabel: 'View on GitHub: Moodify backend (opens in a new tab)',
+      },
+    ],
     colSpan: 3,
   },
 ]

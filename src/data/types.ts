@@ -197,7 +197,8 @@ export interface Project {
   subtitle: string
   description: string
   stack: string[]
-  link: ProjectLink
+  /** One link shows as the card's button; several (e.g. frontend and backend repos) sit side by side. */
+  links: [ProjectLink, ...ProjectLink[]]
   /** Bento column span out of 6. */
   colSpan: number
   /** Featured cards get the larger title and description sizes. */

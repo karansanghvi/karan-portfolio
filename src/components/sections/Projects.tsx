@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import { projects } from '../../data/projects'
 import { sections } from '../../data/sections'
-import type { Project } from '../../data/types'
+import type { Project, ProjectLink } from '../../data/types'
 import ButtonLink from '../common/ButtonLink'
 import Reveal from '../common/Reveal'
 import SectionHeader from '../common/SectionHeader'
@@ -10,8 +10,19 @@ import './Projects.css'
 
 const section = sections.find((s) => s.id === 'projects')!
 
+function ProjectLinkButton({ link, color }: { link: ProjectLink; color: string }) {
+  return (
+    <ButtonLink href={link.href} variant="card" external ariaLabel={link.ariaLabel}>
+      {link.label}
+      <span style={{ color }} aria-hidden="true">
+        ↗
+      </span>
+    </ButtonLink>
+  )
+}
+
 function ProjectCard({ project }: { project: Project }) {
-  const { id, number, file, color, name, subtitle, description, stack, link, featured } = project
+  const { id, number, file, color, name, subtitle, description, stack, links, featured } = project
 
   return (
     // The hover lift lives on the <article>, not on the Reveal wrapper.
@@ -43,12 +54,15 @@ function ProjectCard({ project }: { project: Project }) {
           ))}
         </div>
 
-        <ButtonLink href={link.href} variant="card" external ariaLabel={link.ariaLabel}>
-          {link.label}
-          <span style={{ color }} aria-hidden="true">
-            ↗
-          </span>
-        </ButtonLink>
+        {links.length === 1 ? (
+          <ProjectLinkButton link={links[0]} color={color} />
+        ) : (
+          <div className="project-card__links">
+            {links.map((link) => (
+              <ProjectLinkButton key={link.href} link={link} color={color} />
+            ))}
+          </div>
+        )}
       </div>
     </article>
   )

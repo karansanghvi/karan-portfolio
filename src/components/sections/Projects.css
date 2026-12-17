@@ -147,6 +147,14 @@
   margin-top: 6px;
 }
 
+/* Several links (e.g. frontend and backend repos): the same buttons, side by side. */
+.project-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
 @media (max-width: 1000px) {
   .projects__grid {
     grid-template-columns: 1fr;
