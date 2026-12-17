@@ -1,5 +1,6 @@
 import { liveGithubLabels } from '../../data/liveGithub'
-import { statusBarAriaLabel } from '../../data/panels'
+import { searchShortcutButton, statusBarAriaLabel } from '../../data/panels'
+import { shortcutAriaKeys, shortcutKeyLabel, withShortcut } from '../../utils/platform'
 import { profile } from '../../data/profile'
 import LossCurve from './LossCurve'
 import './StatusBar.css'
@@ -11,9 +12,11 @@ interface StatusBarProps {
   line: number
   /** Scroll progress through the page, 0–1. */
   progress: number
+  /** Opens Search; `button` gets focus back when it closes. */
+  onOpenSearch: (button: HTMLElement) => void
 }
 
-function StatusBar({ file, line, progress }: StatusBarProps) {
+function StatusBar({ file, line, progress, onOpenSearch }: StatusBarProps) {
   const s = profile.statusBar
   const pct = Math.round(Math.min(1, Math.max(0, progress)) * 100)
 
@@ -34,6 +37,15 @@ function StatusBar({ file, line, progress }: StatusBarProps) {
         </svg>
         {liveGithubLabels.lastPush}
       </span>
+      <button
+        type="button"
+        className="status-bar__item status-bar__extra status-bar__search"
+        aria-label={withShortcut(searchShortcutButton.ariaLabel)}
+        aria-keyshortcuts={shortcutAriaKeys}
+        onClick={(e) => onOpenSearch(e.currentTarget)}
+      >
+        <kbd className="status-bar__key">{shortcutKeyLabel}</kbd> {searchShortcutButton.label}
+      </button>
       <span className="status-bar__extra">
         <LossCurve progress={progress} />
       </span>

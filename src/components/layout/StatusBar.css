@@ -34,6 +34,34 @@
   animation: pulse 2s ease-in-out infinite;
 }
 
+/* "⌘K search": opens the Search panel. */
+.status-bar__search {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.status-bar__search:hover {
+  color: #ffffff;
+}
+
+.status-bar__search:focus-visible {
+  outline-offset: 1px;
+}
+
+/* Keycap: in the status-bar colors, a touch lighter than the bar. */
+.status-bar__key {
+  padding: 0 4px;
+  border: 1px solid rgba(207, 250, 243, 0.35);
+  border-radius: 3px;
+  background: rgba(207, 250, 243, 0.1);
+  font: inherit;
+  font-size: 11px;
+  line-height: 15px;
+}
+
 /* Below 1000px only branch, file, % and "open to work" stay. */
 @media (max-width: 1000px) {
   .status-bar__extra {

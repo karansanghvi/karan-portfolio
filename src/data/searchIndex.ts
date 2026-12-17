@@ -1,7 +1,8 @@
 import type { SearchEntry } from './types'
 
 export const searchLabels = {
-  placeholder: 'search sections, projects, skills…',
+  /** Short enough to fit beside the ⌘K / Ctrl K keycap in the input. */
+  placeholder: 'search projects, skills…',
   inputAriaLabel: 'Search the portfolio',
   emptyHint: 'jump to anything · Enter opens the first result',
   resultSingular: ' result',

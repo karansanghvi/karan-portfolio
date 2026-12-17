@@ -1,6 +1,8 @@
 .mascot3d {
   position: relative;
   pointer-events: none;
+  /* He fades in as the loader (if it showed) fades out. */
+  animation: mascot3d-in 0.4s ease both;
 }
 
 .mascot3d__stage {
@@ -8,4 +10,10 @@
   left: 0;
   top: 0;
   transform-origin: 0 0;
+}
+
+@keyframes mascot3d-in {
+  from {
+    opacity: 0;
+  }
 }

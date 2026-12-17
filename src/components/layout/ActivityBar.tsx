@@ -1,5 +1,6 @@
 import { activityBar, activityBarAriaLabel } from '../../data/panels'
 import type { ActivityBarItem, PanelId } from '../../data/types'
+import { shortcutAriaKeys, withShortcut } from '../../utils/platform'
 import { SIDE_PANEL_ID } from '../panels/panelIds'
 import ActivityIcon from './ActivityIcon'
 import './ActivityBar.css'
@@ -21,12 +22,20 @@ function ActivityBar({ activePanel, onSelect }: ActivityBarProps) {
             key={item.id}
             type="button"
             className={active ? 'activity-bar__btn activity-bar__btn--active' : 'activity-bar__btn'}
-            aria-label={item.ariaLabel}
+            aria-label={withShortcut(item.ariaLabel)}
+            aria-keyshortcuts={item.shortcut ? shortcutAriaKeys : undefined}
             aria-expanded={isPanel ? active : undefined}
             aria-controls={active ? SIDE_PANEL_ID : undefined}
+            data-panel-button={item.id}
             onClick={(e) => onSelect(item.id, e.currentTarget)}
           >
             <ActivityIcon id={item.id} />
+            {/* Visual only: the aria-label already includes the same text. */}
+            {item.tooltip && (
+              <span className="activity-bar__tooltip" aria-hidden="true">
+                {withShortcut(item.tooltip)}
+              </span>
+            )}
           </button>
         )
       })}

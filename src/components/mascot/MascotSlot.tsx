@@ -1,11 +1,16 @@
-import { lazy, Suspense, useState, type RefObject } from 'react'
+import { lazy, Suspense, useEffect, useState, type RefObject } from 'react'
 import type { MascotPose } from '../../data/types'
 import { useIdle } from '../../hooks/useIdle'
 import { MASCOT_CANVAS_SIZE } from './canvasSize'
 import MascotErrorBoundary from './MascotErrorBoundary'
+import MascotLoader from './MascotLoader'
 import { isWebGLAvailable } from './webgl'
 
-const Mascot3D = lazy(() => import('./Mascot3D'))
+// The same promise feeds lazy() and tells the loader when the download is done.
+const loadMascot3D = () => import('./Mascot3D')
+const Mascot3D = lazy(loadMascot3D)
+
+const box = { position: 'relative', width: MASCOT_CANVAS_SIZE, height: MASCOT_CANVAS_SIZE } as const
 
 interface MascotSlotProps {
   /** Base facing angle in radians (see Mascot3D). */
@@ -18,22 +23,39 @@ interface MascotSlotProps {
   thinkingFast?: boolean
   /** Set while the bubble types (see Mascot3D). */
   talking?: RefObject<boolean>
+  /** He is in a hero spot, where the loading text is big enough to read. */
+  loaderSpot?: boolean
   /** True once the scene has drawn, false if it can't be shown (no WebGL, error, lost context). */
   onShownChange?: (shown: boolean) => void
 }
 
 /**
- * Loads Mascot3D once the page is idle. Until then (and for good if WebGL is
- * missing, the chunk fails to load, the scene throws or the GPU context is
- * lost) an empty box of the same size keeps the layout stable.
+ * Loads Mascot3D once the page is idle, in a fixed-size box so nothing
+ * shifts. A slow download shows MascotLoader in the box; if WebGL is
+ * missing, the chunk fails, the scene throws or the GPU context is lost,
+ * the box simply stays empty.
  */
-function MascotSlot({ faceY, tiltDeg, pose, thinkingFast, talking, onShownChange }: MascotSlotProps) {
+function MascotSlot({ faceY, tiltDeg, pose, thinkingFast, talking, loaderSpot = true, onShownChange }: MascotSlotProps) {
   const idle = useIdle()
   const [failed, setFailed] = useState(false)
-  const placeholder = <div style={{ width: MASCOT_CANVAS_SIZE, height: MASCOT_CANVAS_SIZE }} />
+  const [ready, setReady] = useState(false)
+  const [downloaded, setDownloaded] = useState(false)
 
   // The WebGL probe creates a context, so it also waits for idle.
-  if (!idle || failed || !isWebGLAvailable()) return placeholder
+  const canRun = idle && !failed && isWebGLAvailable()
+
+  useEffect(() => {
+    if (!canRun) return
+    let live = true
+    // A failed download is handled by the error boundary (lazy rejects too).
+    loadMascot3D().then(
+      () => live && setDownloaded(true),
+      () => {},
+    )
+    return () => {
+      live = false
+    }
+  }, [canRun])
 
   const fail = () => {
     setFailed(true)
@@ -41,19 +63,27 @@ function MascotSlot({ faceY, tiltDeg, pose, thinkingFast, talking, onShownChange
   }
 
   return (
-    <MascotErrorBoundary fallback={placeholder} onError={fail}>
-      <Suspense fallback={placeholder}>
-        <Mascot3D
-          faceY={faceY}
-          tiltDeg={tiltDeg}
-          pose={pose}
-          thinkingFast={thinkingFast}
-          talking={talking}
-          onReady={() => onShownChange?.(true)}
-          onContextLost={fail}
-        />
-      </Suspense>
-    </MascotErrorBoundary>
+    <div style={box}>
+      {canRun && (
+        <MascotErrorBoundary onError={fail}>
+          <Suspense fallback={null}>
+            <Mascot3D
+              faceY={faceY}
+              tiltDeg={tiltDeg}
+              pose={pose}
+              thinkingFast={thinkingFast}
+              talking={talking}
+              onReady={() => {
+                setReady(true)
+                onShownChange?.(true)
+              }}
+              onContextLost={fail}
+            />
+          </Suspense>
+        </MascotErrorBoundary>
+      )}
+      <MascotLoader downloading={canRun && !downloaded} ready={ready} ok={canRun && loaderSpot} />
+    </div>
   )
 }
 

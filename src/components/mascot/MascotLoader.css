@@ -1,0 +1,37 @@
+/* Covers his box, centred; never takes clicks or space. */
+.mascot-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+/* Fades out over the same 0.4s as the character fades in (Mascot3D.css). */
+.mascot-loader--out {
+  opacity: 0;
+}
+
+/* The stage shrinks him on phones; --bubble-scale keeps the text readable. */
+.mascot-loader__line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transform: scale(var(--bubble-scale, 1));
+  color: var(--color-comment);
+  font: var(--weight-medium) var(--fs-sm) var(--font-mono);
+  white-space: nowrap;
+}
+
+.mascot-loader__prompt {
+  color: var(--color-line-number);
+}
+
+.mascot-loader__spinner {
+  display: inline-block;
+  width: 1ch;
+  color: var(--color-teal);
+}

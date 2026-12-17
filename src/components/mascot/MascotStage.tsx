@@ -7,6 +7,7 @@ import { useMascotBubble } from './mascotBubble'
 import { moveAt, path, placementFor, type PathEnv } from './mascotPath'
 import { bubbleAnchor, type BubblePlacement } from './bubbleLayout'
 import { dodgeObstacles } from './dodge'
+import { useShortcutTip } from './useShortcutTip'
 import MascotSlot from './MascotSlot'
 import SpeechBubble from './SpeechBubble'
 import './MascotStage.css'
@@ -70,7 +71,12 @@ interface StageView {
  * tracker frame by frame and moves by CSS transform, written straight to the
  * DOM; React only re-renders when the bubble or his facing changes.
  */
-function MascotStage() {
+interface MascotStageProps {
+  /** The Search panel is open (ends or skips the ⌘K tip). */
+  searchOpen?: boolean
+}
+
+function MascotStage({ searchOpen = false }: MascotStageProps) {
   const layer = useRef<HTMLDivElement>(null)
   const mobile = useMediaQuery('(max-width: 1000px)')
   const reduced = useMediaQuery('(prefers-reduced-motion: reduce)')
@@ -161,6 +167,9 @@ function MascotStage() {
     }
   }, [mobile, reduced])
 
+  // One-time "Psst… press ⌘K to search" in the hero (desktop).
+  useShortcutTip({ shown, inHero: view.near === 0, mobile, reduced, searchOpen })
+
   const corner = mobile && view.near > 0
   const hasOverride = override !== null
   // Only once he's on screen. Desktop: always up while resting, faded out
@@ -186,6 +195,7 @@ function MascotStage() {
         pose={sections[view.near].mascotPose}
         thinkingFast={hasOverride}
         talking={talking}
+        loaderSpot={view.near === 0}
         onShownChange={setShown}
       />
       <SpeechBubble

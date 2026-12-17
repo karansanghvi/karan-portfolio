@@ -345,7 +345,12 @@ export type PanelId = 'explorer' | 'search' | 'git' | 'ext'
 export interface ActivityBarItem {
   /** Panel to toggle, or 'terminal' to jump to Ask Karan. */
   id: PanelId | 'terminal'
+  /** May contain `{key}` (the search shortcut label). */
   ariaLabel: string
+  /** Styled hover/focus tooltip; may contain `{key}`. */
+  tooltip?: string
+  /** This button has the Ctrl/⌘+K shortcut (aria-keyshortcuts). */
+  shortcut?: boolean
 }
 
 /* ---------------- backgroundCode.ts ---------------- */

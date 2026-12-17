@@ -1,7 +1,9 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import { searchIndex, searchLabels } from '../../data/searchIndex'
 import type { SearchEntry } from '../../data/types'
+import { shortcutKeyLabel } from '../../utils/platform'
 import { scrollToTarget } from '../../utils/scrollToTarget'
+import { SEARCH_INPUT_ID } from './panelIds'
 import './Search.css'
 
 /** The design shows the first 13 entries when empty, at most 12 matches while typing. */
@@ -54,6 +56,7 @@ function Search() {
       <div className="search__field">
         <input
           ref={input}
+          id={SEARCH_INPUT_ID}
           type="text"
           className="search__input"
           role="combobox"
@@ -73,6 +76,12 @@ function Search() {
           }}
           onKeyDown={onKeyDown}
         />
+        {/* Visual hint only: the search button's label already announces the shortcut. */}
+        {query === '' && (
+          <kbd className="search__key" aria-hidden="true">
+            {shortcutKeyLabel}
+          </kbd>
+        )}
       </div>
       <div id={countId} className="panel-meta search__count" aria-live="polite">
         {count}

@@ -1,6 +1,8 @@
-import { lazy, Suspense, useCallback, useRef, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
+import { useSearchShortcut } from '../../hooks/useSearchShortcut'
 import { ScrollSectionContext, useScrollTracker } from '../../hooks/useScrollSection'
+import { shortcutTip } from '../../data/mascot'
 import { skipLinkLabel } from '../../data/panels'
 import { sections } from '../../data/sections'
 import CodeBackground from '../background/CodeBackground'
@@ -9,6 +11,7 @@ import MascotStage from '../mascot/MascotStage'
 import type { ActivityBarItem, PanelId } from '../../data/types'
 import { focusAfterScroll } from '../../utils/focusAfterScroll'
 import { scrollToTarget } from '../../utils/scrollToTarget'
+import { setFlag } from '../../utils/storage'
 import { ASK_INPUT_ID } from '../sections/askIds'
 import ActivityBar from './ActivityBar'
 import FileTabs from './FileTabs'
@@ -34,13 +37,34 @@ function EditorShell({ children }: EditorShellProps) {
   // Panels are desktop-only: below the breakpoint the activity bar is hidden.
   const mobile = useMediaQuery('(max-width: 1000px)')
   const panel = mobile ? null : activePanel
-  // The activity button that opened the panel gets focus back on close.
+  // Whatever opened the panel (an activity button, or the element focused
+  // when ⌘K/Ctrl+K was pressed) gets focus back on close. If it is gone (it
+  // was inside the previous panel), the search icon takes it.
   const opener = useRef<HTMLElement | null>(null)
 
   const closePanel = useCallback(() => {
     setActivePanel(null)
-    opener.current?.focus()
+    const back = opener.current
+    if (back?.isConnected) back.focus()
+    else document.querySelector<HTMLElement>('[data-panel-button="search"]')?.focus()
   }, [])
+
+  const openSearchFrom = (from: Element | null) => {
+    opener.current = from instanceof HTMLElement ? from : null
+    setActivePanel('search')
+  }
+
+  // ⌘K / Ctrl+K (desktop): Search opens (or replaces another panel), or closes if open.
+  useSearchShortcut(!mobile, () => {
+    if (panel === 'search') closePanel()
+    else openSearchFrom(document.activeElement)
+  })
+
+  // Opening Search by any means means mini-Karan's ⌘K tip isn't needed.
+  const searchOpen = panel === 'search'
+  useEffect(() => {
+    if (searchOpen) setFlag(shortcutTip.storageKey)
+  }, [searchOpen])
 
   const handleSelect = (id: ActivityBarItem['id'], button: HTMLElement) => {
     if (id === 'terminal') {
@@ -84,9 +108,14 @@ function EditorShell({ children }: EditorShellProps) {
           </main>
 
           {/* The one 3D character: fixed, above the content, below the chrome. */}
-          <MascotStage />
+          <MascotStage searchOpen={searchOpen} />
 
-          <StatusBar file={activeFile} line={line} progress={displayProgress} />
+          <StatusBar
+            file={activeFile}
+            line={line}
+            progress={displayProgress}
+            onOpenSearch={(button) => openSearchFrom(button)}
+          />
         </div>
       </MascotBubbleProvider>
     </ScrollSectionContext.Provider>
