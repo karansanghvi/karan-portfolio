@@ -58,7 +58,14 @@ design-reference/
 - Only work on the current phase. Do not refactor or restyle other parts unless I ask.
 - After each phase, make sure `npm run build` passes with no TypeScript errors, then summarise what changed.
 
-## Before launch (required) — phase 9.5
+## Status
+- [x] Phases 0–9.5: built, including every pre-launch item below.
+- [x] Phase 10 launch: live at https://karansanghvi.netlify.app (Netlify, no
+  custom domain). Lighthouse 97 / 100 / 100 / 100 (performance, accessibility,
+  best practices, SEO); `/api/github` returns real activity.
+- [ ] Next: real Ask Karan (see "After launch").
+
+## Before launch (required) — phase 9.5 · done
 - Live GitHub activity in the Source control panel and status bar (Netlify
   Function at `/api/github` + GitHub API; `GITHUB_TOKEN` in Netlify env vars,
   Functions scope; test locally with `npx netlify dev`). The current Live tab and "last push" are
@@ -70,6 +77,6 @@ design-reference/
 - Ask Karan launches with its scripted answers, clearly marked as a demo with
   a "Live AI answers coming soon" note (no backend yet).
 
-## After launch (later)
+## After launch (next)
 - Real Ask Karan: RAG over resume and project notes, routed through Triage;
   then remove the demo/coming-soon labels.
