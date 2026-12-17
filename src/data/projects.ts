@@ -1,3 +1,4 @@
+import { githubProfileUrl } from './github'
 import type { Project } from './types'
 
 /** The 6 projects, in bento order. colSpan is out of a 6-column grid. */
@@ -82,7 +83,7 @@ export const projects: Project[] = [
     // TODO: points at the GitHub profile, not the Sortitude repo. Replace with the repo URL.
     link: {
       label: 'View on GitHub',
-      href: 'https://github.com/karansangvi',
+      href: githubProfileUrl,
       ariaLabel: 'View on GitHub: Sortitude (opens in a new tab)',
     },
     colSpan: 2,
@@ -126,7 +127,7 @@ export const projects: Project[] = [
     // TODO: points at the GitHub profile, not the CodeAtlas repo. Replace with the repo URL.
     link: {
       label: 'View on GitHub',
-      href: 'https://github.com/karansangvi',
+      href: githubProfileUrl,
       ariaLabel: 'View on GitHub: CodeAtlas (opens in a new tab)',
     },
     colSpan: 3,
@@ -152,7 +153,7 @@ export const projects: Project[] = [
     // TODO: points at the GitHub profile, not the Moodify repo. Replace with the repo URL.
     link: {
       label: 'View on GitHub',
-      href: 'https://github.com/karansangvi',
+      href: githubProfileUrl,
       ariaLabel: 'View on GitHub: Moodify (opens in a new tab)',
     },
     colSpan: 3,

@@ -310,11 +310,31 @@ export interface Extension {
 
 /* ---------------- liveGithub.ts ---------------- */
 
-export interface LiveCommit {
+/** One commit in the Live tab, as /api/github returns it. */
+export interface LiveGithubCommit {
   repo: string
+  /** First line of the commit message. */
   message: string
-  ago: string
-  color: HexColor
+  /** The commit's page on GitHub. */
+  url: string
+  /** ISO 8601. */
+  committedAt: string
+}
+
+/**
+ * The JSON body of /api/github (netlify/functions/github.ts). Public data
+ * only: recent pushes and the contribution calendar.
+ */
+export interface LiveGithubData {
+  /** Most recently pushed public repo, or null if there is none. */
+  lastPush: { repo: string; pushedAt: string } | null
+  /** Latest non-merge commits by the user, newest first, at most 8. */
+  commits: LiveGithubCommit[]
+  /**
+   * Contribution levels 0–4, week by week (oldest first), Sunday → Saturday
+   * within a week; -1 for days outside the range (the rest of this week).
+   */
+  contributions: number[]
 }
 
 /* ---------------- explorer.ts ---------------- */

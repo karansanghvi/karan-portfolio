@@ -1,0 +1,13 @@
+# Netlify: static Vite build plus the /api/github function.
+# GITHUB_TOKEN is set in the Netlify UI (Site configuration → Environment
+# variables, scope: Functions), never in this file.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[functions]
+  directory = "netlify/functions"

@@ -1,3 +1,4 @@
+import { githubProfileLabel, githubProfileUrl } from './github'
 import type { Profile } from './types'
 
 export const profile: Profile = {
@@ -70,10 +71,10 @@ export const profile: Profile = {
       },
       {
         key: 'github',
-        label: 'github.com/karansangvi',
-        href: 'https://github.com/karansangvi',
+        label: githubProfileLabel,
+        href: githubProfileUrl,
         external: true,
-        ariaLabel: 'GitHub: github.com/karansangvi (opens in a new tab)',
+        ariaLabel: `GitHub: ${githubProfileLabel} (opens in a new tab)`,
       },
     ],
     location: { key: 'location', value: 'Seattle, WA' },

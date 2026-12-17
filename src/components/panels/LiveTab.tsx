@@ -1,34 +1,37 @@
-import { contributionLevels, liveCommits, liveGithubLabels, previewContributions } from '../../data/liveGithub'
+import type { ReactNode } from 'react'
+import { contributionLevels, defaultRepoColor, liveGithubLabels } from '../../data/liveGithub'
+import { projects } from '../../data/projects'
+import type { LiveGithubData } from '../../data/types'
+import { useLiveGithub } from '../../hooks/useLiveGithub'
+import { timeAgoLong } from '../../utils/timeAgo'
 
-/*
- * PREVIEW: the grid and commits are sample data from liveGithub.ts, not real
- * GitHub activity. A later phase replaces them with the GitHub API (through a
- * Vercel serverless function); the PREVIEW badge stays until then.
- */
-const CONTRIBUTIONS = previewContributions()
+/** Repo tags reuse a project's color when the repo name matches its id. */
+function repoColor(repo: string) {
+  return projects.find((p) => p.id === repo.toLowerCase())?.color ?? defaultRepoColor
+}
 
-/** External link to the GitHub profile, opening in a new tab. */
-function ProfileLink({ className, children }: { className: string; children: React.ReactNode }) {
+/** External link opening in a new tab. */
+function ExternalLink({ href, className, children }: { href: string; className: string; children: ReactNode }) {
   return (
-    <a className={className} href={liveGithubLabels.profileUrl} target="_blank" rel="noopener noreferrer">
+    <a className={className} href={href} target="_blank" rel="noopener noreferrer">
       {children}
       <span className="visually-hidden"> {liveGithubLabels.opensInNewTab}</span>
     </a>
   )
 }
 
-/** Contribution grid (with legend) and recent commits. */
-function LiveTab() {
+function Activity({ data }: { data: LiveGithubData }) {
   return (
     <>
       <div className="git__live">
-        <div className="git__contrib-head">
-          {liveGithubLabels.contributionsLabel}
-          <span className="git__badge">{liveGithubLabels.previewBadge}</span>
-        </div>
+        <div className="git__contrib-head">{liveGithubLabels.contributionsLabel}</div>
         <div className="git__grid" aria-hidden="true">
-          {CONTRIBUTIONS.map((level, k) => (
-            <span key={k} className="git__cell" style={{ background: contributionLevels[level] }} />
+          {data.contributions.map((level, k) => (
+            <span
+              key={k}
+              className="git__cell"
+              style={{ background: level < 0 ? 'transparent' : contributionLevels[level] }}
+            />
           ))}
         </div>
         <div className="git__legend" aria-hidden="true">
@@ -40,25 +43,56 @@ function LiveTab() {
         </div>
         <h3 className="git__heading">{liveGithubLabels.recentCommitsHeading}</h3>
       </div>
-      <ul className="git__list">
-        {liveCommits.map((c) => (
-          <li key={`${c.repo}-${c.message}`}>
-            <ProfileLink className="panel-row git__commit">
-              <span className="git__repo" style={{ color: c.color, borderColor: c.color }}>
-                {c.repo}
-              </span>
-              <span className="git__text">
-                <span className="git__message">{c.message}</span>
-                <span className="git__ago">{c.ago}</span>
-              </span>
-            </ProfileLink>
-          </li>
-        ))}
-      </ul>
+      {data.commits.length === 0 ? (
+        <p className="git__state">{liveGithubLabels.noCommits}</p>
+      ) : (
+        <ul className="git__list">
+          {data.commits.map((c) => {
+            const color = repoColor(c.repo)
+            return (
+              <li key={c.url}>
+                <ExternalLink href={c.url} className="panel-row git__commit">
+                  <span className="git__repo" style={{ color, borderColor: color }}>
+                    {c.repo}
+                  </span>
+                  <span className="git__text">
+                    <span className="git__message">{c.message}</span>
+                    <span className="git__ago">{timeAgoLong(c.committedAt)}</span>
+                  </span>
+                </ExternalLink>
+              </li>
+            )
+          })}
+        </ul>
+      )}
       <div className="git__view-all">
-        <ProfileLink className="git__view-all-link">{liveGithubLabels.viewAll}</ProfileLink>
+        <ExternalLink href={liveGithubLabels.profileUrl} className="git__view-all-link">
+          {liveGithubLabels.viewAll}
+        </ExternalLink>
       </div>
     </>
+  )
+}
+
+/** Live GitHub activity from /api/github: contribution grid and recent commits. */
+function LiveTab() {
+  const live = useLiveGithub()
+
+  if (live.status === 'ready') return <Activity data={live.data} />
+
+  return (
+    <p className="git__state" role="status">
+      {live.status === 'error' ? (
+        <>
+          {liveGithubLabels.error}{' '}
+          <ExternalLink href={liveGithubLabels.profileUrl} className="git__state-link">
+            {liveGithubLabels.errorLink}
+          </ExternalLink>
+        </>
+      ) : (
+        liveGithubLabels.loading
+      )}
+    </p>
   )
 }
 

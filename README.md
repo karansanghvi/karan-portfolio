@@ -1,75 +1,53 @@
-# React + TypeScript + Vite
+# Karan Sanghvi — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A personal portfolio that looks and behaves like a dark code editor, with a 3D
+"mini-Karan" who types at a desk and moves across the page as you scroll.
 
-Currently, two official plugins are available:
+Vite + React + TypeScript, three.js via @react-three/fiber, framer-motion.
+Deployed on Netlify.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Scripts
 
-## React Compiler
+| Command           | What it does                                       |
+| ----------------- | -------------------------------------------------- |
+| `npm run dev`     | Vite dev server (site only, no `/api/github`)      |
+| `npm run build`   | Type-check (app, config, Netlify Functions) + build |
+| `npm run lint`    | ESLint                                             |
+| `npm run preview` | Serve the production build locally (site only)     |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Live GitHub activity
 
-## Expanding the ESLint configuration
+The Source control panel's Live tab and the status bar's "last push" come from
+`/api/github`, a Netlify Function in `netlify/functions/github.ts`. It calls the
+GitHub GraphQL API for the contribution calendar and the latest commits on
+recently pushed public repos, and is cached at Netlify's CDN for about 10
+minutes (stale-while-revalidate).
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+The GitHub username is set in one place: `src/data/github.ts`.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Netlify setup
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+1. Create a GitHub token: a fine-grained personal access token with
+   **Public repositories (read-only)** access is enough.
+2. In Netlify, go to **Site configuration → Environment variables** and add
+   `GITHUB_TOKEN` with the token as its value and the **Functions** scope.
+3. Deploy. `netlify.toml` sets the build command (`npm run build`), the publish
+   directory (`dist`) and Node 20.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Without the token the function returns an error, and the site shows
+"Couldn't load activity · View on GitHub ↗" in the Live tab and hides
+"last push".
 
+### Testing locally
+
+`npm run dev` and `npm run preview` don't run functions, so the Live tab shows
+its error state there. To run the site and the function together:
+
+```sh
+# Put the token in a git-ignored .env file (never commit it):
+#   GITHUB_TOKEN=...
+npx netlify dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+Then open the URL it prints (usually http://localhost:8888); the function
+answers at `/api/github`.

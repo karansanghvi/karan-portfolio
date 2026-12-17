@@ -15,7 +15,7 @@ The whole site looks and behaves like a dark code editor, with a 3D "mini-Karan"
 - framer-motion for reveals and the hero name animation
 - @fontsource/jetbrains-mono and @fontsource/inter (self-hosted fonts)
 - Plain CSS with CSS variables (no CSS framework). Component styles in CSS modules or co-located CSS files.
-- Deploys on Vercel
+- Deploys on Netlify (netlify.toml; serverless code as Netlify Functions in `netlify/functions/`)
 
 ## Design tokens (define once in `src/styles/tokens.css`)
 - Background `#0A0D12` · surface `#0F141B` · surface-2 `#141A23` · border `#1F2835`
@@ -59,8 +59,9 @@ design-reference/
 - After each phase, make sure `npm run build` passes with no TypeScript errors, then summarise what changed.
 
 ## Before launch (required) — phase 9.5
-- Live GitHub activity in the Source control panel and status bar (Vercel
-  serverless function + GitHub API). The current Live tab and "last push" are
+- Live GitHub activity in the Source control panel and status bar (Netlify
+  Function at `/api/github` + GitHub API; `GITHUB_TOKEN` in Netlify env vars,
+  Functions scope; test locally with `npx netlify dev`). The current Live tab and "last push" are
   PREVIEW sample data and must not be visible at launch: make them real, or
   hide them.
 - Ctrl+K / Cmd+K opens the Search panel (desktop), Escape closes it.

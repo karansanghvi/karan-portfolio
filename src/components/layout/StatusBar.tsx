@@ -1,6 +1,9 @@
 import { liveGithubLabels } from '../../data/liveGithub'
+import { useIdle } from '../../hooks/useIdle'
+import { useLiveGithub } from '../../hooks/useLiveGithub'
 import { searchShortcutButton, statusBarAriaLabel } from '../../data/panels'
 import { shortcutAriaKeys, shortcutKeyLabel, withShortcut } from '../../utils/platform'
+import { timeAgoShort } from '../../utils/timeAgo'
 import { profile } from '../../data/profile'
 import LossCurve from './LossCurve'
 import './StatusBar.css'
@@ -19,6 +22,9 @@ interface StatusBarProps {
 function StatusBar({ file, line, progress, onOpenSearch }: StatusBarProps) {
   const s = profile.statusBar
   const pct = Math.round(Math.min(1, Math.max(0, progress)) * 100)
+  // The live feed loads after first paint; until it does (or if it fails) "last push" is hidden.
+  const live = useLiveGithub(useIdle())
+  const lastPush = live.status === 'ready' ? live.data.lastPush : null
 
   return (
     <aside className="status-bar" aria-label={statusBarAriaLabel}>
@@ -31,12 +37,14 @@ function StatusBar({ file, line, progress, onOpenSearch }: StatusBarProps) {
         </svg>
         {s.branch}
       </span>
-      <span className="status-bar__item status-bar__extra">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M12 19V5M5 12l7-7 7 7" />
-        </svg>
-        {liveGithubLabels.lastPush}
-      </span>
+      {lastPush && (
+        <span className="status-bar__item status-bar__extra">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 19V5M5 12l7-7 7 7" />
+          </svg>
+          {liveGithubLabels.lastPush.replace('{repo}', lastPush.repo).replace('{ago}', timeAgoShort(lastPush.pushedAt))}
+        </span>
+      )}
       <button
         type="button"
         className="status-bar__item status-bar__extra status-bar__search"

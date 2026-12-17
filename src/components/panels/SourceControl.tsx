@@ -24,7 +24,7 @@ function BranchIcon() {
 }
 
 /**
- * GitHub profile header and two tabs: Live (preview activity) and Career
+ * GitHub profile header and two tabs: Live (activity from /api/github) and Career
  * (history as commits). Tabs follow the ARIA pattern: roving tabindex,
  * Left/Right/Home/End to switch.
  */
