@@ -29,7 +29,7 @@ export const sections: Section[] = [
     file: 'skills.json',
     dot: '#FFB454',
     bubble: 'My toolkit',
-    mascotPose: 'typing',
+    mascotPose: 'juggling',
     label: '// 03 — skills.json',
     heading: [
       { text: 'import', color: '#C3A6FF' },
@@ -64,7 +64,7 @@ export const sections: Section[] = [
     file: 'projects/',
     dot: '#A6E3A1',
     bubble: "Things I've built",
-    mascotPose: 'typing',
+    mascotPose: 'pointing',
     label: '// 06 — projects/',
     heading: [
       { text: 'ls', color: '#C3A6FF' },

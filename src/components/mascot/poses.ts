@@ -8,6 +8,7 @@ import {
   sceneYaw,
   smoothstep,
   type ArmPose,
+  type CubePose,
   type Pose,
   type PoseInput,
 } from './animation'
@@ -17,6 +18,8 @@ import { motion, poses, props } from './mascotTheme'
 export interface PoseContext extends PoseInput {
   /** Chin-tap phase (radians), advanced by the loop at an eased rate. */
   tapPhase: number
+  /** Parked small in the phone corner. */
+  corner: boolean
 }
 
 const lerp = (a: number, b: number, w: number) => a + (b - a) * w
@@ -173,11 +176,155 @@ function thinking(t: number, ctx: PoseContext, still: boolean): Pose {
   return p
 }
 
+const TAU = Math.PI * 2
+const mod = (v: number, n: number) => ((v % n) + n) % n
+
+interface Point {
+  x: number
+  y: number
+  z: number
+}
+
+/** Where arm k's wrist is for an arm rotation [rx, 0, rz] (Euler XYZ), in the figure's coordinates. */
+function wristAt(k: number, rx: number, rz: number): Point {
+  const [sx, sy, sz] = props.arm.shoulder
+  const { length } = props.arm
+  return {
+    x: ARM_SIDES[k] * sx + length * Math.sin(rz),
+    y: sy - length * Math.cos(rz) * Math.cos(rx),
+    z: sz - length * Math.cos(rz) * Math.sin(rx),
+  }
+}
+
+/**
+ * Juggling arm k at time t. Its loop has phase 0 at each of its throws (every
+ * second beat; the hands alternate): inward and rising at the throw, outward
+ * and high at the catch, dipping as it carries the cube back in.
+ */
+function jugglingArm(k: number, t: number) {
+  const j = poses.juggling
+  const phase = mod((t / j.beat - k) / 2, 1)
+  const inward = Math.cos(TAU * phase)
+  const lift = Math.cos(TAU * (phase - j.loop.liftPhase))
+  return { rx: j.arm.rx - j.loop.lift * lift, rz: ARM_SIDES[k] * (j.arm.rz - j.loop.inward * inward) }
+}
+
+/** Where a cube sits in hand k's palm at time t. */
+function palmAt(k: number, t: number): Point {
+  const { rx, rz } = jugglingArm(k, t)
+  const wrist = wristAt(k, rx, rz)
+  const [px, py, pz] = poses.juggling.palm
+  return { x: wrist.x + px, y: wrist.y + py, z: wrist.z + pz }
+}
+
+/**
+ * A point `s` (0–1) along a throw from `a` to `b`, its top drifted sideways
+ * toward `shift` (±1, away from the bubble) and forward of him. A throw toward
+ * that side goes up beside his head; one coming back stays low.
+ */
+function alongThrow(a: Point, b: Point, s: number, shift: number): Point {
+  const j = poses.juggling
+  const way = Math.sign(b.x - a.x) === shift ? 'away' : 'back'
+  const arc = Math.sin(Math.PI * s)
+  const mid = (a.y + b.y) / 2
+  return {
+    x: lerp(a.x, b.x, s) + shift * j.apexShift[way] * arc,
+    y: lerp(a.y, b.y, s) + (j.apexY[way] - mid) * 4 * s * (1 - s),
+    z: lerp(a.z, b.z, s) + j.apexForward * arc,
+  }
+}
+
+/**
+ * Cube i in a three-cube cascade: thrown every third beat, alternately from
+ * each hand; in the air until `dwell` before its next throw, then in the palm.
+ * One whole turn per throw, so it lands as it left.
+ */
+function cubeAt(i: number, t: number, shift: number): CubePose {
+  const j = poses.juggling
+  const u = t / j.beat
+  const thrown = i + 3 * Math.floor((u - i) / 3)
+  const caught = thrown + 3 - j.dwell / j.beat
+  const from = mod(thrown, 2)
+  const throws = (thrown - i) / 3
+  if (u < caught) {
+    const s = (u - thrown) / (caught - thrown)
+    const at = alongThrow(palmAt(from, thrown * j.beat), palmAt(1 - from, caught * j.beat), s, shift)
+    return { ...at, ry: TAU * j.spinTurns * (throws + s) }
+  }
+  return { ...palmAt(1 - from, t), ry: TAU * j.spinTurns * (throws + 1) }
+}
+
+/** Skills: juggles the three tool cubes, his head following them up. */
+function juggling(t: number, ctx: PoseContext, still: boolean): Pose {
+  const p = standing(t, ctx, still)
+  const j = poses.juggling
+  // Away from the bubble: it sits on the content side (left of him when faceY ≤ 0), or up-left in the corner.
+  const shift = ctx.corner || ctx.faceY <= 0 ? 1 : -1
+  const at = still ? 0 : t
+
+  p.arms = ARM_SIDES.map((_, k): ArmPose => ({ ...jugglingArm(k, at), handRy: 0, handRz: 0, fingerY: FINGERS_AT_REST }))
+  p.cubes = still
+    ? j.stillAt.map((s) => ({ ...alongThrow(palmAt(0, 0), palmAt(1, 0), s, shift), ry: 0 }))
+    : [0, 1, 2].map((i) => cubeAt(i, t, shift))
+  p.cubesShow = 1
+
+  // Look toward the cubes, mostly the highest one.
+  const { track } = j
+  let wx = 0
+  let wy = 0
+  let total = 0
+  p.cubes.forEach((c) => {
+    const w = Math.exp(track.focus * (c.y - track.headY))
+    wx += c.x * w
+    wy += c.y * w
+    total += w
+  })
+  p.headY = track.yaw * (wx / total)
+  p.headX -= track.pitch * (wy / total - track.headY)
+  p.eyeY = j.eyeLift
+  return p
+}
+
+/**
+ * Projects: points at the cards with the arm on the content side (index finger
+ * out), head turned and eyes down; a jab every few seconds. In the phone
+ * corner the page is to his left, so he turns that way and points across.
+ */
+function pointing(t: number, ctx: PoseContext, still: boolean): Pose {
+  const pt = poses.pointing
+  const { corner } = ctx
+  const p = standing(t, corner ? { ...ctx, faceY: -Math.abs(ctx.faceY) } : ctx, still)
+  // faceY > 0: he stands left of the content, which is to the viewer's right (arm k = 1).
+  const k = !corner && ctx.faceY >= 0 ? 1 : 0
+  const side = ARM_SIDES[k]
+  const jab = still ? 0 : idleWeight(t % pt.period, pt.jab)
+  const arm = corner ? pt.corner.arm : pt.arm
+  // The finger on top of the pointing hand: the arm's outward turn tips the hand's +x side up.
+  const index = side > 0 ? FINGERS.length - 1 : 0
+
+  p.arms[k] = {
+    rx: arm.rx + jab * pt.jabArm.rx,
+    rz: side * (arm.rz + jab * pt.jabArm.rz),
+    handRy: 0,
+    handRz: 0,
+    fingerY: FINGERS.map((fi) => (fi === index ? pt.finger.extended - jab * pt.jabArm.finger : pt.finger.curled)),
+  }
+  const head = corner ? pt.corner.head : pt.head
+  p.headX = head.x
+  p.headY = side * head.y
+  p.eyeY = corner ? 0 : pt.eyeDrop
+  p.charRotX = pt.lean
+  shiftWeight(p, 1, { x: side * pt.weight.x, tilt: side * pt.weight.tilt })
+  return p
+}
+
 const POSES: Record<MascotPose, (t: number, ctx: PoseContext, still: boolean) => Pose> = {
   typing: (t, ctx, still) => (still ? restPose(ctx) : computePose(t, ctx)),
   waving,
   graduate,
   thinking,
+  juggling,
+  pointing,
 }
 
 /** The pose `name` at time `t`; `still` gives its reduced-motion version. */
@@ -234,6 +381,9 @@ export function mixPose(a: Pose, b: Pose, w: number): Pose {
     diplomaShow: m('diplomaShow'),
     tasselX: m('tasselX'),
     tasselZ: m('tasselZ'),
+    cubesShow: m('cubesShow'),
+    // Leaving the juggle, the cubes stay where they were as they shrink away.
+    cubes: b.cubesShow > 0 ? b.cubes : a.cubes,
     shadowX: m('shadowX'),
     shadowZ: m('shadowZ'),
     shadowScaleX: m('shadowScaleX'),

@@ -3,6 +3,7 @@ import { useRig } from '../rig'
 import Arms from './Arms'
 import Body from './Body'
 import Head from './Head'
+import JugglingCubes from './JugglingCubes'
 import Legs from './Legs'
 
 const [PX, PY, PZ] = poses.pivot
@@ -23,6 +24,7 @@ function Character() {
           <Body />
           <Head />
           <Arms />
+          <JugglingCubes />
         </group>
       </group>
       <Legs />

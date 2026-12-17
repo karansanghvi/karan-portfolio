@@ -1,5 +1,5 @@
 import { CanvasTexture, SRGBColorSpace } from 'three'
-import { screenColors } from './mascotTheme'
+import { props, screenColors } from './mascotTheme'
 
 /** Code lines on the monitor: [indent, [width, color][]] (from the design's `drawCode`). */
 const CODE_LINES: [number, [number, string][]][] = [
@@ -136,6 +136,63 @@ export function createFloorShadowTexture(
     stops.forEach(([at, alpha]) => gradient.addColorStop(at, `rgba(0,0,0,${alpha})`))
     ctx.fillStyle = gradient
     ctx.fillRect(0, 0, 128, 128)
+  }
+  return toTexture(canvas)
+}
+
+/** The Extensions panel's monogram font, scaled to a cube face. */
+export const cubeTileFont = () => {
+  const { px, tile } = props.cubes
+  return `${tile.weight} ${(tile.font * px) / tile.size}px "JetBrains Mono", monospace`
+}
+
+/**
+ * One face of a juggling cube: the Extensions panel's monogram tile (12 %
+ * tint over the panel surface, a border and the letters in the tool's colour).
+ */
+export function drawCubeTile(canvas: HTMLCanvasElement, short: string, color: string) {
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return
+  const { px, tile, surface, tintAlpha } = props.cubes
+  const k = px / tile.size
+  ctx.clearRect(0, 0, px, px)
+  ctx.fillStyle = surface
+  ctx.fillRect(0, 0, px, px)
+  ctx.globalAlpha = tintAlpha
+  ctx.fillStyle = color
+  ctx.fillRect(0, 0, px, px)
+  ctx.globalAlpha = 1
+  const line = Math.max(2, tile.border * k)
+  roundRect(ctx, line / 2, line / 2, px - line, px - line, tile.radius * k)
+  ctx.strokeStyle = color
+  ctx.lineWidth = line
+  ctx.stroke()
+  ctx.font = cubeTileFont()
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+  ctx.fillStyle = color
+  ctx.fillText(short, px / 2, px / 2 + k * 0.5)
+}
+
+export function createCubeTileTexture(short: string, color: string) {
+  const canvas = document.createElement('canvas')
+  canvas.width = canvas.height = props.cubes.px
+  drawCubeTile(canvas, short, color)
+  return toTexture(canvas)
+}
+
+/** A white radial glow, tinted per use. */
+export function createGlowTexture() {
+  const canvas = document.createElement('canvas')
+  canvas.width = canvas.height = 64
+  const ctx = canvas.getContext('2d')
+  if (ctx) {
+    const gradient = ctx.createRadialGradient(32, 32, 0, 32, 32, 32)
+    gradient.addColorStop(0, 'rgba(255,255,255,1)')
+    gradient.addColorStop(0.35, 'rgba(255,255,255,0.35)')
+    gradient.addColorStop(1, 'rgba(255,255,255,0)')
+    ctx.fillStyle = gradient
+    ctx.fillRect(0, 0, 64, 64)
   }
   return toTexture(canvas)
 }

@@ -23,6 +23,8 @@ interface MascotSlotProps {
   thinkingFast?: boolean
   /** Set while the bubble types (see Mascot3D). */
   talking?: RefObject<boolean>
+  /** Parked in the phone corner (see Mascot3D). */
+  corner?: boolean
   /** He is in a hero spot, where the loading text is big enough to read. */
   loaderSpot?: boolean
   /** True once the scene has drawn, false if it can't be shown (no WebGL, error, lost context). */
@@ -35,7 +37,16 @@ interface MascotSlotProps {
  * missing, the chunk fails, the scene throws or the GPU context is lost,
  * the box simply stays empty.
  */
-function MascotSlot({ faceY, tiltDeg, pose, thinkingFast, talking, loaderSpot = true, onShownChange }: MascotSlotProps) {
+function MascotSlot({
+  faceY,
+  tiltDeg,
+  pose,
+  thinkingFast,
+  talking,
+  corner,
+  loaderSpot = true,
+  onShownChange,
+}: MascotSlotProps) {
   const idle = useIdle()
   const [failed, setFailed] = useState(false)
   const [ready, setReady] = useState(false)
@@ -73,6 +84,7 @@ function MascotSlot({ faceY, tiltDeg, pose, thinkingFast, talking, loaderSpot = 
               pose={pose}
               thinkingFast={thinkingFast}
               talking={talking}
+              corner={corner}
               onReady={() => {
                 setReady(true)
                 onShownChange?.(true)

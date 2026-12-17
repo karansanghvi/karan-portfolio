@@ -195,6 +195,7 @@ function MascotStage({ searchOpen = false }: MascotStageProps) {
         pose={sections[view.near].mascotPose}
         thinkingFast={hasOverride}
         talking={talking}
+        corner={corner}
         loaderSpot={view.near === 0}
         onShownChange={setShown}
       />

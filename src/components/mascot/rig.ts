@@ -43,6 +43,9 @@ export interface MascotRig {
   cap: Ref<Group>
   tassel: Ref<Group>
   diploma: Ref<Group>
+  /** The juggling cubes: all three (scaled in and out), and each one. */
+  cubes: Ref<Group>
+  cube: Ref<Group>[]
   steam: Ref<Mesh>[]
   halo: Ref<MeshBasicMaterial>
   keys: MeshStandardMaterial[]
@@ -76,6 +79,8 @@ export function createRig(keys: MeshStandardMaterial[], screen: CanvasTexture): 
     cap: createRef(),
     tassel: createRef(),
     diploma: createRef(),
+    cubes: createRef(),
+    cube: refs<Group>(3),
     steam: refs<Mesh>(3),
     halo: createRef(),
     keys,

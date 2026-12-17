@@ -1,3 +1,6 @@
+import { extensions } from './extensions'
+import type { Extension } from './types'
+
 /** Mini-Karan's texts outside the section bubbles. `{key}` becomes ⌘K or Ctrl K. */
 
 /** One-time tip in the hero (desktop), via the bubble's say() override. */
@@ -21,3 +24,12 @@ export const mascotLoader = {
   showAfterMs: 300,
   frameMs: 80,
 }
+
+/** The cubes he juggles on Skills: Extensions entries, picked by their monogram. */
+const jugglingCubeShorts = ['Py', 'Re', 'TS']
+
+export const jugglingCubes: Pick<Extension, 'short' | 'color'>[] = jugglingCubeShorts.map((short) => {
+  const extension = extensions.find((e) => e.short === short)
+  if (!extension) throw new Error(`No extension with the monogram "${short}"`)
+  return { short: extension.short, color: extension.color }
+})

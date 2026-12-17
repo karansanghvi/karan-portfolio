@@ -28,6 +28,15 @@ export interface LegPose {
   rz: number
 }
 
+/** A juggling cube, in the figure's own coordinates (the arms' frame). */
+export interface CubePose {
+  x: number
+  y: number
+  z: number
+  /** Spin about the vertical. */
+  ry: number
+}
+
 export interface SteamPose {
   x: number
   y: number
@@ -75,6 +84,8 @@ export interface Pose {
   diplomaShow: number
   tasselX: number
   tasselZ: number
+  cubesShow: number
+  cubes: CubePose[]
   /** Floor shadow centre and size (root space). */
   shadowX: number
   shadowZ: number
@@ -131,6 +142,8 @@ const SEATED = {
   diplomaShow: 0,
   tasselX: 0,
   tasselZ: 0,
+  cubesShow: 0,
+  cubes: [0, 1, 2].map(() => ({ x: 0, y: 2, z: 0.4, ry: 0 })),
   shadowX: poses.floorShadow.typing.x,
   shadowZ: poses.floorShadow.typing.z,
   shadowScaleX: poses.floorShadow.typing.scaleX,

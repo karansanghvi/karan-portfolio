@@ -19,6 +19,8 @@ export interface MascotControls {
   thinkingFast: boolean
   /** True while the speech bubble types: his mouth moves. */
   talking: RefObject<boolean>
+  /** Parked small in the phone corner (pointing aims at the page instead). */
+  corner: boolean
 }
 
 /** Scales a prop in or out, hiding it once it is too small to see. */
@@ -98,6 +100,15 @@ function applyPose(rig: MascotRig, pose: Pose, faders: Faders | null) {
   })
   showProp(rig.cap.current, pose.capShow)
   showProp(rig.diploma.current, pose.diplomaShow)
+  showProp(rig.cubes.current, pose.cubesShow)
+  if (pose.cubesShow > props.hideBelow) {
+    pose.cubes.forEach((c, k) => {
+      const cube = rig.cube[k].current
+      if (!cube) return
+      cube.position.set(c.x, c.y, c.z)
+      cube.rotation.y = c.ry
+    })
+  }
   rig.tassel.current?.rotation.set(pose.tasselX, 0, pose.tasselZ)
   if (faders) {
     setFade(faders.desk, pose.deskShow)
@@ -157,14 +168,14 @@ function stepFrame(
   rig: MascotRig,
   state: FrameState,
   pointer: Pointer,
-  { faceY, tiltDeg, pose: name, thinkingFast, talking }: MascotControls,
+  { faceY, tiltDeg, pose: name, thinkingFast, talking, corner }: MascotControls,
   still: boolean,
   delta: number,
 ) {
   state.faders ??= createFaders(rig)
   if (still) {
     // Reduced motion: the still version of each pose, switched instantly.
-    const pose = poseFor(name, 0, { mx: 0, my: 0, faceY, tiltDeg, tapPhase: 0 }, true)
+    const pose = poseFor(name, 0, { mx: 0, my: 0, faceY, tiltDeg, tapPhase: 0, corner }, true)
     applyPose(rig, pose, state.faders)
     state.pose = name
     state.blendFrom = null
@@ -195,7 +206,7 @@ function stepFrame(
     state.blend = 0
     state.pose = name
   }
-  const target = poseFor(name, state.t, { ...pointer, faceY, tiltDeg, tapPhase: state.tapPhase }, false)
+  const target = poseFor(name, state.t, { ...pointer, faceY, tiltDeg, tapPhase: state.tapPhase, corner }, false)
   let pose = target
   if (state.blendFrom) {
     state.blend = Math.min(1, state.blend + dt / poses.blendSeconds)

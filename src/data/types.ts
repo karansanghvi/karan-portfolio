@@ -109,7 +109,7 @@ export interface Profile {
 /* ---------------- sections.ts ---------------- */
 
 /** What the 3D character acts out while resting at a section. */
-export type MascotPose = 'typing' | 'waving' | 'graduate' | 'thinking'
+export type MascotPose = 'typing' | 'waving' | 'graduate' | 'thinking' | 'juggling' | 'pointing'
 
 export interface Section {
   id: SectionId

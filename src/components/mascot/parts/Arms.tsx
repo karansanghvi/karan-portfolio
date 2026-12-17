@@ -1,3 +1,4 @@
+import { props } from '../mascotTheme'
 import { useMaterials } from '../materials'
 import { REST_POSE, useRig } from '../rig'
 import Diploma from './Diploma'
@@ -6,6 +7,7 @@ import Part from './Part'
 const SIDES = [-1, 1]
 /** The right hand (viewer's right) holds the diploma. */
 const RIGHT = 1
+const [SX, SY, SZ] = props.arm.shoulder
 
 /** Blazer sleeves reaching to the keyboard, with hands and four fingers each (and the diploma). */
 function Arms() {
@@ -18,13 +20,13 @@ function Arms() {
         <group
           key={side}
           ref={arms[k]}
-          position={[side * 0.74, 2.5, -0.4]}
+          position={[side * SX, SY, SZ]}
           rotation={[REST_POSE.arms[k].rx, 0, REST_POSE.arms[k].rz]}
         >
           <Part material={m.blazer} position={[0, -0.5, 0]}>
             <capsuleGeometry args={[0.17, 0.75, 8, 16]} />
           </Part>
-          <group ref={hands[k]} position={[0, -1.05, 0]}>
+          <group ref={hands[k]} position={[0, -props.arm.length, 0]}>
             <Part material={m.skin}>
               <sphereGeometry args={[0.16, 20, 20]} />
             </Part>

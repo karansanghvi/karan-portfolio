@@ -308,6 +308,61 @@ export const poses = {
     /** Chin taps: rate in rad/s (eased when it changes), and how far the hand lifts. */
     tap: { rate: 2.6, fastRate: 6.5, ease: 3, amount: 0.06, finger: 0.05 },
   },
+
+  /**
+   * Skills: a three-cube cascade. Throws alternate hands every `beat`; each
+   * cube is caught `dwell` before its next throw and carried in the palm.
+   */
+  juggling: {
+    beat: 0.42,
+    dwell: 0.24,
+    /** Both hands in front of his waist (arm rz × side, negative = inward). */
+    arm: { rx: -1.15, rz: -0.12 },
+    /** Hand loop: inward at the throw, outward at the catch (rz), and a dip before the throw (rx). */
+    loop: { inward: 0.12, lift: 0.1, liftPhase: 0.4 },
+    /** Where a cube sits above the wrist while held. */
+    palm: [0, 0.2, 0.06] as Vec3,
+    /**
+     * Highest point of a throw, in his own coordinates (his chin is ≈ 3, the top
+     * of his head ≈ 4): high beside his head toward the side away from the
+     * bubble, low across his chest coming back, so his face stays clear.
+     */
+    apexY: { away: 3.5, back: 2.85 },
+    /** Each throw's top drifts this far toward the side away from the bubble, and forward of him. */
+    apexShift: { away: 1.1, back: 0.8 },
+    apexForward: 0.3,
+    /** Turns about the vertical per throw (whole turns, so a caught cube lands as it was thrown; letters stay upright). */
+    spinTurns: 1,
+    /** Head follows the cubes: how strongly, how much the highest one counts, and his head's height. */
+    track: { yaw: 0.35, pitch: 0.22, focus: 3, headY: 3.34 },
+    eyeLift: 0.04,
+    /** Still (reduced motion): the three cubes frozen along one high throw, at these points of it (0 = in his palm). */
+    stillAt: [0, 0.5, 0.78],
+  },
+
+  /**
+   * Projects: he points at the cards with the arm on the content side; every
+   * few seconds a little jab for emphasis.
+   */
+  pointing: {
+    period: 3.2,
+    jab: [0.5, 1.3, 0.25] as PoseWindow,
+    /** Down and out toward the cards below (rz × the pointing side). */
+    arm: { rx: -0.55, rz: 0.82 },
+    /** The jab: the arm pushes a little further along the point, the finger stretches. */
+    jabArm: { rx: -0.14, rz: 0.06, finger: 0.04 },
+    /** Index finger out, the others curled into the palm (finger y in the hand). */
+    finger: { extended: -0.25, curled: -0.04 },
+    head: { x: 0.2, y: 0.3 },
+    eyeDrop: -0.035,
+    lean: 0.04,
+    weight: { x: 0.06, tilt: 0.03 },
+    /**
+     * Phone corner: the page is to his left (and above), so he turns that way
+     * and points across at it, roughly level.
+     */
+    corner: { arm: { rx: -0.35, rz: 1.72 }, head: { x: -0.04, y: 0.36 } },
+  },
 } satisfies Record<string, unknown>
 
 /** Sizes of the Phase 6d props. */
@@ -370,6 +425,22 @@ export const props = {
     cord: { radius: 0.012, length: 0.56 },
     /** The tassel hangs from the front-right edge of the board. */
     tassel: { x: 0.52, z: 0.24, string: 0.3, radius: 0.04, length: 0.16 },
+  },
+  /** Arm joints, in the figure's own coordinates (shoulder × side for x). */
+  arm: { shoulder: [0.74, 2.5, -0.4] as Vec3, length: 1.05 },
+  /**
+   * Juggling cubes: monogram tiles like the Extensions panel's (40 px tile,
+   * 1 px border, 10 px radius, 800 14 px mono), drawn at `px` per tile.
+   */
+  cubes: {
+    size: 0.36,
+    px: 128,
+    tile: { size: 40, border: 1, radius: 10, font: 14, weight: 800 },
+    /** The panel's surface, under the tile's 12 % tint. */
+    surface: '#0F141B',
+    tintAlpha: 0x1f / 255,
+    emissive: 0.55,
+    halo: { scale: 1.05, opacity: 0.45 },
   },
   diploma: {
     radius: 0.075,
