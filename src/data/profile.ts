@@ -72,10 +72,10 @@ export const profile: Profile = {
       },
       {
         key: 'linkedin',
-        label: 'linkedin.com/in/karansangvi03',
-        href: 'https://www.linkedin.com/in/karansangvi03',
+        label: 'linkedin.com/in/karansanghvi03',
+        href: 'https://www.linkedin.com/in/karansanghvi03/',
         external: true,
-        ariaLabel: 'LinkedIn: linkedin.com/in/karansangvi03 (opens in a new tab)',
+        ariaLabel: 'LinkedIn: linkedin.com/in/karansanghvi03 (opens in a new tab)',
       },
       {
         key: 'github',

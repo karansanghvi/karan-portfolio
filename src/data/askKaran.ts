@@ -76,7 +76,7 @@ export const askKaran: AskKaranContent = {
       source: 'projects/sortitude.md',
     },
     contact: {
-      text: `You can reach Karan at karansangvi1303@gmail.com, on LinkedIn at linkedin.com/in/karansangvi03, or see his code at ${githubProfileLabel}. He's based in Seattle and open to full-time software engineering roles from May 2027.`,
+      text: `You can reach Karan at karansangvi1303@gmail.com, on LinkedIn at linkedin.com/in/karansanghvi03, or see his code at ${githubProfileLabel}. He's based in Seattle and open to full-time software engineering roles from May 2027.`,
       source: 'contact.sh',
     },
   },
