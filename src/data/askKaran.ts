@@ -53,7 +53,7 @@ export const askKaran: AskKaranContent = {
       source: 'projects/leetradar.md',
     },
     work: {
-      text: 'He was a Graduate Teaching Assistant at Northeastern (CS 5610 Web Development and CS 4520 Mobile App Development). Before that he interned at nStore Retech, building a Kotlin and WebSockets device-management system that remotely controls 100+ ATMs for Hitachi Payment Services, freelanced at NextGen Solutions shipping 10+ web and Android apps, and worked as a ReactJS developer at Exampil Solutions.',
+      text: 'He was a Graduate Teaching Assistant at Northeastern (CS 5610 Web Development and CS 4520 Mobile App Development). Before that he interned at nStore Retech, building a Kotlin and WebSockets device-management system that remotely controls 100+ ATMs for Hitachi Payment Services, ran NextGen Solutions, his own small freelance business, shipping 10+ web and Android apps for clients, and worked as a ReactJS developer at Exampil Solutions.',
       source: 'experience.log',
     },
     edu: {
