@@ -22,7 +22,7 @@ Karan Sanghvi attended AWS re:Invent 2026 as an Early Career Participant.
 
 ## Karan Sanghvi's highlights
 
-- Triage (gettriage.dev): an OpenAI-compatible LLM router that kept 99.3% of top-model quality at 12.4% lower cost.
+- Triage (gettriage.dev): an OpenAI-compatible LLM router that kept 99.3% of the strongest model's quality at 12.4% lower cost.
 - LeetRadar (leetradar.netlify.app): ML-powered LeetCode interview prep, 0.840 macro AUC-ROC on pattern prediction.
 - Software Engineer Intern at nStore Retech: an Android device-management system controlling 100+ ATMs for Hitachi Payment Services.
 - Graduate Teaching Assistant at Northeastern for CS 5610 Web Development and CS 4520 Mobile App Development.

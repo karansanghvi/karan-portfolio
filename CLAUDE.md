@@ -105,6 +105,9 @@ design-reference/
     - After design change (held-out questions already seen), 2026-12-18:
       hit@1 87.5% (7/8), hit@3 87.5% (7/8), hit@5 100% (8/8). Off-topic is no
       longer rejected by the retriever (the LLM declines it).
+    - After the knowledge-note pairing change (AssetADD title and heading now
+      say "built for a client"; a side effect, not tuning), 2026-12-18:
+      hit@1/3/5 100% (8/8). "real customers" now ranks AssetADD in the top 3.
   - Known Phase B2 case: "Has he built anything that real customers actually
     use?" ranks AssetADD 4th (Moodify first): a vocabulary gap ("real
     customers" vs "client", "production", "users").

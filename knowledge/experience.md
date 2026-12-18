@@ -18,7 +18,7 @@ Karan Sanghvi was a Freelance Software Engineer at NextGen Solutions in Mumbai, 
 
 ## Apps Karan Sanghvi shipped through NextGen Solutions
 
-Through NextGen Solutions, Karan Sanghvi shipped 10+ web and Android apps (Kotlin, Java, Node.js, Express) for startups serving 5K+ users, integrating OAuth, SQL and NoSQL databases, SEO, and Dialogflow NLP chatbots that increased user engagement by 40%. One NextGen Solutions project was AssetADD, a production B2B asset-management SaaS (see projects/assetadd.md).
+Through NextGen Solutions, Karan Sanghvi shipped 10+ web and Android apps (Kotlin, Java, Node.js, Express) for startups serving 5K+ users, integrating OAuth, SQL and NoSQL databases, SEO, and Dialogflow NLP chatbots that increased user engagement by 40%. One NextGen Solutions project was AssetADD, a production B2B asset-management SaaS built for a client (see projects/assetadd.md).
 
 ## React Native and CI/CD work at NextGen Solutions
 

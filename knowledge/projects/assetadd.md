@@ -1,10 +1,10 @@
 ---
-title: AssetADD — B2B asset-management SaaS
+title: AssetADD — B2B asset-management SaaS built for a client
 source: projects/assetadd.md
 url: https://assetadd.com
 ---
 
-## What AssetADD is
+## AssetADD, a B2B SaaS Karan Sanghvi built for a client
 
 AssetADD (assetadd.com) is a production B2B SaaS asset-management platform that Karan Sanghvi built for a client serving Indian businesses. It is live in production on Vercel and Render.
 
@@ -30,4 +30,4 @@ AssetADD is built with React and Vite (hosted on Vercel), Node.js and Express (h
 
 ## AssetADD and NextGen Solutions
 
-Karan Sanghvi built AssetADD through NextGen Solutions, his own small freelance business, where he found clients and built websites and apps for their digital business needs.
+Karan Sanghvi built AssetADD for a client through NextGen Solutions, his own small freelance business, where he found clients and built websites and apps for their digital business needs.

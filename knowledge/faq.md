@@ -42,7 +42,7 @@ My strongest languages are Python and Kotlin, and I also work in Java, JavaScrip
 
 ## What has Karan Sanghvi built with LLMs?
 
-My main LLM project is Triage (gettriage.dev), an OpenAI-compatible LLM router that sends each request to the cheapest model that can answer it well. Trained on 762 labeled prompts, it kept 99.3% of top-model quality at 12.4% lower cost. I also built LeetRadar, which uses the Gemini 2.5 API to explain why each pattern fits a LeetCode problem.
+My main LLM project is Triage (gettriage.dev), an OpenAI-compatible LLM router that sends each request to the cheapest model that can answer it well. Trained on 762 labeled prompts, it kept 99.3% of the strongest model's quality at 12.4% lower cost. I also built LeetRadar, which uses the Gemini 2.5 API to explain why each pattern fits a LeetCode problem.
 
 ## Where has Karan Sanghvi worked?
 

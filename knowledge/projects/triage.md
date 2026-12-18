@@ -6,7 +6,7 @@ url: https://gettriage.dev
 
 ## What Triage is
 
-Triage (gettriage.dev) is Karan Sanghvi's LLM cost autopilot: an OpenAI-compatible LLM router that sends each request to the cheapest model that can answer it well, keeping 99% of the strongest model's quality at lower cost. Apps switch to Triage with two lines of code. It is Karan's main LLM project and his featured project.
+Triage (gettriage.dev) is Karan Sanghvi's LLM cost autopilot: an OpenAI-compatible LLM router that sends each request to the cheapest model that can answer it well, keeping 99.3% of the strongest model's quality at 12.4% lower cost. Apps switch to Triage with two lines of code. It is Karan's main LLM project and his featured project.
 
 ## How the Triage router works
 
@@ -14,7 +14,7 @@ Triage's router is a logistic regression model on MiniLM embeddings that sends e
 
 ## Triage results
 
-Trained on 762 labeled prompts, Triage kept 99.3% of top-model quality at 12.4% lower cost. It also reached 57.4% cost savings at 92.4% quality.
+Trained on 762 labeled prompts, Triage kept 99.3% of the strongest model's quality at 12.4% lower cost. It also reached 57.4% cost savings at 92.4% quality.
 
 ## The Triage API service
 
