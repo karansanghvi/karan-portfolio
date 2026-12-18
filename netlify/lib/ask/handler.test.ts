@@ -421,6 +421,13 @@ describe('helpers', () => {
     assert.match(system.content, /Use it only for what the question asks/)
   })
 
+  test('the prompt limits the team-project rule and answers partial matches', () => {
+    const [system] = buildMessages('q', [], [])
+    assert.match(system.content, /Only where the notes call something a team project or give a team size/)
+    assert.match(system.content, /If the notes partly answer a question, answer with what they do say/)
+    assert.match(system.content, /If the notes say nothing relevant to the question/)
+  })
+
   test("CONTACT_EMAIL matches the site's contact email", () => {
     assert.ok(readFileSync(join(ROOT, 'src/data/profile.ts'), 'utf8').includes(`mailto:${CONTACT_EMAIL}`))
   })

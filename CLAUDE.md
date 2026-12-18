@@ -138,8 +138,9 @@ design-reference/
     hit@1 89.5% (down from 92.1%), hit@3/5/8 100%. Fusion settings were
     left at the defaults (rrfK 60, equal weights): a tuning-set sweep moved
     results by at most one question.
-  - End-to-end held-out answers (47 questions, first run after the
-    changes), 2026-12-18: 9/9 off-topic declined; 31/38 on-topic answered
+  - End-to-end held-out answers, first result (47 questions, before any
+    prompt change), 2026-12-18: 31/38 answered correctly, 9/9 declined
+    correctly, 2 invented facts. Details: 9/9 off-topic declined; 31/38 on-topic answered
     correctly; 2 more had correct content but were flagged as declines
     (start before summer 2027, Texas); 3 wrongly declined (Austin, iOS,
     years of experience, the last without inventing a total); 2 invented
