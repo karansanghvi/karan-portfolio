@@ -1,4 +1,3 @@
-import { count as chunkCount } from '../../netlify/lib/rag/chunks.json'
 import { githubProfileLabel } from './github'
 import type { AskKaranContent } from './types'
 
@@ -12,7 +11,7 @@ import type { AskKaranContent } from './types'
 export const askKaran: AskKaranContent = {
   terminal: {
     title: 'ask_karan.py — rag · triage',
-    banner: `ask_karan v1.0 · index: resume.pdf, projects/, experience.log · ${chunkCount} chunks`,
+    banner: "ask_karan v1.0 · answers from Karan's resume, projects and experience",
     emptyHint: '// pick a question below, or type your own',
     userPrompt: 'you › ',
     botPrompt: 'karan.ai › ',

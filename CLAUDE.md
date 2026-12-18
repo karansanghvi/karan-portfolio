@@ -141,8 +141,8 @@ design-reference/
     line and Stop. Sources are not shown to visitors (since "fix: hide sources
     from visitors"); the server still sends them in `meta` and logs them. Errors fall back to the offline answers in
     `askKaran.ts`; 429 shows the server's message. Demo/coming-soon labels
-    removed; the banner's chunk count comes from `chunks.json` (only the count
-    is bundled). `npm run dev` gets a dev-only `/api/ask` stand-in in
+    removed. The banner is plain language ("answers from Karan's resume,
+    projects and experience"); the front end imports nothing from `chunks.json`. `npm run dev` gets a dev-only `/api/ask` stand-in in
     `vite.config.ts` that sends the "unavailable" error event.
   - [ ] E hardening and launch. Code done; deploys are Karan's.
     - Refusals start with `[NOT_IN_NOTES]` (`DECLINE_MARKER` in

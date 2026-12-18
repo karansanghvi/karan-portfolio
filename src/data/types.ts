@@ -244,7 +244,7 @@ export interface KeywordRule {
 export interface AskKaranContent {
   terminal: {
     title: string
-    /** Includes the real chunk count from the generated knowledge index. */
+    /** Plain-language line at the top of the terminal (no file names or counts). */
     banner: string
     emptyHint: string
     userPrompt: string
