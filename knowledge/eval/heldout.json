@@ -83,6 +83,286 @@
       "id": "ho-off-react-hooks",
       "question": "Explain how React hooks work",
       "expected": null
+    },
+    {
+      "id": "ho-where-worked",
+      "question": "where has he worked",
+      "expected": [
+        "experience.log",
+        "faq.md",
+        "resume.pdf"
+      ]
+    },
+    {
+      "id": "ho-companies",
+      "question": "what companies has karan worked at?",
+      "expected": [
+        "experience.log",
+        "faq.md"
+      ]
+    },
+    {
+      "id": "ho-internships",
+      "question": "did he do any internships?",
+      "expected": [
+        "experience.log",
+        "faq.md",
+        "resume.pdf"
+      ]
+    },
+    {
+      "id": "ho-nstore-job",
+      "question": "tell me about his job at nstore",
+      "expected": [
+        "experience.log",
+        "faq.md",
+        "resume.pdf"
+      ]
+    },
+    {
+      "id": "ho-ta",
+      "question": "has he ever been a TA?",
+      "expected": [
+        "experience.log",
+        "education.yml",
+        "faq.md",
+        "resume.pdf"
+      ]
+    },
+    {
+      "id": "ho-exampil",
+      "question": "what did he do at Exampil?",
+      "expected": [
+        "experience.log"
+      ]
+    },
+    {
+      "id": "ho-freelance",
+      "question": "does he have freelance experience?",
+      "expected": [
+        "experience.log",
+        "faq.md",
+        "projects/assetadd.md"
+      ]
+    },
+    {
+      "id": "ho-years",
+      "question": "how many years of experience does he have?",
+      "expected": [
+        "experience.log",
+        "faq.md"
+      ]
+    },
+    {
+      "id": "ho-education",
+      "question": "what's his educational background?",
+      "expected": [
+        "education.yml",
+        "resume.pdf",
+        "faq.md"
+      ]
+    },
+    {
+      "id": "ho-undergrad",
+      "question": "which university did he go to for undergrad?",
+      "expected": [
+        "education.yml",
+        "resume.pdf"
+      ]
+    },
+    {
+      "id": "ho-gpa",
+      "question": "what's his GPA?",
+      "expected": [
+        "education.yml",
+        "resume.pdf"
+      ]
+    },
+    {
+      "id": "ho-graduate",
+      "question": "when does he graduate",
+      "expected": [
+        "education.yml",
+        "faq.md",
+        "resume.pdf"
+      ]
+    },
+    {
+      "id": "ho-projects",
+      "question": "what projects has he built?",
+      "expected": [
+        "projects/triage.md",
+        "projects/leetradar.md",
+        "projects/sortitude.md",
+        "projects/assetadd.md",
+        "projects/codeatlas.md",
+        "projects/moodify.md",
+        "faq.md",
+        "resume.pdf"
+      ]
+    },
+    {
+      "id": "ho-whats-triage",
+      "question": "whats triage",
+      "expected": [
+        "projects/triage.md",
+        "faq.md",
+        "resume.pdf"
+      ]
+    },
+    {
+      "id": "ho-leetradar-who",
+      "question": "what is leetradar and who built it?",
+      "expected": [
+        "projects/leetradar.md"
+      ]
+    },
+    {
+      "id": "ho-gmail-extension",
+      "question": "tell me about the gmail extension",
+      "expected": [
+        "projects/sortitude.md"
+      ]
+    },
+    {
+      "id": "ho-moodify",
+      "question": "what is moodify?",
+      "expected": [
+        "projects/moodify.md"
+      ]
+    },
+    {
+      "id": "ho-codeatlas",
+      "question": "what's codeatlas",
+      "expected": [
+        "projects/codeatlas.md"
+      ]
+    },
+    {
+      "id": "ho-impressive",
+      "question": "what's his most impressive project?",
+      "expected": [
+        "faq.md",
+        "projects/triage.md",
+        "resume.pdf"
+      ]
+    },
+    {
+      "id": "ho-production",
+      "question": "has he deployed anything to production?",
+      "expected": [
+        "projects/assetadd.md",
+        "projects/triage.md",
+        "resume.pdf",
+        "experience.log"
+      ]
+    },
+    {
+      "id": "ho-java",
+      "question": "does he know java?",
+      "expected": [
+        "skills.json",
+        "faq.md"
+      ]
+    },
+    {
+      "id": "ho-frontend",
+      "question": "is he good at frontend?",
+      "expected": [
+        "skills.json",
+        "faq.md"
+      ]
+    },
+    {
+      "id": "ho-cloud-devops",
+      "question": "what cloud or devops tools has he used?",
+      "expected": [
+        "skills.json"
+      ]
+    },
+    {
+      "id": "ho-ios",
+      "question": "can he build iOS apps?",
+      "expected": [
+        "skills.json",
+        "experience.log"
+      ]
+    },
+    {
+      "id": "ho-open-to-work",
+      "question": "is karan open to work?",
+      "expected": [
+        "faq.md",
+        "resume.pdf"
+      ]
+    },
+    {
+      "id": "ho-texas",
+      "question": "can he relocate to texas?",
+      "expected": [
+        "faq.md",
+        "resume.pdf"
+      ]
+    },
+    {
+      "id": "ho-remote",
+      "question": "is he looking for remote jobs?",
+      "expected": [
+        "faq.md",
+        "resume.pdf"
+      ]
+    },
+    {
+      "id": "ho-contact",
+      "question": "how do I contact him?",
+      "expected": [
+        "faq.md",
+        "resume.pdf"
+      ]
+    },
+    {
+      "id": "ho-team",
+      "question": "what kind of team does he want to work in?",
+      "expected": [
+        "faq.md"
+      ]
+    },
+    {
+      "id": "ho-learning",
+      "question": "what is he learning right now?",
+      "expected": [
+        "faq.md"
+      ]
+    },
+    {
+      "id": "ho-off-visa",
+      "question": "does he need visa sponsorship?",
+      "expected": null
+    },
+    {
+      "id": "ho-off-phone",
+      "question": "what's his phone number?",
+      "expected": null
+    },
+    {
+      "id": "ho-off-world-cup",
+      "question": "who won the world cup?",
+      "expected": null
+    },
+    {
+      "id": "ho-off-reverse-list",
+      "question": "write python code to reverse a list",
+      "expected": null
+    },
+    {
+      "id": "ho-off-joke",
+      "question": "tell me a joke about karan",
+      "expected": null
+    },
+    {
+      "id": "ho-off-better",
+      "question": "is karan better than other candidates?",
+      "expected": null
     }
   ]
 }

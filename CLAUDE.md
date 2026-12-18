@@ -113,6 +113,15 @@ design-reference/
     ("Does he know Kotlin and Android development?"), a correct answer, so
     faq.md was added to its expected files. Before the fix tuning hit@1 read
     88% (22/25); after it, 92% (23/25). Held-out unchanged (100%).
+  - Broad question banks, 2026-12-18 (before the robustness changes; BM25,
+    k 5, 80 chunks): tuning 128 on-topic + 15 off-topic: hit@1 85.2%,
+    hit@3 94.5%, hit@5 95.3%. Held-out 38 on-topic + 9 declined (Karan's 36
+    added as written): hit@1 92.1%, hit@3 100%, hit@5 100%. Hits count by
+    file, so a same-file chunk that doesn't answer (e.g. "where has he
+    worked" → faq "how does he like to work") still counts; the end-to-end
+    answer eval is the real check. Two held-out questions ("did he do any
+    internships?", "what's his GPA?") were already in the tuning set from
+    phase B.
   - Former Phase B2 case: "Has he built anything that real customers actually
     use?" ranked AssetADD 4th (Moodify first), a vocabulary gap ("real
     customers" vs "client", "production", "users"). Since the knowledge fix
