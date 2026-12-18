@@ -14,7 +14,7 @@ Triage's router is a logistic regression model on MiniLM embeddings that sends e
 
 ## Triage results
 
-Trained on 762 labeled prompts, Triage kept 99.3% of the strongest model's quality at 12.4% lower cost. It also reached 57.4% cost savings at 92.4% quality.
+The router's classifier was trained on 762 labeled prompts. Triage kept 99.3% of the strongest model's quality at 12.4% lower cost. It also reached 57.4% cost savings at 92.4% quality.
 
 ## The Triage API service
 

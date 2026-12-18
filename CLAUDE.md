@@ -108,12 +108,14 @@ design-reference/
     - After the knowledge-note pairing change (AssetADD title and heading now
       say "built for a client"; a side effect, not tuning), 2026-12-18:
       hit@1/3/5 100% (8/8). "real customers" now ranks AssetADD in the top 3.
-  - Known Phase B2 case: "Has he built anything that real customers actually
-    use?" ranks AssetADD 4th (Moodify first): a vocabulary gap ("real
-    customers" vs "client", "production", "users").
-- Phase B2 (planned upgrade after launch): embeddings for hybrid search
-  (BM25 + embeddings behind the same `Retriever` interface), to fix
-  vocabulary gaps like "real customers" → clients/users.
+  - Former Phase B2 case: "Has he built anything that real customers actually
+    use?" ranked AssetADD 4th (Moodify first), a vocabulary gap ("real
+    customers" vs "client", "production", "users"). Since the knowledge fix
+    (AssetADD "built for a client" in its title and heading) it ranks in the
+    top 3.
+- Phase B2 (later upgrade, not urgent): embeddings for hybrid search
+  (BM25 + embeddings behind the same `Retriever` interface), for vocabulary
+  gaps that wording in the notes can't cover.
 - Phases:
   - [x] A knowledge base (`knowledge/*.md`)
   - [x] B chunking + retrieval + test set (`scripts/build-knowledge.ts` →
