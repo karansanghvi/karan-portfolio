@@ -117,7 +117,12 @@ design-reference/
     `netlify/lib/rag/chunks.json`, generated on every build and gitignored;
     BM25 behind the `Retriever` interface in `netlify/lib/rag/`;
     `npm run eval:retrieval` over `knowledge/eval/`)
-  - [ ] C `/api/ask` Netlify Function
+  - [x] C `/api/ask` Netlify Function (`netlify/functions/ask.ts`; logic,
+    prompt, limits and Triage client in `netlify/lib/ask/`; `npm test`).
+    Env: `TRIAGE_API_KEY`, `ASK_IP_SALT`, optional `ASK_LOG_QUESTIONS=false`.
+    Limits counted in Netlify Blobs (`@netlify/blobs`), plus a built-in
+    20-per-60s flood guard. Logs `firstTextMs`: if Triage cold starts cause
+    timeouts (8 s to first text), add a keep-warm ping later.
   - [ ] D front end. Note: the demo banner's "42 chunks" must show the real
     chunk count from `chunks.json`.
   - [ ] E hardening and launch

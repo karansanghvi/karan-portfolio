@@ -8,12 +8,14 @@
     "knowledge": "node scripts/build-knowledge.ts",
     "build": "npm run knowledge && tsc -b && vite build",
     "lint": "eslint .",
+    "test": "npm run knowledge && node --test \"netlify/**/*.test.ts\"",
     "preview": "vite preview",
     "eval:retrieval": "npm run knowledge && node scripts/eval-retrieval.ts"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.2",
     "@fontsource/jetbrains-mono": "^5.3.1",
+    "@netlify/blobs": "^11.1.14",
     "@react-three/fiber": "^9.8.2",
     "framer-motion": "^15.0.2",
     "react": "^19.3.1",
