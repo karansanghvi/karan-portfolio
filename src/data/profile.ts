@@ -54,7 +54,7 @@ export const profile: Profile = {
     ],
     code: [
       { key: 'location', value: 'Seattle, WA' },
-      { key: 'status', value: 'open to full-time SWE roles · May 2027' },
+      { key: 'status', value: 'full-time roles from May 2027 · interviewing now' },
       { key: 'recently', value: 'AWS re:Invent 2026 · Early Career Participant' },
     ],
   },
@@ -62,7 +62,7 @@ export const profile: Profile = {
   contact: {
     terminalTitle: 'zsh — karan@seattle',
     prompt: { user: 'karan@seattle', dir: '~', symbol: '$', command: './contact.sh' },
-    tagline: 'Open to full-time SWE roles from May 2027, and happy to talk sooner.',
+    tagline: 'Looking for full-time roles starting May 2027, and happy to interview now.',
     links: [
       {
         key: 'email',

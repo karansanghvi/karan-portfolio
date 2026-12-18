@@ -40,7 +40,7 @@ export const askKaran: AskKaranContent = {
       source: 'projects/triage.md, skills.json',
     },
     open: {
-      text: "Yes. Karan finishes his M.S. in Computer Science at Northeastern (Seattle) in May 2027 and is looking for full-time software engineering roles from then. He's open to earlier offers too.",
+      text: "Yes. Karan finishes his M.S. in Computer Science at Northeastern (Seattle) in May 2027. He's looking for full-time roles starting May 2027, and happy to interview now.",
       source: 'resume.pdf',
     },
     skills: {
@@ -76,7 +76,7 @@ export const askKaran: AskKaranContent = {
       source: 'projects/sortitude.md',
     },
     contact: {
-      text: `You can reach Karan at karansanghvi1303@gmail.com, on LinkedIn at linkedin.com/in/karansanghvi03, or see his code at ${githubProfileLabel}. He's based in Seattle and open to full-time software engineering roles from May 2027.`,
+      text: `You can reach Karan at karansanghvi1303@gmail.com, on LinkedIn at linkedin.com/in/karansanghvi03, or see his code at ${githubProfileLabel}. He's based in Seattle, looking for full-time roles starting May 2027, and happy to interview now.`,
       source: 'contact.sh',
     },
   },

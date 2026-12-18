@@ -14,7 +14,7 @@ Karan Sanghvi holds a B.Tech in Computer Engineering from KJ Somaiya School of E
 
 ## Karan Sanghvi's job search status
 
-Karan Sanghvi graduates in May 2027 and is looking for full-time roles starting then, in software engineering (SDE), full-stack development, ML/AI and Android app development. He is open to any company size or industry. His preferred locations are Seattle, New York, California, Boston and Chicago, but he is open to other cities and happy to relocate. He is looking for hybrid or on-site roles.
+Karan Sanghvi graduates in May 2027. He is looking for full-time roles starting May 2027, and happy to interview now. He is looking for roles in software engineering (SDE), full-stack development, ML/AI and Android app development. He is open to any company size or industry. His preferred locations are Seattle, New York, California, Boston and Chicago, but he is open to other cities and happy to relocate. He is looking for hybrid or on-site roles.
 
 ## Karan Sanghvi at AWS re:Invent 2026
 

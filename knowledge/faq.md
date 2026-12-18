@@ -10,7 +10,7 @@ I'm Karan Sanghvi, a software engineer pursuing my Master's in Computer Science 
 
 ## Is Karan Sanghvi open to work?
 
-Yes. I graduate in May 2027 and I'm looking for full-time roles starting then, in software engineering (SDE), full-stack development, ML/AI, and Android app development.
+Yes. I'm looking for full-time roles starting May 2027, and happy to interview now. I'm interested in software engineering (SDE), full-stack development, ML/AI, and Android app development.
 
 ## What roles is Karan Sanghvi looking for?
 
@@ -18,7 +18,7 @@ I'm looking for full-time roles in software engineering (SDE), full-stack develo
 
 ## When is Karan Sanghvi available to start?
 
-I graduate in May 2027 and I'm looking for full-time roles starting then.
+I graduate in May 2027. I'm looking for full-time roles starting May 2027, and happy to interview now.
 
 ## Where does Karan Sanghvi want to work? Is he open to remote or relocation?
 
