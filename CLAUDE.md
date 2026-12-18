@@ -121,8 +121,11 @@ design-reference/
     prompt, limits and Triage client in `netlify/lib/ask/`; `npm test`).
     Env: `TRIAGE_API_KEY`, `ASK_IP_SALT`, optional `ASK_LOG_QUESTIONS=false`.
     Limits counted in Netlify Blobs (`@netlify/blobs`), plus a built-in
-    20-per-60s flood guard. Logs `firstTextMs`: if Triage cold starts cause
-    timeouts (8 s to first text), add a keep-warm ping later.
+    20-per-60s flood guard. Logs `triageMs` (time until Triage sent headers;
+    missing on a timeout = Triage never answered, e.g. a cold start) and
+    `firstTextMs`. First-text timeout stays 8 s (a cold start takes far
+    longer; the scripted fallback is better). Decide on a keep-warm ping
+    from real log data.
   - [ ] D front end. Note: the demo banner's "42 chunks" must show the real
     chunk count from `chunks.json`.
   - [ ] E hardening and launch

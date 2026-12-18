@@ -1,7 +1,8 @@
 /**
  * Streams a chat completion from Triage (OpenAI-compatible SSE ending with
  * `data: [DONE]`). The first chunk carries `triage: { model, tier, reason }`,
- * the last `triage: { cost, strong_cost, saved }`.
+ * the last `triage: { cost, strong_cost, saved }`. Every chunk also has the
+ * OpenAI-style top-level `model`, used when `triage.model` is missing.
  */
 import { MAX_TOKENS, TEMPERATURE, TRIAGE_MODEL, TRIAGE_URL } from './config.ts'
 import type { ChatMessage } from './prompt.ts'
@@ -15,6 +16,7 @@ export type TriageEvent =
 export class TriageError extends Error {}
 
 type TriageChunk = {
+  model?: string
   choices?: { delta?: { content?: string | null } }[]
   triage?: { model?: string; tier?: string; cost?: number; saved?: number }
   error?: unknown
@@ -28,6 +30,8 @@ export async function* streamTriage(options: {
   apiKey: string
   messages: ChatMessage[]
   signal: AbortSignal
+  /** Called as soon as Triage sends response headers (it only does once it has routed and has a first token). */
+  onResponse?: (status: number) => void
 }): AsyncGenerator<TriageEvent> {
   const res = await options.fetch(TRIAGE_URL, {
     method: 'POST',
@@ -45,6 +49,7 @@ export async function* streamTriage(options: {
     }),
     signal: options.signal,
   })
+  options.onResponse?.(res.status)
   if (!res.ok || !res.body) {
     await res.body?.cancel()
     throw new TriageError(`Triage responded ${res.status}`)
@@ -73,9 +78,9 @@ export async function* streamTriage(options: {
         }
         if (chunk.error) throw new TriageError('Triage sent an error event')
         const t = chunk.triage
-        if (t && !routed && (t.model !== undefined || t.tier !== undefined)) {
+        if (!routed && (t?.model !== undefined || t?.tier !== undefined || chunk.model !== undefined)) {
           routed = true
-          yield { type: 'route', model: str(t.model), tier: str(t.tier) }
+          yield { type: 'route', model: str(t?.model) ?? str(chunk.model), tier: str(t?.tier) }
         }
         const text = chunk.choices?.[0]?.delta?.content
         if (text) yield { type: 'text', text }

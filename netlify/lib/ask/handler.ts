@@ -62,6 +62,9 @@ type LogEntry = {
   requestId: string
   outcome: Outcome
   ms: number
+  /** Time until Triage sent response headers; missing on a timeout means Triage never answered (e.g. a cold start). */
+  triageMs?: number
+  triageStatus?: number
   firstTextMs?: number
   model?: string | null
   tier?: string | null
@@ -282,7 +285,11 @@ export function createAskHandler(deps: AskDeps) {
 
       try {
         const messages = buildMessages(parsed.question, result.hits, parsed.history)
-        for await (const e of streamTriage({ fetch: deps.fetch, apiKey, messages, signal: controller.signal })) {
+        const onResponse = (status: number) => {
+          entry.triageMs = Date.now() - started
+          entry.triageStatus = status
+        }
+        for await (const e of streamTriage({ fetch: deps.fetch, apiKey, messages, signal: controller.signal, onResponse })) {
           if (e.type === 'route') {
             model = e.model
             tier = e.tier

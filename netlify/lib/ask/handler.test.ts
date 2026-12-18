@@ -143,7 +143,28 @@ describe('/api/ask', () => {
     assert.equal(log.model, 'small-model')
     assert.equal(log.question, ON_TOPIC)
     assert.equal(typeof log.firstTextMs, 'number')
+    assert.equal(typeof log.triageMs, 'number')
+    assert.equal(log.triageStatus, 200)
     assert.ok(!logs[0].includes(KEY) && !logs[0].includes(ctx.ip))
+  })
+
+  test("parses Triage's real chunk format (spaces after colons, blank lines, top-level model only)", async () => {
+    const chunk = (content: string) =>
+      `data: {"id": "chatcmpl-triage-abc123", "object": "chat.completion.chunk", "model": "groq-small", "choices": [{"index": 0, "delta": {"content": "${content}"}, "finish_reason": null}]}\n\n`
+    const raw = `${chunk('1')}${chunk(' and 2')}data: [DONE]\n\n`
+    const encoder = new TextEncoder()
+    const body = new ReadableStream<Uint8Array>({
+      start(controller) {
+        // Byte-sized pieces, as a slow network might deliver them.
+        for (let i = 0; i < raw.length; i += 7) controller.enqueue(encoder.encode(raw.slice(i, i + 7)))
+        controller.close()
+      },
+    })
+    const { handle } = setup({ fetch: stubFetch(() => new Response(body, { status: 200 })) })
+    const events = parseEvents(await (await handle(ask({ question: ON_TOPIC }), ctx)).text())
+    assert.deepEqual(events.map((e) => e.event), ['meta', 'delta', 'delta', 'done'])
+    assert.equal(events.filter((e) => e.event === 'delta').map((e) => e.data.text).join(''), '1 and 2')
+    assert.deepEqual(events[3].data, { model: 'groq-small', tier: null, cost: null, saved: null })
   })
 
   test('a Triage error becomes an error event without leaking details', async () => {
@@ -156,7 +177,9 @@ describe('/api/ask', () => {
     assert.deepEqual(events.map((e) => e.event), ['meta', 'error'])
     assert.deepEqual(events[1].data, { code: 'unavailable' })
     assert.ok(!text.includes('exploded') && !text.includes(KEY))
-    assert.equal(JSON.parse(logs[0]).outcome, 'upstream_error')
+    const log = JSON.parse(logs[0]) as Record<string, unknown>
+    assert.equal(log.outcome, 'upstream_error')
+    assert.equal(log.triageStatus, 500)
   })
 
   test('an error inside the Triage stream becomes an error event', async () => {
@@ -172,7 +195,10 @@ describe('/api/ask', () => {
     const events = parseEvents(await (await handle(ask({ question: ON_TOPIC }), ctx)).text())
     assert.deepEqual(events.map((e) => e.event), ['meta', 'error'])
     assert.deepEqual(events[1].data, { code: 'timeout' })
-    assert.equal(JSON.parse(logs[0]).outcome, 'timeout')
+    const log = JSON.parse(logs[0]) as Record<string, unknown>
+    assert.equal(log.outcome, 'timeout')
+    assert.equal(typeof log.triageMs, 'number', 'Triage answered, then sent no text')
+    assert.equal(log.firstTextMs, undefined)
   })
 
   test('times out when Triage never responds at all', async () => {
@@ -182,9 +208,10 @@ describe('/api/ask', () => {
           init?.signal?.addEventListener('abort', () => reject(new DOMException('aborted', 'AbortError'))),
         ),
     )
-    const { handle } = setup({ fetch: fetchNever })
+    const { handle, logs } = setup({ fetch: fetchNever })
     const events = parseEvents(await (await handle(ask({ question: ON_TOPIC }), ctx)).text())
     assert.deepEqual(events.at(-1), { event: 'error', data: { code: 'timeout' } })
+    assert.equal(JSON.parse(logs[0]).triageMs, undefined, 'no triageMs: Triage never answered (cold start)')
   })
 
   test(`returns 429 with Karan's email after ${VISITOR_LIMIT_PER_HOUR} questions in an hour`, async () => {
