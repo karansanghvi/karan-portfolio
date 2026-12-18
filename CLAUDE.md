@@ -87,9 +87,18 @@ design-reference/
 - Retrieval: BM25 keyword search over a small knowledge base in `knowledge/`,
   designed so embeddings can be added later.
 - Limits: 10 questions per visitor per hour, 200 per day overall.
+- Scripts in `scripts/` run with Node 24's built-in type stripping (Netlify
+  `NODE_VERSION = "24"`): erasable syntax only (no enums, namespaces or
+  parameter properties) and explicit `.ts` import extensions.
+- Retrieval eval: tune thresholds and synonyms on `knowledge/eval/questions.json`
+  only. `knowledge/eval/heldout.json` is Karan's held-out set; never tune on it.
 - Phases:
   - [x] A knowledge base (`knowledge/*.md`)
-  - [ ] B chunking + retrieval + test set
+  - [x] B chunking + retrieval + test set (`scripts/build-knowledge.ts` →
+    `netlify/lib/rag/chunks.json`, generated on every build and gitignored;
+    BM25 behind the `Retriever` interface in `netlify/lib/rag/`;
+    `npm run eval:retrieval` over `knowledge/eval/`)
   - [ ] C `/api/ask` Netlify Function
-  - [ ] D front end
+  - [ ] D front end. Note: the demo banner's "42 chunks" must show the real
+    chunk count from `chunks.json`.
   - [ ] E hardening and launch

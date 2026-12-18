@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "knowledge": "node scripts/build-knowledge.ts",
+    "build": "npm run knowledge && tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "eval:retrieval": "npm run knowledge && node scripts/eval-retrieval.ts"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.2",

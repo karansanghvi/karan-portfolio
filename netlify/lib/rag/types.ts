@@ -1,0 +1,42 @@
+/** One self-contained piece of the knowledge base (one ## section, or part of a long one). */
+export type Chunk = {
+  /** Stable id: `<file path without .md>#<heading slug>`, e.g. `projects/triage#what-triage-is`. */
+  id: string
+  /** Source label shown in the answer's source tag, from front matter (e.g. `projects/triage.md`). */
+  source: string
+  /** Optional link: the project's repo/site or the section on the portfolio. */
+  url?: string
+  /** File title from front matter. */
+  title: string
+  /** The ## heading the chunk came from. */
+  heading: string
+  /** `${title} — ${heading}` followed by the section text, so the chunk stands on its own. */
+  text: string
+}
+
+/** The generated chunks.json file. */
+export type ChunkFile = {
+  count: number
+  chunks: Chunk[]
+}
+
+export type ScoredChunk = Chunk & { score: number }
+
+export type RetrievalResult = {
+  /** False when the best match is below the relevance threshold ("nothing relevant"). */
+  relevant: boolean
+  /** Best matches first; empty when `relevant` is false. */
+  hits: ScoredChunk[]
+  /** The best raw score, kept for logging and tuning. */
+  topScore: number
+  /** Share of the question the best chunk covers (0–1), kept for logging and tuning. */
+  topCoverage: number
+}
+
+/**
+ * What callers depend on. BM25 implements it today; an embeddings or hybrid
+ * retriever can implement it later without changing callers (hence async).
+ */
+export interface Retriever {
+  retrieve(question: string, k?: number): Promise<RetrievalResult>
+}

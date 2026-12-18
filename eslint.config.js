@@ -20,8 +20,8 @@ export default defineConfig([
     },
   },
   {
-    // Netlify Functions run on Node.
-    files: ['netlify/**/*.ts'],
+    // Netlify Functions and build scripts run on Node.
+    files: ['netlify/**/*.ts', 'scripts/**/*.ts'],
     languageOptions: {
       globals: globals.node,
     },

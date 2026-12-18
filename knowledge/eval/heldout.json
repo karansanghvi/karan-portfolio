@@ -1,0 +1,5 @@
+{
+  "description": "Held-out set: written by Karan, never used for tuning. Same format as questions.json. expected: source labels that count as a hit (any one), or null for an off-topic question that must return 'nothing relevant'.",
+  "example": { "id": "heldout-example", "question": "What database does Triage use?", "expected": ["projects/triage.md"] },
+  "questions": []
+}

@@ -1,4 +1,6 @@
 # Netlify: static Vite build plus the /api/github function.
+# Node 24 is required: the build runs scripts/build-knowledge.ts with Node's
+# built-in TypeScript type stripping.
 # GITHUB_TOKEN is set in the Netlify UI (Site configuration → Environment
 # variables, scope: Functions), never in this file.
 
@@ -7,7 +9,7 @@
   publish = "dist"
 
 [build.environment]
-  NODE_VERSION = "20"
+  NODE_VERSION = "24"
 
 [functions]
   directory = "netlify/functions"
