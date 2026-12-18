@@ -2,24 +2,25 @@
  * npm run eval:retrieval: measures how well the retriever ranks.
  *   questions.json  tuning set (the floor and synonyms are tuned on it); gated
  *   heldout.json    held-out set (never tuned on); reported, not gated
- * Gate: tuning hit@3 >= 90%. The retriever only ranks; off-topic questions
- * are declined by the LLM, so their scores and coverage are information only.
+ * Gate (scripts/retrieval-gate.ts, run by npm test and every Netlify build):
+ * tuning hit@5 >= 95%, and every off-topic tuning question that reaches the
+ * model has a recorded end-to-end decline in knowledge/eval/declines.json.
  * Uses the same retriever as /api/ask (hybrid when the model is present).
  * Flags: --verbose (top 3 per question), --floor=N (try a BM25 score floor),
  * --bm25 (BM25 only, for comparison).
  */
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { DEFAULT_K } from '../netlify/lib/rag/bm25.ts'
 import { createAskRetriever } from '../netlify/lib/rag/ask-retriever.ts'
+import { DECLINES_FILE, gateFailures, HIT5_TARGET, type DeclinesFile, type OffTopicResult } from './retrieval-gate.ts'
 import type { ChunkFile, Retriever } from '../netlify/lib/rag/retriever.ts'
 
 type Question = { id: string; question: string; expected: string[] | null }
 type QuestionFile = { questions: Question[] }
-type Summary = { hit3: number; onTopic: number }
+type Summary = { hit5: number; onTopic: number; offTopic: OffTopicResult[] }
 
 const ROOT = join(import.meta.dirname, '..')
-const HIT3_TARGET = 0.9
 const RANKS = [1, 3, 5, 8]
 const args = process.argv.slice(2)
 const verbose = args.includes('--verbose')
@@ -45,11 +46,12 @@ async function evaluate(name: string, retriever: Retriever, questions: Question[
   const offLines: string[] = []
   const offScores: number[] = []
   const offCoverage: number[] = []
+  const offTopicResults: OffTopicResult[] = []
 
   console.log(`\n== ${name}: ${onTopic.length} on-topic, ${offTopic} off-topic`)
   if (questions.length === 0) {
     console.log('   (no questions yet)')
-    return { hit3: 0, onTopic: 0 }
+    return { hit5: 0, onTopic: 0, offTopic: [] }
   }
 
   for (const q of questions) {
@@ -64,6 +66,7 @@ async function evaluate(name: string, retriever: Retriever, questions: Question[
       offScores.push(result.topScore)
       offCoverage.push(result.topCoverage)
       offLines.push(`${q.id}: ${stats} · ${result.relevant ? `top ${result.hits[0].id}` : 'below floor'}`)
+      offTopicResults.push({ id: q.id, question: q.question, reachesModel: result.relevant })
       continue
     }
 
@@ -91,7 +94,7 @@ async function evaluate(name: string, retriever: Retriever, questions: Question[
     console.log('   misses (not in top 3):')
     for (const m of misses) console.log(`     - ${m}`)
   }
-  return { hit3: hits[1], onTopic: onTopic.length }
+  return { hit5: hits[RANKS.indexOf(5)], onTopic: onTopic.length, offTopic: offTopicResults }
 }
 
 const tuning = readJson<QuestionFile>('knowledge/eval/questions.json').questions
@@ -101,6 +104,11 @@ console.log(`eval:retrieval · ${mode} · ${chunks.length} chunks · k ${DEFAULT
 const tuningSummary = await evaluate('tuning (questions.json) · gated', retriever, tuning)
 await evaluate('held-out (heldout.json) · reported, not gated', retriever, heldout)
 
-const pass = tuningSummary.onTopic > 0 && tuningSummary.hit3 / tuningSummary.onTopic >= HIT3_TARGET
-console.log(`\n${pass ? 'PASS' : 'FAIL'}: tuning hit@3 >= ${HIT3_TARGET * 100}%`)
-process.exit(pass ? 0 : 1)
+const declines: DeclinesFile = existsSync(join(ROOT, DECLINES_FILE)) ? readJson<DeclinesFile>(DECLINES_FILE) : { records: {} }
+const failures = gateFailures({ ...tuningSummary, declines })
+const reaching = tuningSummary.offTopic.filter((q) => q.reachesModel).length
+console.log(
+  `\n${failures.length ? 'FAIL' : 'PASS'}: tuning hit@5 >= ${HIT5_TARGET * 100}%; ${reaching}/${tuningSummary.offTopic.length} off-topic reach the model, each needs a recorded decline`,
+)
+for (const f of failures) console.log(`  - ${f}`)
+process.exit(failures.length ? 1 : 0)

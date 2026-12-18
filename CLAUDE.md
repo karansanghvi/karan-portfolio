@@ -99,8 +99,15 @@ design-reference/
   parameter properties) and explicit `.ts` import extensions.
 - Retrieval eval: tune the floor and synonyms on `knowledge/eval/questions.json`
   only. `knowledge/eval/heldout.json` is Karan's held-out set; never tune on it.
-  `npm run eval:retrieval` reports hit@1/3/5 for both sets and gates only the
-  tuning set (hit@3 >= 90%); held-out is reported, not gated.
+  `npm run eval:retrieval` reports hit@1/3/5/8 for both sets; held-out is
+  reported, not gated.
+- Regression gate (`scripts/retrieval-gate.ts`), run by `npm test` and so by
+  every `npm run build` / Netlify build: tuning hit@5 >= 95%, and every
+  off-topic tuning question that reaches the model (above the floors) needs
+  a recorded end-to-end decline in `knowledge/eval/declines.json`. Builds
+  can't call Triage, so record declines with
+  `npm run eval:answers -- --set offtopic --record` after adding an
+  off-topic question or changing the prompt.
   - Held-out history:
     - First result (2026-12-18, before any changes): hit@3 62.5% (5/8),
       3/3 off-topic rejected. Misses: "real customers", "move to Austin",

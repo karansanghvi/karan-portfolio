@@ -6,9 +6,9 @@
   "scripts": {
     "dev": "npm run knowledge && vite",
     "knowledge": "node scripts/build-knowledge.ts && node scripts/fetch-model.ts && node scripts/embed-chunks.ts",
-    "build": "npm run knowledge && tsc -b && vite build",
+    "build": "npm test && tsc -b && vite build",
     "lint": "eslint .",
-    "test": "npm run knowledge && node --test \"netlify/**/*.test.ts\" \"src/**/*.test.ts\"",
+    "test": "npm run knowledge && node --test \"netlify/**/*.test.ts\" \"src/**/*.test.ts\" \"scripts/**/*.test.ts\" && node scripts/eval-retrieval.ts",
     "preview": "vite preview",
     "eval:retrieval": "npm run knowledge && node scripts/eval-retrieval.ts",
     "eval:answers": "npm run knowledge && node scripts/eval-answers.ts"

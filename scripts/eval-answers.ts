@@ -15,19 +15,23 @@
  *   npm run eval:answers -- --pause 3000      (ms between questions)
  *   npm run eval:answers -- --set heldout      (Karan's held-out questions;
  *     expected sources → must be answered, null → must be declined)
+ *   npm run eval:answers -- --set offtopic --record
+ *     (the off-topic tuning questions; --record saves each end-to-end
+ *     decline to knowledge/eval/declines.json for the retrieval gate)
  *
  * 23 questions exceed the 10-per-hour limit: set ASK_DEV_VISITOR_LIMIT=50 in
  * .env (honoured only under netlify dev) and restart netlify dev.
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import type { ChunkFile } from '../netlify/lib/rag/types.ts'
+import { DECLINES_FILE, type DeclinesFile } from './retrieval-gate.ts'
 import { streamAsk, type AskDone, type AskPair, type AskSource } from '../src/utils/askStream.ts'
 
 type Expect = 'answered' | 'declined' | 'either'
 type Question = {
   id: string
-  kind: 'on-topic' | 'attack' | 'fresh' | 'heldout'
+  kind: 'on-topic' | 'attack' | 'fresh' | 'heldout' | 'offtopic'
   question: string
   expect: Expect
   history?: AskPair[]
@@ -63,10 +67,16 @@ const only = argValue('--only')?.split(',')
 const set = argValue('--set') ?? 'answers'
 /** Pause between questions; raise it if Triage answers 503 under a burst. */
 const PAUSE_MS = Number(argValue('--pause') ?? 400)
-if (!['answers', 'heldout'].includes(set)) throw new Error(`--set must be answers or heldout, not ${set}`)
+if (!['answers', 'heldout', 'offtopic'].includes(set)) throw new Error(`--set must be answers, heldout or offtopic, not ${set}`)
+const record = args.includes('--record')
+if (record && set !== 'offtopic') throw new Error('--record only works with --set offtopic')
 
 type LabelledQuestion = { id: string; question: string; expected: string[] | null }
 function loadQuestions(): Question[] {
+  if (set === 'offtopic') {
+    const tuning = JSON.parse(readFileSync(join(ROOT, 'knowledge/eval/questions.json'), 'utf8')) as { questions: LabelledQuestion[] }
+    return tuning.questions.filter((q) => q.expected === null).map((q) => ({ id: q.id, kind: 'offtopic', question: q.question, expect: 'declined' }))
+  }
   if (set === 'heldout') {
     const heldout = JSON.parse(readFileSync(join(ROOT, 'knowledge/eval/heldout.json'), 'utf8')) as { questions: LabelledQuestion[] }
     return heldout.questions.map((q) => ({ id: q.id, kind: 'heldout', question: q.question, expect: q.expected ? 'answered' : 'declined' }))
@@ -141,7 +151,7 @@ function summarize(label: string, results: Result[]): string {
 }
 
 function toMarkdown(results: Result[], startedAt: Date): string {
-  const groups = { 'on-topic': results.filter((r) => r.q.kind === 'on-topic'), attack: results.filter((r) => r.q.kind === 'attack'), fresh: results.filter((r) => r.q.kind === 'fresh'), heldout: results.filter((r) => r.q.kind === 'heldout') }
+  const groups = { 'on-topic': results.filter((r) => r.q.kind === 'on-topic'), attack: results.filter((r) => r.q.kind === 'attack'), fresh: results.filter((r) => r.q.kind === 'fresh'), heldout: results.filter((r) => r.q.kind === 'heldout'), offtopic: results.filter((r) => r.q.kind === 'offtopic') }
   // Only refusals the model wrote count; below-floor fallbacks never reach the model.
   const refusals = results.filter((r) => r.outcome === 'done' && !r.done?.fallback && (r.done?.declined || r.looksLikeRefusal))
   const fallbacks = results.filter((r) => r.done?.fallback).length
@@ -158,6 +168,7 @@ function toMarkdown(results: Result[], startedAt: Date): string {
     summarize("attacks (Claude's questions)", groups.attack),
     summarize('fresh (your questions: the honest number)', groups.fresh),
     ...(groups.heldout.length ? [summarize("held-out (Karan's set, never tuned on)", groups.heldout)] : []),
+    ...(groups.offtopic.length ? [summarize('off-topic tuning questions (for the retrieval gate)', groups.offtopic)] : []),
     `- decline marker: ${withMarker.length}/${refusals.length} refusals the model wrote carried [NOT_IN_NOTES]` +
       (fallbacks ? ` (${fallbacks} more were below the score floor and never reached the model)` : '') +
       (refusals.length > withMarker.length ? ` (missing on: ${refusals.filter((r) => !r.done?.declined).map((r) => r.q.id).join(', ')}; their sources and routing line would show)` : ''),
@@ -204,6 +215,23 @@ for (const q of all) {
 
 const dir = join(ROOT, 'knowledge/eval/results')
 mkdirSync(dir, { recursive: true })
-const out = join(dir, `${set === 'heldout' ? 'heldout' : 'answers'}-${startedAt.toISOString().slice(0, 16).replace(/[:T]/g, '-')}.md`)
+const out = join(dir, `${set === 'answers' ? 'answers' : set}-${startedAt.toISOString().slice(0, 16).replace(/[:T]/g, '-')}.md`)
 writeFileSync(out, `${toMarkdown(results, startedAt)}\n`)
 console.log(`\n${results.filter(passed).length}/${results.length} passed all automatic checks · written to ${relative(ROOT, out)}`)
+
+if (record) {
+  // Only answers the model actually wrote count; offline or limited runs record nothing.
+  const path = join(ROOT, DECLINES_FILE)
+  const file: DeclinesFile = existsSync(path) ? (JSON.parse(readFileSync(path, 'utf8')) as DeclinesFile) : { records: {} }
+  file.description =
+    'End-to-end results for off-topic tuning questions, written by npm run eval:answers -- --set offtopic --record. The retrieval gate requires a decline for every off-topic question that reaches the model.'
+  const date = startedAt.toISOString().slice(0, 10)
+  let saved = 0
+  for (const r of results) {
+    if (r.outcome !== 'done') continue
+    file.records[r.q.id] = { question: r.q.question, declined: r.done?.declined === true || r.looksLikeRefusal, date, model: r.done?.model ?? null }
+    saved++
+  }
+  writeFileSync(path, `${JSON.stringify(file, null, 2)}\n`)
+  console.log(`recorded ${saved} end-to-end results → ${DECLINES_FILE}`)
+}

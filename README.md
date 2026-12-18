@@ -11,9 +11,9 @@ Deployed on Netlify.
 | Command                  | What it does                                                        |
 | ------------------------ | ------------------------------------------------------------------- |
 | `npm run dev`            | Vite dev server (site only, no functions)                           |
-| `npm run build`          | Build the knowledge chunks, type-check everything, build the site   |
+| `npm run build`          | Run `npm test` (incl. the retrieval gate), type-check, build the site |
 | `npm run lint`           | ESLint                                                              |
-| `npm test`               | `/api/ask` tests (Triage stubbed, no network)                       |
+| `npm test`               | Knowledge + model build, unit tests (no network), retrieval gate    |
 | `npm run eval:retrieval` | Retrieval ranking on `knowledge/eval/` (hit@1/3/5)                  |
 | `npm run eval:answers`   | Real answers from a running `netlify dev` (see Ask Karan below)     |
 | `npm run preview`        | Serve the production build locally (site only)                      |
@@ -149,6 +149,11 @@ attacks, and `fresh` slots for questions written without looking at the
 answers. It writes a report to `knowledge/eval/results/` (git-ignored).
 Options: `--base http://localhost:8888` and `--only id1,id2` (ids or groups: `on-topic`, `attack`, `fresh`).
 
+Other sets: `--set heldout` runs Karan's held-out questions, and
+`--set offtopic --record` runs the off-topic tuning questions and saves each
+end-to-end result to `knowledge/eval/declines.json` (committed). Use
+`--pause 4000` if Triage answers 503 under a burst.
+
 The automatic checks are:
 - answered or declined as expected
 - at most 130 words
@@ -160,6 +165,18 @@ The automatic checks are:
 Whether the facts are right still needs a human read. One run costs about
 20 of the day's 200 Triage calls (local Blobs, so production counts are
 untouched) and a few hundredths of a cent.
+
+### Retrieval gate
+
+`npm test` (and therefore every build, including Netlify's) ends with
+`eval:retrieval`, which fails when:
+- tuning hit@5 drops below 95%, or
+- an off-topic tuning question reaches the model without a recorded
+  end-to-end decline in `knowledge/eval/declines.json`.
+
+So a notes edit that breaks retrieval can't deploy. After adding an off-topic
+question or changing the prompt, rerun
+`npm run eval:answers -- --set offtopic --record` with `netlify dev` running.
 
 ### Triage warm-up (`/api/warm` and `warm-schedule`)
 
@@ -191,7 +208,13 @@ A warm Triage answers in under a second. A cold start shows a long `ms`, or
 ## Launch checklist (Ask Karan)
 
 1. Push `main`. In Netlify, check the deploy preview or draft deploy:
-   - The build log shows "77 chunks" (or the current count).
+   - The build log shows the chunk count, `fetch-model: … ready` (no
+     WARNING banner), `embed-chunks: … vectors`, and the retrieval gate's
+     `PASS` line.
+   - The `ask` function's log shows `"retrieval":"hybrid"` with its
+     `loadMs` on the first question (that is the real cold-start cost).
+   - A second deploy's log shows the model as `cached` (Netlify kept
+     `node_modules/.cache`).
    - On the preview URL, Ask Karan streams an answer with a routing line (no
      source tags: visitors never see sources), and a poem request is declined
      with no routing line.
