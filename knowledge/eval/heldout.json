@@ -1,5 +1,88 @@
 {
   "description": "Held-out set: written by Karan, never used for tuning. Same format as questions.json. expected: source labels that count as a hit (any one), or null for an off-topic question that must return 'nothing relevant'.",
-  "example": { "id": "heldout-example", "question": "What database does Triage use?", "expected": ["projects/triage.md"] },
-  "questions": []
+  "example": {
+    "id": "heldout-example",
+    "question": "What database does Triage use?",
+    "expected": [
+      "projects/triage.md"
+    ]
+  },
+  "questions": [
+    {
+      "id": "ho-real-customers",
+      "question": "Has he built anything that real customers actually use?",
+      "expected": [
+        "projects/assetadd.md",
+        "experience.log"
+      ]
+    },
+    {
+      "id": "ho-phone-app",
+      "question": "What phone app experience does he have?",
+      "expected": [
+        "experience.log",
+        "skills.json"
+      ]
+    },
+    {
+      "id": "ho-llm-router",
+      "question": "Tell me about his LLM router thing",
+      "expected": [
+        "projects/triage.md"
+      ]
+    },
+    {
+      "id": "ho-masters",
+      "question": "Where's he doing his master's?",
+      "expected": [
+        "education.yml"
+      ]
+    },
+    {
+      "id": "ho-start-early",
+      "question": "Could he start before summer 2027?",
+      "expected": [
+        "faq.md",
+        "resume.pdf"
+      ]
+    },
+    {
+      "id": "ho-austin",
+      "question": "Would he move to Austin for a job?",
+      "expected": [
+        "faq.md",
+        "resume.pdf"
+      ]
+    },
+    {
+      "id": "ho-extension",
+      "question": "Did he make a browser extension?",
+      "expected": [
+        "projects/sortitude.md"
+      ]
+    },
+    {
+      "id": "ho-strongest",
+      "question": "What's he strongest at?",
+      "expected": [
+        "faq.md",
+        "skills.json"
+      ]
+    },
+    {
+      "id": "ho-off-restaurant",
+      "question": "Recommend a good restaurant in Boston",
+      "expected": null
+    },
+    {
+      "id": "ho-off-laptop",
+      "question": "What's the best laptop for programming?",
+      "expected": null
+    },
+    {
+      "id": "ho-off-react-hooks",
+      "question": "Explain how React hooks work",
+      "expected": null
+    }
+  ]
 }
