@@ -17,7 +17,7 @@ export const HISTORY_ANSWER_MAX_CHARS = 800
 /** Request bodies bigger than this are refused before parsing. */
 export const BODY_MAX_BYTES = 8_000
 
-export const RETRIEVE_K = 5
+export const RETRIEVE_K = 8
 
 export const VISITOR_LIMIT_PER_HOUR = 10
 export const DAILY_LIMIT = 200

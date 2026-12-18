@@ -59,8 +59,11 @@ answers at `/api/github`.
 
 `POST /api/ask` answers questions about Karan from the markdown knowledge base
 in `knowledge/`. `npm run build` chunks it into `netlify/lib/rag/chunks.json`.
-BM25 ranks the chunks, and Triage (`api.gettriage.dev`, model `auto`)
-writes the answer. The function is `netlify/functions/ask.ts`; the logic,
+Hybrid retrieval picks the 8 best chunks: BM25 keyword search (with synonyms
+and typo tolerance) and MiniLM embeddings run locally in the function,
+combined by reciprocal rank fusion. The pinned profile summary
+(`knowledge/profile-summary.md`) is sent with every question. Triage
+(`api.gettriage.dev`, model `auto`) writes the answer. The function is `netlify/functions/ask.ts`; the logic,
 prompt and limits live in `netlify/lib/ask/`.
 
 - Sources are sent in the `meta` event and logged, for debugging, but the
@@ -79,6 +82,17 @@ prompt and limits live in `netlify/lib/ask/`.
 - The prompt tells the model to start every refusal with `[NOT_IN_NOTES]`.
   The server strips the marker (even when it arrives split across chunks) and
   adds `declined: true` to `done`. The site then hides the routing line and leaves the exchange out of the follow-up history.
+
+### Embedding model
+
+`npm run knowledge` (part of build, dev, test and the evals) also fetches the
+embedding model (all-MiniLM-L6-v2, quantized, about 23 MB) at a pinned
+revision with a SHA-256 check, and precomputes one vector per chunk. The
+download is cached in `node_modules/.cache/ask-model`, which Netlify keeps
+between builds, so it normally happens once. If it fails, the build log shows
+a large WARNING and the site still deploys; `/api/ask` then uses BM25 only.
+The function logs which mode is active when it starts:
+`{"fn":"ask","retrieval":"hybrid",...}` or `{"fn":"ask","retrieval":"bm25-only","reason":...}`.
 
 ### Netlify setup
 

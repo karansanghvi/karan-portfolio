@@ -15,7 +15,7 @@ import { MemoryLimiter } from './limits.ts'
 import { buildMessages } from './prompt.ts'
 
 const ROOT = join(import.meta.dirname, '../../..')
-const { chunks } = JSON.parse(readFileSync(join(ROOT, 'netlify/lib/rag/chunks.json'), 'utf8')) as ChunkFile
+const { chunks, pinned } = JSON.parse(readFileSync(join(ROOT, 'netlify/lib/rag/chunks.json'), 'utf8')) as ChunkFile
 const retriever = createRetriever(chunks)
 
 const KEY = 'test-secret-key-123'
@@ -395,6 +395,30 @@ describe('helpers', () => {
     assert.equal(user.content.match(/<\/question>/g)?.length, 1)
     assert.equal(user.content.match(/<\/earlier_conversation>/g)?.length, 1)
     assert.ok(user.content.includes('‹/question›'))
+  })
+
+  test('the pinned profile summary is note [0], sent once, ahead of the retrieved notes', async () => {
+    assert.ok(pinned, 'chunks.json has a pinned summary')
+    assert.ok(!chunks.some((c) => c.source === pinned.source), 'the pinned summary is not in the search index')
+    const fetchStub = stubFetch(() => new Response(sseBody(TRIAGE_OK), { status: 200 }))
+    const { handle } = setup({ fetch: fetchStub, pinned })
+    await (await handle(ask({ question: ON_TOPIC }), { ip: '1.2.3.4' })).text()
+    const body = JSON.parse(String(fetchStub.calls[0].init?.body)) as { messages: { role: string; content: string }[] }
+    const user = body.messages.find((m) => m.role === 'user')!.content
+    assert.equal(user.split(`(source: ${pinned.source})`).length - 1, 1)
+    assert.ok(user.indexOf('[0] (source: profile-summary.md)') < user.indexOf('[1] (source: '))
+  })
+
+  test('buildMessages numbers retrieved notes from 1 and leaves out [0] without a pinned summary', () => {
+    const [, user] = buildMessages('q', [{ ...chunks[0], score: 1 }], [])
+    assert.ok(user.content.includes('[1] (source: '))
+    assert.ok(!user.content.includes('[0]'))
+  })
+
+  test('the prompt has the no-totals and pinned-summary rules', () => {
+    const [system] = buildMessages('q', [], [])
+    assert.match(system.content, /Do not calculate totals, durations or counts/)
+    assert.match(system.content, /Use it only for what the question asks/)
   })
 
   test("CONTACT_EMAIL matches the site's contact email", () => {

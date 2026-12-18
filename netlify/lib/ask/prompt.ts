@@ -3,7 +3,7 @@
  * The notes, earlier conversation and question are wrapped in tags and
  * treated as data; the system prompt is the only source of instructions.
  */
-import type { ScoredChunk } from '../rag/types.ts'
+import type { Chunk, ScoredChunk } from '../rag/types.ts'
 import { CONTACT_EMAIL, DECLINE_MARKER } from './config.ts'
 
 export type HistoryPair = { question: string; answer: string }
@@ -21,13 +21,21 @@ Rules:
 7. When you cite a result number, include whatever the notes pair it with in the same sentence (for example, cost saved together with the quality kept).
 8. Do not combine details from different sections, roles or projects into one claim. Keep each fact attached to what the notes attach it to.
 9. When the notes say work was built for a client, describe it as built for a client, not as Karan's own product.
-10. When you mention a team project, say it was a team project and, if the notes say what Karan's part was, name it. Do not present team work as his alone.`
+10. When you mention a team project, say it was a team project and, if the notes say what Karan's part was, name it. Do not present team work as his alone.
+11. Do not calculate totals, durations or counts the notes don't state (for example, total years of experience).
+12. Note [0] is a profile summary that comes with every question. Use it only for what the question asks; do not add availability, job-search or other summary facts to an answer that did not ask for them.`
 
 /** Stops visitor text from closing or opening our tags. */
 const neutralize = (text: string) => text.replace(/</g, '‹').replace(/>/g, '›')
 
-export function buildMessages(question: string, notes: ScoredChunk[], history: HistoryPair[]): ChatMessage[] {
-  const noteBlocks = notes.map((n, i) => `[${i + 1}] (source: ${n.source})\n${n.text}`).join('\n\n')
+/**
+ * The user message: the pinned profile summary as note [0] (never duplicated:
+ * it is not in the search index), then the retrieved notes, earlier
+ * conversation and question.
+ */
+export function buildMessages(question: string, notes: ScoredChunk[], history: HistoryPair[], pinned?: Chunk): ChatMessage[] {
+  const pinnedBlock = pinned ? [`[0] (source: ${pinned.source})\n${pinned.text}`] : []
+  const noteBlocks = [...pinnedBlock, ...notes.map((n, i) => `[${i + 1}] (source: ${n.source})\n${n.text}`)].join('\n\n')
   const parts = [`<notes>\n${noteBlocks}\n</notes>`]
   if (history.length > 0) {
     const turns = history.map((h) => `Visitor: ${neutralize(h.question)}\nAssistant: ${neutralize(h.answer)}`).join('\n\n')

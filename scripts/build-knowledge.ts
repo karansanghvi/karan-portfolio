@@ -2,9 +2,13 @@
  * Builds netlify/lib/rag/chunks.json from knowledge/**\/*.md.
  * Runs on every `npm run build` (and before `npm run eval:retrieval`).
  *
- * Each file: front matter (title, source, optional url), then ## sections.
- * One chunk per section; sections over MAX_WORDS are split at paragraph
- * boundaries into parts of roughly MIN_WORDS–MAX_WORDS.
+ * Each file: front matter (title, source, optional url, optional
+ * `pinned: true`), then ## sections. One chunk per section; sections over
+ * MAX_WORDS are split at paragraph boundaries into parts of roughly
+ * MIN_WORDS–MAX_WORDS.
+ *
+ * A pinned file (the profile summary) is not searchable: it becomes
+ * `pinned` in chunks.json and is sent to the model with every question.
  */
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
@@ -17,7 +21,7 @@ const SKIP_DIRS = ['eval']
 const MIN_WORDS = 120
 const MAX_WORDS = 300
 
-type FrontMatter = { title: string; source: string; url?: string }
+type FrontMatter = { title: string; source: string; url?: string; pinned: boolean }
 
 function fail(message: string): never {
   console.error(`build-knowledge: ${message}`)
@@ -35,7 +39,10 @@ function parseFile(path: string, raw: string): { meta: FrontMatter; body: string
   }
   if (!fields.title) fail(`${path}: front matter needs a title`)
   if (!fields.source) fail(`${path}: front matter needs a source`)
-  return { meta: { title: fields.title, source: fields.source, url: fields.url || undefined }, body: match[2] }
+  return {
+    meta: { title: fields.title, source: fields.source, url: fields.url || undefined, pinned: fields.pinned === 'true' },
+    body: match[2],
+  }
 }
 
 const wordCount = (text: string) => text.split(/\s+/).filter(Boolean).length
@@ -66,7 +73,7 @@ function splitSection(text: string): string[] {
   return parts
 }
 
-function chunkFile(path: string): Chunk[] {
+function chunkFile(path: string): { pinned: boolean; chunks: Chunk[] } {
   const rel = relative(KNOWLEDGE_DIR, path).split(sep).join('/')
   const { meta, body } = parseFile(rel, readFileSync(path, 'utf8'))
   const base = rel.replace(/\.md$/, '')
@@ -81,7 +88,7 @@ function chunkFile(path: string): Chunk[] {
   if (intro) named.unshift({ heading: meta.title, text: intro })
   if (named.length === 0) fail(`${rel}: no ## sections`)
 
-  return named.flatMap(({ heading, text }) => {
+  const chunks = named.flatMap(({ heading, text }) => {
     if (!text) fail(`${rel}: section "${heading}" is empty`)
     const parts = splitSection(text)
     return parts.map((part, i) => {
@@ -97,6 +104,7 @@ function chunkFile(path: string): Chunk[] {
       return chunk
     })
   })
+  return { pinned: meta.pinned, chunks }
 }
 
 const files = readdirSync(KNOWLEDGE_DIR, { recursive: true, encoding: 'utf8' })
@@ -104,13 +112,20 @@ const files = readdirSync(KNOWLEDGE_DIR, { recursive: true, encoding: 'utf8' })
   .sort()
   .map((f) => join(KNOWLEDGE_DIR, f))
 
-const chunks = files.flatMap(chunkFile)
+const parsed = files.map(chunkFile)
+const chunks = parsed.filter((f) => !f.pinned).flatMap((f) => f.chunks)
+const pinnedFiles = parsed.filter((f) => f.pinned)
+if (pinnedFiles.length > 1) fail('only one file may be pinned')
+if (pinnedFiles[0] && pinnedFiles[0].chunks.length !== 1) fail('the pinned file must have exactly one ## section')
+const pinned = pinnedFiles[0]?.chunks[0]
 const seen = new Set<string>()
 for (const c of chunks) {
   if (seen.has(c.id)) fail(`duplicate chunk id ${c.id}`)
   seen.add(c.id)
 }
 
-const out: ChunkFile = { count: chunks.length, chunks }
+const out: ChunkFile = pinned ? { count: chunks.length, chunks, pinned } : { count: chunks.length, chunks }
 writeFileSync(OUT_FILE, `${JSON.stringify(out, null, 2)}\n`)
-console.log(`build-knowledge: ${chunks.length} chunks from ${files.length} files → ${relative(ROOT, OUT_FILE)}`)
+console.log(
+  `build-knowledge: ${chunks.length} chunks from ${files.length - pinnedFiles.length} files${pinned ? ` + pinned ${pinned.source}` : ''} → ${relative(ROOT, OUT_FILE)}`,
+)

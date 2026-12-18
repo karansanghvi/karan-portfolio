@@ -12,15 +12,20 @@ import { getStore } from '@netlify/blobs'
 import chunkFile from '../lib/rag/chunks.json' with { type: 'json' }
 import { createAskHandler, type AskContext } from '../lib/ask/handler.ts'
 import { BlobLimiter } from '../lib/ask/limits.ts'
-import { createRetriever } from '../lib/rag/retriever.ts'
-import type { ChunkFile } from '../lib/rag/types.ts'
+import { createAskRetriever } from '../lib/rag/ask-retriever.ts'
+import type { ChunkFile, Retriever } from '../lib/rag/types.ts'
 
-const retriever = createRetriever((chunkFile as ChunkFile).chunks)
+const knowledge = chunkFile as ChunkFile
+// Starts loading at cold start (hybrid if the embedding model shipped, else
+// BM25 only; logs which), so it overlaps with the first request.
+const ready = createAskRetriever(knowledge)
+const retriever: Retriever = { retrieve: async (question, k) => (await ready).retriever.retrieve(question, k) }
 
 export default async (req: Request, context: AskContext): Promise<Response> => {
   const handle = createAskHandler({
     fetch,
     retriever,
+    pinned: knowledge.pinned,
     limiter: new BlobLimiter(getStore({ name: 'ask-limits', consistency: 'strong' })),
     env: process.env,
   })

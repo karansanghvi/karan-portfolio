@@ -34,3 +34,6 @@ netlify/lib/rag/chunks.json
 
 # npm run eval:answers output (for review, not committed)
 knowledge/eval/results/
+
+# Embedding model, WASM runtime and chunk vectors (scripts/fetch-model.ts, embed-chunks.ts)
+netlify/lib/rag/model/

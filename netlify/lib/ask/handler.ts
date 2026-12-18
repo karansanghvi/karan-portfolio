@@ -8,7 +8,7 @@
  * Dependencies are injected so tests run without network or Blobs.
  */
 import { createHmac, randomUUID } from 'node:crypto'
-import type { Retriever, ScoredChunk } from '../rag/types.ts'
+import type { Chunk, Retriever, ScoredChunk } from '../rag/types.ts'
 import {
   BODY_MAX_BYTES,
   DAILY_LIMIT,
@@ -57,6 +57,8 @@ export type AskDeps = {
   fetch: typeof fetch
   limiter: Limiter
   retriever: Retriever
+  /** The profile summary, sent with every question (not counted toward k). */
+  pinned?: Chunk
   env: AskEnv
   now?: () => Date
   timeouts?: { firstTextMs: number; totalMs: number }
@@ -97,6 +99,7 @@ type LogEntry = {
   /** The model declined (marker) or the question was below the floor. */
   declined?: boolean
   topScore?: number
+  topCosine?: number
   sources?: string[]
   question?: string
 }
@@ -274,6 +277,7 @@ export function createAskHandler(deps: AskDeps) {
     const previous = parsed.history.at(-1)?.question
     const result = await deps.retriever.retrieve(previous ? `${previous} ${parsed.question}` : parsed.question, RETRIEVE_K)
     entry.topScore = Number(result.topScore.toFixed(2))
+    if (result.topCosine !== undefined) entry.topCosine = Number(result.topCosine.toFixed(2))
     entry.sources = result.hits.slice(0, 3).map((h) => `${h.id}:${h.score.toFixed(2)}`)
 
     if (!result.relevant) {
@@ -329,7 +333,7 @@ export function createAskHandler(deps: AskDeps) {
       }
 
       try {
-        const messages = buildMessages(parsed.question, result.hits, parsed.history)
+        const messages = buildMessages(parsed.question, result.hits, parsed.history, deps.pinned)
         const onResponse = (status: number) => {
           entry.triageMs = Date.now() - started
           entry.triageStatus = status

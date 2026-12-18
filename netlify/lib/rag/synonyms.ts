@@ -21,9 +21,11 @@ const SYNONYMS: Record<string, string> = {
   vision: 'facial expression',
   emotion: 'mood facial',
   capstone: 'final year degree project',
-  // experience and education
-  job: 'work experience',
-  employer: 'work experience',
+  // experience and education: job wording → the words the notes use
+  work: 'experience intern role',
+  job: 'experience intern role',
+  employer: 'experience intern role',
+  company: 'experience intern role',
   study: 'education degree university',
   college: 'education university',
   grade: 'gpa cgpa',

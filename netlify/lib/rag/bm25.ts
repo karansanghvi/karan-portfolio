@@ -1,5 +1,6 @@
 import { expansionsFor } from './synonyms.ts'
 import { tokenize } from './tokenize.ts'
+import { correctTypo } from './typos.ts'
 import type { Chunk, RetrievalResult, Retriever, ScoredChunk } from './types.ts'
 
 export type Bm25Options = {
@@ -28,18 +29,24 @@ export const DEFAULT_BM25_OPTIONS: Required<Bm25Options> = {
   scoreFloor: 1,
 }
 
-export const DEFAULT_K = 5
+export const DEFAULT_K = 8
 
 type IndexedChunk = { chunk: Chunk; tf: Map<string, number>; length: number }
 
-/** One word the visitor typed, with the synonyms it expands to. */
-type QueryWord = { term: string; expansions: string[] }
+/**
+ * One word the visitor typed, with the synonyms it expands to. A word the
+ * index has never seen is replaced by its closest index word (typo
+ * tolerance); `typed` keeps what the visitor wrote.
+ */
+type QueryWord = { term: string; typed: string; expansions: string[] }
 
 /** BM25 keyword retrieval with title/heading boosting and synonym expansion. */
 export class Bm25Retriever implements Retriever {
   private readonly options: Required<Bm25Options>
   private readonly docs: IndexedChunk[]
   private readonly idf = new Map<string, number>()
+  /** Chunks each word appears in: the vocabulary for typo tolerance. */
+  private readonly df = new Map<string, number>()
   private readonly avgLength: number
   /** IDF of a word that appears in no chunk: unknown words weigh the most in coverage. */
   private readonly unseenIdf: number
@@ -62,7 +69,7 @@ export class Bm25Retriever implements Retriever {
 
     const n = this.docs.length
     this.avgLength = this.docs.reduce((sum, d) => sum + d.length, 0) / Math.max(n, 1)
-    const df = new Map<string, number>()
+    const df = this.df
     for (const d of this.docs) for (const t of d.tf.keys()) df.set(t, (df.get(t) ?? 0) + 1)
     for (const [t, count] of df) this.idf.set(t, Math.log(1 + (n - count + 0.5) / (count + 0.5)))
     this.unseenIdf = Math.log(1 + (n + 0.5) / 0.5)
@@ -70,7 +77,10 @@ export class Bm25Retriever implements Retriever {
 
   private queryWords(question: string): QueryWord[] {
     const unique = [...new Set(tokenize(question))]
-    return unique.map((term) => ({ term, expansions: expansionsFor(term) }))
+    return unique.map((typed) => {
+      const term = correctTypo(typed, this.df) ?? typed
+      return { term, typed, expansions: expansionsFor(term) }
+    })
   }
 
   /** Scoring terms with weights: typed words 1, synonym expansions `synonymWeight`. */

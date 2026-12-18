@@ -13,3 +13,9 @@
 
 [functions]
   directory = "netlify/functions"
+
+# Hybrid retrieval: the embedding model, WASM runtime and chunk vectors are
+# generated at build into netlify/lib/rag/model (gitignored; about 38 MB) and
+# shipped with the ask function only. Without them /api/ask uses BM25 only.
+[functions.ask]
+  included_files = ["netlify/lib/rag/model/**"]

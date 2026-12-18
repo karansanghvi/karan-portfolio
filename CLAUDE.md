@@ -84,10 +84,13 @@ design-reference/
   https://api.gettriage.dev/v1, model "auto"), called only from a Netlify
   Function `/api/ask`. The key is `TRIAGE_API_KEY` in Netlify env vars
   (secret; never sent to the browser).
-- Retrieval: BM25 keyword search over a small knowledge base in `knowledge/`,
-  designed so embeddings can be added later.
-- The retriever only ranks (top k = 5, plus a low score floor for obvious
-  garbage). It never judges relevance. Off-topic handling belongs to the LLM
+- Retrieval: hybrid search over a small knowledge base in `knowledge/`: BM25
+  (with job-wording synonyms and typo tolerance) plus local MiniLM
+  embeddings, fused by reciprocal rank fusion (Phase B2, done 2026-12-18).
+  A pinned profile summary (`knowledge/profile-summary.md`, `pinned: true`)
+  goes to the model with every question, outside the index and outside k.
+- The retriever only ranks (top k = 8, plus low floors for obvious garbage:
+  BM25 score 1.0 and cosine 0.2). It never judges relevance. Off-topic handling belongs to the LLM
   in Phase C: the system prompt says to answer only from the provided notes
   and decline otherwise. Below the floor, `/api/ask` can skip the LLM call.
 - Limits: 10 questions per visitor per hour, 200 per day overall.
@@ -122,14 +125,41 @@ design-reference/
     answer eval is the real check. Two held-out questions ("did he do any
     internships?", "what's his GPA?") were already in the tuning set from
     phase B.
+  - After the robustness changes (pinned summary, k 8, job-wording
+    synonyms, typo tolerance, hybrid BM25 + MiniLM with RRF), 2026-12-18:
+    tuning hit@1 89.1%, hit@3 96.9%, hit@5 97.7%, hit@8 100%. Held-out
+    hit@1 89.5% (down from 92.1%), hit@3/5/8 100%. Fusion settings were
+    left at the defaults (rrfK 60, equal weights): a tuning-set sweep moved
+    results by at most one question.
+  - End-to-end held-out answers (47 questions, first run after the
+    changes), 2026-12-18: 9/9 off-topic declined; 31/38 on-topic answered
+    correctly; 2 more had correct content but were flagged as declines
+    (start before summer 2027, Texas); 3 wrongly declined (Austin, iOS,
+    years of experience, the last without inventing a total); 2 invented
+    or wrong facts (nStore internship called "a team project"; "strongest
+    languages include JavaScript/TypeScript"). 21 of the 47 first got
+    Triage 503s under a 0.4 s burst and were rerun with a 4 s pause.
   - Former Phase B2 case: "Has he built anything that real customers actually
     use?" ranked AssetADD 4th (Moodify first), a vocabulary gap ("real
     customers" vs "client", "production", "users"). Since the knowledge fix
     (AssetADD "built for a client" in its title and heading) it ranks in the
     top 3.
-- Phase B2 (later upgrade, not urgent): embeddings for hybrid search
-  (BM25 + embeddings behind the same `Retriever` interface), for vocabulary
-  gaps that wording in the notes can't cover.
+- Phase B2 (done 2026-12-18): hybrid retrieval behind the `Retriever`
+  interface (`netlify/lib/rag/hybrid.ts`, `ask-retriever.ts`).
+  - Model: Xenova/all-MiniLM-L6-v2 quantized ONNX, run with onnxruntime-web
+    (WASM) and @huggingface/tokenizers; pinned revision + SHA-256 in
+    `netlify/lib/rag/model-files.ts`.
+  - Build: `npm run knowledge` = build-knowledge → fetch-model (download
+    once into `node_modules/.cache/ask-model`, which Netlify caches) →
+    embed-chunks (vectors into `netlify/lib/rag/model/embeddings.json`,
+    skipped when up to date). `netlify/lib/rag/model/` is gitignored and
+    shipped with the ask function via `included_files` (ask.zip 22 MB
+    zipped, 40 MB unzipped).
+  - If the download fails, the build warns loudly and continues; `/api/ask`
+    then uses BM25 only. At start it logs `{"fn":"ask","retrieval":"hybrid",
+    "loadMs":…}` or `{"retrieval":"bm25-only","reason":…}`.
+  - Local timing: model load ~0.2 s, question embedding ~5 ms, ~300 MB RSS.
+    Real cold-start numbers: check the draft deploy's function log.
 - Phases:
   - [x] A knowledge base (`knowledge/*.md`)
   - [x] B chunking + retrieval + test set (`scripts/build-knowledge.ts` →
@@ -177,7 +207,7 @@ design-reference/
       Afterwards the prompt got general rules 6–9 (no added framing, pair
       result numbers, don't merge sections, client work is for a client).
     - Launch checklist: README "Launch checklist (Ask Karan)". After launch:
-      mark Ask Karan live in Status. Next option: Phase B2 embeddings.
+      mark Ask Karan live in Status.
     - Warm-up (Triage is on Render's free plan and sleeps when idle):
       `/api/warm` (called once per page load from `src/utils/warmTriage.ts`,
       skipped in Vite dev) and the scheduled `warm-schedule` function (every

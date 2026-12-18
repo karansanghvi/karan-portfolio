@@ -16,8 +16,11 @@ export type Chunk = {
 
 /** The generated chunks.json file. */
 export type ChunkFile = {
+  /** Searchable chunks only (the pinned summary is not counted). */
   count: number
   chunks: Chunk[]
+  /** The profile summary: never searched, sent to the model with every question. */
+  pinned?: Chunk
 }
 
 export type ScoredChunk = Chunk & { score: number }
@@ -31,11 +34,13 @@ export type RetrievalResult = {
   topScore: number
   /** Share of the question the best chunk covers (0–1). Information only; never used to reject. */
   topCoverage: number
+  /** Best embedding similarity (hybrid retrieval only), for logging and tuning. */
+  topCosine?: number
 }
 
 /**
- * What callers depend on. BM25 implements it today; an embeddings or hybrid
- * retriever can implement it later without changing callers (hence async).
+ * What callers depend on: BM25 (bm25.ts) or hybrid BM25 + embeddings
+ * (hybrid.ts), chosen by createAskRetriever (ask-retriever.ts).
  */
 export interface Retriever {
   retrieve(question: string, k?: number): Promise<RetrievalResult>
