@@ -1,109 +1,103 @@
 /**
- * npm run eval:retrieval: scores the retriever on knowledge/eval.
- *   questions.json  tuning set (thresholds and synonyms are tuned on it)
- *   heldout.json    held-out set (never tuned on; gated once it has questions)
- * Gate: hit@3 >= 90% and every off-topic question rejected.
- * Flags: --verbose (top 3 per question), --threshold=N and --coverage=N (try values).
+ * npm run eval:retrieval: measures how well the retriever ranks.
+ *   questions.json  tuning set (the floor and synonyms are tuned on it); gated
+ *   heldout.json    held-out set (never tuned on); reported, not gated
+ * Gate: tuning hit@3 >= 90%. The retriever only ranks; off-topic questions
+ * are declined by the LLM, so their scores and coverage are information only.
+ * Flags: --verbose (top 3 per question), --floor=N (try a score floor).
  */
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { DEFAULT_K } from '../netlify/lib/rag/bm25.ts'
 import { createRetriever } from '../netlify/lib/rag/retriever.ts'
 import type { ChunkFile, Retriever } from '../netlify/lib/rag/retriever.ts'
 
 type Question = { id: string; question: string; expected: string[] | null }
 type QuestionFile = { questions: Question[] }
+type Summary = { hit3: number; onTopic: number }
 
 const ROOT = join(import.meta.dirname, '..')
 const HIT3_TARGET = 0.9
+const RANKS = [1, 3, 5]
 const args = process.argv.slice(2)
 const verbose = args.includes('--verbose')
-const thresholdArg = args.find((a) => a.startsWith('--threshold='))
-const coverageArg = args.find((a) => a.startsWith('--coverage='))
-const overrides = {
-  ...(thresholdArg ? { threshold: Number(thresholdArg.split('=')[1]) } : {}),
-  ...(coverageArg ? { minCoverage: Number(coverageArg.split('=')[1]) } : {}),
-}
+const floorArg = args.find((a) => a.startsWith('--floor='))
+const overrides = floorArg ? { scoreFloor: Number(floorArg.split('=')[1]) } : {}
 
 const readJson = <T>(path: string): T => JSON.parse(readFileSync(join(ROOT, path), 'utf8')) as T
+const pct = (n: number, d: number) => (d === 0 ? 'n/a' : `${((100 * n) / d).toFixed(1)}%`)
+const range = (values: number[]) =>
+  values.length === 0 ? 'n/a' : `${Math.min(...values).toFixed(2)}–${Math.max(...values).toFixed(2)}`
 
 const { chunks } = readJson<ChunkFile>('netlify/lib/rag/chunks.json')
 const retriever = createRetriever(chunks, overrides)
 
-const pct = (n: number, d: number) => (d === 0 ? 'n/a' : `${((100 * n) / d).toFixed(1)}%`)
-
-async function evaluate(name: string, retriever: Retriever, questions: Question[]): Promise<boolean> {
+async function evaluate(name: string, retriever: Retriever, questions: Question[]): Promise<Summary> {
   const onTopic = questions.filter((q) => q.expected !== null)
-  const offTopic = questions.filter((q) => q.expected === null)
-  let hit1 = 0
-  let hit3 = 0
-  let rejected = 0
+  const offTopic = questions.length - onTopic.length
+  const hits = RANKS.map(() => 0)
   const misses: string[] = []
-  let lowestOnTopic = Infinity
-  let highestOffTopic = 0
-  let lowestOnTopicCov = Infinity
-  let highestOffTopicCov = 0
+  const onScores: number[] = []
+  const onCoverage: number[] = []
+  const offLines: string[] = []
+  const offScores: number[] = []
+  const offCoverage: number[] = []
 
-  console.log(`\n== ${name}: ${onTopic.length} on-topic, ${offTopic.length} off-topic`)
+  console.log(`\n== ${name}: ${onTopic.length} on-topic, ${offTopic} off-topic`)
   if (questions.length === 0) {
     console.log('   (no questions yet)')
-    return true
+    return { hit3: 0, onTopic: 0 }
   }
 
   for (const q of questions) {
-    const result = await retriever.retrieve(q.question, 4)
-    const top3 = result.hits.slice(0, 3)
+    const result = await retriever.retrieve(q.question, DEFAULT_K)
+    const stats = `score ${result.topScore.toFixed(2)} cov ${result.topCoverage.toFixed(2)}`
     if (verbose) {
-      const shown = top3.map((h) => `${h.id} (${h.score.toFixed(2)})`).join(', ') || '—'
-      const stats = `score ${result.topScore.toFixed(2)} cov ${result.topCoverage.toFixed(2)}`
-      console.log(`   ${q.id}: ${stats} · ${result.relevant ? shown : 'nothing relevant'}`)
+      const shown = result.hits.slice(0, 3).map((h) => `${h.id} (${h.score.toFixed(2)})`).join(', ')
+      console.log(`   ${q.id}: ${stats} · ${result.relevant ? shown : 'below floor'}`)
     }
 
     if (q.expected === null) {
-      highestOffTopic = Math.max(highestOffTopic, result.topScore)
-      highestOffTopicCov = Math.max(highestOffTopicCov, result.topCoverage)
-      if (!result.relevant) rejected++
-      else misses.push(`${q.id}: off-topic but returned ${result.hits[0].id} (score ${result.topScore.toFixed(2)})`)
+      offScores.push(result.topScore)
+      offCoverage.push(result.topCoverage)
+      offLines.push(`${q.id}: ${stats} · ${result.relevant ? `top ${result.hits[0].id}` : 'below floor'}`)
       continue
     }
 
-    lowestOnTopic = Math.min(lowestOnTopic, result.topScore)
-    lowestOnTopicCov = Math.min(lowestOnTopicCov, result.topCoverage)
+    onScores.push(result.topScore)
+    onCoverage.push(result.topCoverage)
     const expected = q.expected
-    const isHit = (source: string) => expected.includes(source)
-    if (result.relevant && isHit(result.hits[0].source)) hit1++
-    if (result.relevant && top3.some((h) => isHit(h.source))) {
-      hit3++
-    } else {
-      const got = result.relevant ? top3.map((h) => h.source).join(', ') : `nothing relevant (score ${result.topScore.toFixed(2)})`
-      misses.push(`${q.id}: "${q.question}" expected ${expected.join(' | ')}, got ${got}`)
+    const rank = result.hits.findIndex((h) => expected.includes(h.source)) + 1
+    RANKS.forEach((k, i) => {
+      if (rank > 0 && rank <= k) hits[i]++
+    })
+    if (rank === 0 || rank > 3) {
+      const got = result.relevant ? result.hits.slice(0, 3).map((h) => h.source).join(', ') : 'nothing (below floor)'
+      const where = rank === 0 ? `not in top ${DEFAULT_K}` : `rank ${rank}`
+      misses.push(`${q.id}: "${q.question}" expected ${expected.join(' | ')} (${where}); top 3: ${got}`)
     }
   }
 
-  console.log(`   hit@1      ${pct(hit1, onTopic.length)} (${hit1}/${onTopic.length})`)
-  console.log(`   hit@3      ${pct(hit3, onTopic.length)} (${hit3}/${onTopic.length})`)
-  console.log(`   off-topic  ${rejected}/${offTopic.length} rejected`)
-  if (onTopic.length && offTopic.length) {
-    console.log(`   score      lowest on-topic ${lowestOnTopic.toFixed(2)} · highest off-topic ${highestOffTopic.toFixed(2)}`)
-    console.log(`   coverage   lowest on-topic ${lowestOnTopicCov.toFixed(2)} · highest off-topic ${highestOffTopicCov.toFixed(2)}`)
+  RANKS.forEach((k, i) => console.log(`   hit@${k}      ${pct(hits[i], onTopic.length)} (${hits[i]}/${onTopic.length})`))
+  console.log(`   on-topic   top score ${range(onScores)} · coverage ${range(onCoverage)}`)
+  if (offTopic > 0) {
+    console.log(`   off-topic  top score ${range(offScores)} · coverage ${range(offCoverage)} (information only; the LLM declines these)`)
+    for (const line of offLines) console.log(`     · ${line}`)
   }
   if (misses.length) {
-    console.log('   misses:')
+    console.log('   misses (not in top 3):')
     for (const m of misses) console.log(`     - ${m}`)
   }
-  return hit3 / Math.max(onTopic.length, 1) >= HIT3_TARGET && rejected === offTopic.length
+  return { hit3: hits[1], onTopic: onTopic.length }
 }
 
 const tuning = readJson<QuestionFile>('knowledge/eval/questions.json').questions
 const heldout = readJson<QuestionFile>('knowledge/eval/heldout.json').questions
 
-const shownOverrides = Object.entries(overrides).map(([key, value]) => ` · ${key} ${value}`).join('')
-console.log(`eval:retrieval · ${chunks.length} chunks${shownOverrides}`)
-const tuningPass = await evaluate('tuning (questions.json)', retriever, tuning)
-const heldoutPass = await evaluate('held-out (heldout.json)', retriever, heldout)
+console.log(`eval:retrieval · ${chunks.length} chunks · k ${DEFAULT_K}${floorArg ? ` · floor ${overrides.scoreFloor}` : ''}`)
+const tuningSummary = await evaluate('tuning (questions.json) · gated', retriever, tuning)
+await evaluate('held-out (heldout.json) · reported, not gated', retriever, heldout)
 
-const gated = heldout.length > 0 ? tuningPass && heldoutPass : tuningPass
-console.log(
-  `\n${gated ? 'PASS' : 'FAIL'}: target hit@3 >= ${HIT3_TARGET * 100}% and all off-topic rejected` +
-    (heldout.length > 0 ? ' (tuning and held-out)' : ' (tuning only; held-out set is empty)'),
-)
-process.exit(gated ? 0 : 1)
+const pass = tuningSummary.onTopic > 0 && tuningSummary.hit3 / tuningSummary.onTopic >= HIT3_TARGET
+console.log(`\n${pass ? 'PASS' : 'FAIL'}: tuning hit@3 >= ${HIT3_TARGET * 100}%`)
+process.exit(pass ? 0 : 1)

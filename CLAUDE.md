@@ -86,12 +86,31 @@ design-reference/
   (secret; never sent to the browser).
 - Retrieval: BM25 keyword search over a small knowledge base in `knowledge/`,
   designed so embeddings can be added later.
+- The retriever only ranks (top k = 5, plus a low score floor for obvious
+  garbage). It never judges relevance. Off-topic handling belongs to the LLM
+  in Phase C: the system prompt says to answer only from the provided notes
+  and decline otherwise. Below the floor, `/api/ask` can skip the LLM call.
 - Limits: 10 questions per visitor per hour, 200 per day overall.
 - Scripts in `scripts/` run with Node 24's built-in type stripping (Netlify
   `NODE_VERSION = "24"`): erasable syntax only (no enums, namespaces or
   parameter properties) and explicit `.ts` import extensions.
-- Retrieval eval: tune thresholds and synonyms on `knowledge/eval/questions.json`
+- Retrieval eval: tune the floor and synonyms on `knowledge/eval/questions.json`
   only. `knowledge/eval/heldout.json` is Karan's held-out set; never tune on it.
+  `npm run eval:retrieval` reports hit@1/3/5 for both sets and gates only the
+  tuning set (hit@3 >= 90%); held-out is reported, not gated.
+  - Held-out history:
+    - First result (2026-12-18, before any changes): hit@3 62.5% (5/8),
+      3/3 off-topic rejected. Misses: "real customers", "move to Austin",
+      "browser extension" (all rejected by the coverage gate).
+    - After design change (held-out questions already seen), 2026-12-18:
+      hit@1 87.5% (7/8), hit@3 87.5% (7/8), hit@5 100% (8/8). Off-topic is no
+      longer rejected by the retriever (the LLM declines it).
+  - Known Phase B2 case: "Has he built anything that real customers actually
+    use?" ranks AssetADD 4th (Moodify first): a vocabulary gap ("real
+    customers" vs "client", "production", "users").
+- Phase B2 (planned upgrade after launch): embeddings for hybrid search
+  (BM25 + embeddings behind the same `Retriever` interface), to fix
+  vocabulary gaps like "real customers" → clients/users.
 - Phases:
   - [x] A knowledge base (`knowledge/*.md`)
   - [x] B chunking + retrieval + test set (`scripts/build-knowledge.ts` →

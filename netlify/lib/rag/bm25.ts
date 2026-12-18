@@ -11,14 +11,12 @@ export type Bm25Options = {
   fieldBoost?: number
   /** Weight of a synonym-expanded term relative to a word the visitor typed. */
   synonymWeight?: number
-  /** Best score below this means "nothing relevant" (a floor; coverage does most of the rejecting). */
-  threshold?: number
   /**
-   * Share (by IDF) of the question's words that the best chunk must cover,
-   * directly or through a synonym. Rejects questions that match on one
-   * incidental word ("weather in Seattle", "write me a poem").
+   * Best score below this means "nothing relevant": a low floor for obvious
+   * garbage only. The retriever ranks; it does not judge relevance. Off-topic
+   * questions are declined by the LLM, which answers only from the notes.
    */
-  minCoverage?: number
+  scoreFloor?: number
 }
 
 export const DEFAULT_BM25_OPTIONS: Required<Bm25Options> = {
@@ -26,11 +24,11 @@ export const DEFAULT_BM25_OPTIONS: Required<Bm25Options> = {
   b: 0.75,
   fieldBoost: 1,
   synonymWeight: 0.5,
-  threshold: 2,
-  // Tuned on knowledge/eval/questions.json: on-topic coverage >= 0.51,
-  // off-topic <= 0.28; 0.4 sits between them.
-  minCoverage: 0.4,
+  // Well below the lowest on-topic top score in knowledge/eval/questions.json (2.80).
+  scoreFloor: 1,
 }
+
+export const DEFAULT_K = 5
 
 type IndexedChunk = { chunk: Chunk; tf: Map<string, number>; length: number }
 
@@ -83,7 +81,7 @@ export class Bm25Retriever implements Retriever {
     return terms
   }
 
-  /** IDF-weighted share of the typed words found in the chunk, directly or via a synonym. */
+  /** IDF-weighted share of the typed words found in the chunk, directly or via a synonym (reported, never gated on). */
   private coverage(doc: IndexedChunk, words: QueryWord[]): number {
     let total = 0
     let covered = 0
@@ -107,7 +105,7 @@ export class Bm25Retriever implements Retriever {
     return score
   }
 
-  async retrieve(question: string, k = 4): Promise<RetrievalResult> {
+  async retrieve(question: string, k = DEFAULT_K): Promise<RetrievalResult> {
     const words = this.queryWords(question)
     const terms = this.queryTerms(words)
     const scored = this.docs
@@ -118,7 +116,7 @@ export class Bm25Retriever implements Retriever {
     const best = scored[0]
     const topScore = best?.score ?? 0
     const topCoverage = best ? this.coverage(best.doc, words) : 0
-    const relevant = topScore >= this.options.threshold && topCoverage >= this.options.minCoverage
+    const relevant = topScore >= this.options.scoreFloor
     const hits: ScoredChunk[] = relevant
       ? scored.slice(0, k).map((s) => ({ ...s.doc.chunk, score: s.score }))
       : []

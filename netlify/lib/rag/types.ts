@@ -23,13 +23,13 @@ export type ChunkFile = {
 export type ScoredChunk = Chunk & { score: number }
 
 export type RetrievalResult = {
-  /** False when the best match is below the relevance threshold ("nothing relevant"). */
+  /** False only when the best match is below the score floor ("nothing relevant"). */
   relevant: boolean
   /** Best matches first; empty when `relevant` is false. */
   hits: ScoredChunk[]
   /** The best raw score, kept for logging and tuning. */
   topScore: number
-  /** Share of the question the best chunk covers (0–1), kept for logging and tuning. */
+  /** Share of the question the best chunk covers (0–1). Information only; never used to reject. */
   topCoverage: number
 }
 
