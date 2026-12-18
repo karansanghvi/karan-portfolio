@@ -23,12 +23,35 @@ import {
   TOTAL_TIMEOUT_MS,
   VISITOR_LIMIT_PER_HOUR,
 } from './config.ts'
+import { DeclineFilter } from './decline.ts'
 import type { Limiter } from './limits.ts'
 import { buildMessages, type HistoryPair } from './prompt.ts'
 import { encodeEvent, SSE_HEADERS, type AskEvent, type Source } from './sse.ts'
 import { streamTriage, TriageError } from './triage.ts'
 
-export type AskEnv = { TRIAGE_API_KEY?: string; ASK_IP_SALT?: string; ASK_LOG_QUESTIONS?: string }
+export type AskEnv = {
+  TRIAGE_API_KEY?: string
+  ASK_IP_SALT?: string
+  ASK_LOG_QUESTIONS?: string
+  /** Kill switch: "true" makes every question fall back to the offline answers, without calling Triage. */
+  ASK_DISABLED?: string
+  /** Set by `netlify dev` only; the dev limit below is ignored anywhere else. */
+  NETLIFY_DEV?: string
+  /** Dev only (needs NETLIFY_DEV=true): a higher hourly limit for npm run eval:answers. */
+  ASK_DEV_VISITOR_LIMIT?: string
+}
+
+/** The hourly limit: 10, unless running under `netlify dev` with ASK_DEV_VISITOR_LIMIT set. */
+export function visitorLimit(env: AskEnv): number {
+  const dev = Number(env.ASK_DEV_VISITOR_LIMIT)
+  return env.NETLIFY_DEV === 'true' && Number.isInteger(dev) && dev > 0 ? dev : VISITOR_LIMIT_PER_HOUR
+}
+
+/** Seconds until the next UTC midnight, when the daily limit resets. */
+export function secondsUntilUtcMidnight(now: Date): number {
+  const next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1)
+  return Math.max(1, Math.ceil((next - now.getTime()) / 1000))
+}
 
 export type AskDeps = {
   fetch: typeof fetch
@@ -45,6 +68,7 @@ export type AskContext = { ip?: string }
 
 type Outcome =
   | 'answered'
+  | 'disabled'
   | 'client_gone'
   | 'fallback'
   | 'timeout'
@@ -70,6 +94,8 @@ type LogEntry = {
   tier?: string | null
   cost?: number | null
   saved?: number | null
+  /** The model declined (marker) or the question was below the floor. */
+  declined?: boolean
   topScore?: number
   sources?: string[]
   question?: string
@@ -211,6 +237,13 @@ export function createAskHandler(deps: AskDeps) {
       )
     }
 
+    if (deps.env.ASK_DISABLED === 'true') {
+      return stream(async (send) => {
+        send({ event: 'error', data: { code: 'unavailable' } })
+        return 'disabled'
+      })
+    }
+
     const { TRIAGE_API_KEY: apiKey, ASK_IP_SALT: salt } = deps.env
     if (!apiKey || !salt) {
       console.error(`ask function: ${!apiKey ? 'TRIAGE_API_KEY' : 'ASK_IP_SALT'} is not set`)
@@ -224,7 +257,7 @@ export function createAskHandler(deps: AskDeps) {
     const visitor = createHmac('sha256', salt).update(context.ip ?? 'unknown').digest('hex').slice(0, 32)
     let allowed: boolean
     try {
-      allowed = await deps.limiter.take(`visitor/${visitor}/${date.slice(0, 13)}`, VISITOR_LIMIT_PER_HOUR)
+      allowed = await deps.limiter.take(`visitor/${visitor}/${date.slice(0, 13)}`, visitorLimit(deps.env))
     } catch (error) {
       console.error(`ask function: limiter failed (${error instanceof Error ? error.name : 'unknown'})`)
       return stream(async (send) => {
@@ -244,10 +277,14 @@ export function createAskHandler(deps: AskDeps) {
     entry.sources = result.hits.slice(0, 3).map((h) => `${h.id}:${h.score.toFixed(2)}`)
 
     if (!result.relevant) {
+      entry.declined = true
       return stream(async (send) => {
         send({ event: 'meta', data: { requestId, sources: [] } })
         send({ event: 'delta', data: { text: MESSAGES.notInNotes } })
-        send({ event: 'done', data: { model: null, tier: null, cost: 0, strongCost: null, saved: null, fallback: true } })
+        send({
+          event: 'done',
+          data: { model: null, tier: null, cost: 0, strongCost: null, saved: null, fallback: true, declined: true },
+        })
         return 'fallback'
       })
     }
@@ -263,7 +300,7 @@ export function createAskHandler(deps: AskDeps) {
     }
     if (!allowed) {
       finish('rate_limited_daily')
-      return json({ error: MESSAGES.dailyLimit }, 429)
+      return json({ error: MESSAGES.dailyLimit }, 429, { 'Retry-After': String(secondsUntilUtcMidnight(now())) })
     }
 
     return stream(async (send, clientGone) => {
@@ -283,6 +320,13 @@ export function createAskHandler(deps: AskDeps) {
       let cost: number | null = null
       let strongCost: number | null = null
       let saved: number | null = null
+      const filter = new DeclineFilter()
+      let shownText = false
+      const show = (text: string) => {
+        if (!text) return
+        shownText = true
+        send({ event: 'delta', data: { text } })
+      }
 
       try {
         const messages = buildMessages(parsed.question, result.hits, parsed.history)
@@ -299,15 +343,18 @@ export function createAskHandler(deps: AskDeps) {
               entry.firstTextMs = Date.now() - started
               clearTimeout(firstTextTimer)
             }
-            send({ event: 'delta', data: { text: e.text } })
+            show(filter.push(e.text))
           } else {
             cost = e.cost
             strongCost = e.strongCost
             saved = e.saved
           }
         }
-        Object.assign(entry, { model, tier, cost, saved })
-        send({ event: 'done', data: { model, tier, cost, strongCost, saved } })
+        show(filter.flush())
+        // A bare marker with nothing after it still needs words on screen.
+        if (filter.declined && !shownText) show(MESSAGES.notInNotes)
+        Object.assign(entry, { model, tier, cost, saved }, filter.declined ? { declined: true } : {})
+        send({ event: 'done', data: { model, tier, cost, strongCost, saved, ...(filter.declined ? { declined: true as const } : {}) } })
         return 'answered'
       } catch (error) {
         Object.assign(entry, { model, tier })

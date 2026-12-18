@@ -29,6 +29,9 @@ export const TOTAL_TIMEOUT_MS = 25_000
 
 export const LOG_QUESTION_MAX_CHARS = 200
 
+/** The model starts every refusal / "not in my notes" answer with this; the server strips it and sends declined: true. */
+export const DECLINE_MARKER = '[NOT_IN_NOTES]'
+
 export const MESSAGES = {
   notInNotes: `I couldn't find that in Karan's notes. Try asking about his projects, skills, experience or availability, or email him at ${CONTACT_EMAIL}.`,
   visitorLimit: `You've asked a lot of questions this hour, so Karan's assistant is taking a break. Try again in a little while, or email Karan at ${CONTACT_EMAIL}.`,

@@ -133,4 +133,23 @@ design-reference/
     removed; the banner's chunk count comes from `chunks.json` (only the count
     is bundled). `npm run dev` gets a dev-only `/api/ask` stand-in in
     `vite.config.ts` that sends the "unavailable" error event.
-  - [ ] E hardening and launch
+  - [ ] E hardening and launch. Code done; deploys are Karan's.
+    - Refusals start with `[NOT_IN_NOTES]` (`DECLINE_MARKER` in
+      `netlify/lib/ask/config.ts`). `DeclineFilter` (`decline.ts`) strips it
+      even when it arrives split, and `done` gets `declined: true`. The front
+      end (`src/utils/askRules.ts`) hides sources and routing for declined or
+      fallback answers and leaves them out of history.
+    - `ASK_DISABLED=true` is the kill switch (offline answers, no counting).
+      `ASK_DEV_VISITOR_LIMIT` works only when `NETLIFY_DEV=true`. The daily
+      429 sends `Retry-After` until UTC midnight.
+    - `npm run eval:answers` (needs a running netlify dev) runs
+      `knowledge/eval/answers.json` and writes reports to
+      `knowledge/eval/results/` (git-ignored). It has 5 `fresh` slots for
+      Karan's own questions, which give the honest number.
+    - First run, 2026-12-18: 18/18 automatic checks passed. One run was
+      retried after a Triage 503. 6/6 model refusals carried the marker; 2
+      more were below-floor fallbacks.
+    - Launch checklist: README "Launch checklist (Ask Karan)". After launch:
+      mark Ask Karan live in Status. Next options: Phase B2 embeddings, and a
+      keep-warm ping if the logs show cold-start timeouts (`triageMs`
+      missing).

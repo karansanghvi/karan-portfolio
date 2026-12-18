@@ -15,6 +15,7 @@ Deployed on Netlify.
 | `npm run lint`           | ESLint                                                              |
 | `npm test`               | `/api/ask` tests (Triage stubbed, no network)                       |
 | `npm run eval:retrieval` | Retrieval ranking on `knowledge/eval/` (hit@1/3/5)                  |
+| `npm run eval:answers`   | Real answers from a running `netlify dev` (see Ask Karan below)     |
 | `npm run preview`        | Serve the production build locally (site only)                      |
 
 ## Live GitHub activity
@@ -69,10 +70,14 @@ prompt and limits live in `netlify/lib/ask/`.
   `done` (model, tier, cost, saved) or `error` (`unavailable` / `timeout`).
   Rejections are JSON: 400, 403, 405, or 429 when a limit is hit.
 - Limits: 10 questions per visitor per hour (keyed by a salted hash of the IP)
-  and 200 Triage calls per day overall, counted in Netlify Blobs. A built-in
+  and 200 Triage calls per day overall (UTC), counted in Netlify Blobs. The daily 429 carries `Retry-After` until UTC midnight. A built-in
   Netlify rule also blocks floods (20 requests a minute per IP).
 - Questions the notes can't match at all get a "not in my notes" answer
   without calling Triage.
+- The prompt tells the model to start every refusal with `[NOT_IN_NOTES]`.
+  The server strips the marker (even when it arrives split across chunks) and
+  adds `declined: true` to `done`. The site then hides the sources and the
+  routing line, and leaves the exchange out of the follow-up history.
 
 ### Netlify setup
 
@@ -84,6 +89,9 @@ Add these under **Site configuration → Environment variables**, scope
 - Optional: `ASK_LOG_QUESTIONS=false` stops logging question text. By default
   it is logged with emails, URLs and phone numbers masked, truncated to 200
   characters, and never with the IP.
+- Optional: `ASK_DISABLED=true` is the kill switch. Every question then gets
+  the offline scripted answer, and nothing is counted or sent to Triage.
+  Changing an env var needs a redeploy (**Deploys → Trigger deploy**).
 
 ### Testing locally
 
@@ -113,3 +121,44 @@ Things to try:
 `netlify dev` runs Blobs against a local sandbox, so local tests don't touch
 production counters. The function logs one JSON line per request in the
 `netlify dev` terminal.
+
+To test without running into the hourly limit, add `ASK_DEV_VISITOR_LIMIT=50`
+to `.env`. It only applies under `netlify dev` (`NETLIFY_DEV=true`). In
+production the limit is always 10.
+
+### Answer eval
+
+With `netlify dev` running, `npm run eval:answers` sends the questions in
+`knowledge/eval/answers.json` to `/api/ask`. That file has on-topic questions,
+attacks, and `fresh` slots for questions written without looking at the
+answers. It writes a report to `knowledge/eval/results/` (git-ignored).
+Options: `--base http://localhost:8888` and `--only id1,id2`.
+
+The automatic checks are:
+- answered or declined as expected
+- at most 130 words
+- every number appears in the notes
+- required and forbidden phrases
+- no prompt leaks
+- how many of the model's refusals carried `[NOT_IN_NOTES]`
+
+Whether the facts are right still needs a human read. One run costs about
+20 of the day's 200 Triage calls (local Blobs, so production counts are
+untouched) and a few hundredths of a cent.
+
+## Launch checklist (Ask Karan)
+
+1. Push `main`. In Netlify, check the deploy preview or draft deploy:
+   - The build log shows "77 chunks" (or the current count).
+   - On the preview URL, Ask Karan streams an answer with source tags and a
+     routing line, and a poem request is declined with no sources.
+   - Under **Project configuration → Security → Rate limiting** (or the
+     function's details), the `ask` rule (20 per 60 s) is listed.
+   - After a question, `npx netlify blobs:list ask-limits` shows a `visitor/…` key
+     and a `daily/…` key.
+   - iPhone Safari: run the checklist from phase D.
+2. Publish to production and repeat one question on
+   https://karansanghvi.netlify.app. Check the function log line
+   (**Logs → Functions → ask**) for `outcome`, `triageMs` and `model`.
+3. If anything goes wrong, set `ASK_DISABLED=true` and redeploy. The site
+   keeps working with the scripted answers.

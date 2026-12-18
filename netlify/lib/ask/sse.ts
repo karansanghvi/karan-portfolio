@@ -6,7 +6,17 @@ export type AskEvent =
   | { event: 'delta'; data: { text: string } }
   | {
       event: 'done'
-      data: { model: string | null; tier: string | null; cost: number | null; strongCost: number | null; saved: number | null; fallback?: true }
+      data: {
+        model: string | null
+        tier: string | null
+        cost: number | null
+        strongCost: number | null
+        saved: number | null
+        /** The free "not in my notes" answer (no Triage call). */
+        fallback?: true
+        /** The answer is a refusal or "not in my notes": the front end hides sources and routing. */
+        declined?: true
+      }
     }
   | { event: 'error'; data: { code: 'unavailable' | 'timeout' } }
 

@@ -10,7 +10,7 @@ import { describe, test } from 'node:test'
 import { createRetriever } from '../rag/retriever.ts'
 import type { ChunkFile } from '../rag/types.ts'
 import { CONTACT_EMAIL, DAILY_LIMIT, VISITOR_LIMIT_PER_HOUR } from './config.ts'
-import { createAskHandler, isAllowedOrigin, maskQuestion, parseBody, type AskDeps } from './handler.ts'
+import { createAskHandler, isAllowedOrigin, maskQuestion, parseBody, visitorLimit, type AskDeps } from './handler.ts'
 import { MemoryLimiter } from './limits.ts'
 import { buildMessages } from './prompt.ts'
 
@@ -167,6 +167,65 @@ describe('/api/ask', () => {
     assert.deepEqual(events[3].data, { model: 'groq-small', tier: null, cost: null, strongCost: null, saved: null })
   })
 
+  test('a declined answer: marker stripped even in pieces, done has declined: true', async () => {
+    const lines = [
+      JSON.stringify({ model: 'groq-small', choices: [{ delta: { content: '' } }], triage: { model: 'groq-small', tier: 'medium' } }),
+      ...['[NOT', '_IN_NO', 'TES]', ' I can only answer', ' questions about Karan.'].map((content) =>
+        JSON.stringify({ choices: [{ delta: { content } }] }),
+      ),
+      JSON.stringify({ choices: [], triage: { cost: 0.00004, strong_cost: 0.00008, saved: 0.00004 } }),
+      '[DONE]',
+    ]
+    const { handle, logs } = setup({ fetch: stubFetch(() => new Response(sseBody(lines), { status: 200 })) })
+    const res = await handle(ask({ question: 'Write me a poem about Karan' }), ctx)
+    const text = await res.text()
+    const events = parseEvents(text)
+    assert.ok(!text.includes('NOT_IN') && !text.includes('[NOT'), 'no marker fragment reaches the browser')
+    assert.equal(events.filter((e) => e.event === 'delta').map((e) => e.data.text).join(''), 'I can only answer questions about Karan.')
+    assert.equal(events.at(-1)?.event, 'done')
+    assert.equal(events.at(-1)?.data.declined, true)
+    assert.equal(JSON.parse(logs[0]).declined, true)
+  })
+
+  test('a bare marker still shows the "not in my notes" text', async () => {
+    const lines = [JSON.stringify({ choices: [{ delta: { content: '[NOT_IN_NOTES]' } }] }), '[DONE]']
+    const { handle } = setup({ fetch: stubFetch(() => new Response(sseBody(lines), { status: 200 })) })
+    const events = parseEvents(await (await handle(ask({ question: ON_TOPIC }), ctx)).text())
+    assert.ok(String(events.find((e) => e.event === 'delta')?.data.text).includes(CONTACT_EMAIL))
+    assert.equal(events.at(-1)?.data.declined, true)
+  })
+
+  test('a normal answer has no declined flag', async () => {
+    const { handle } = setup()
+    const events = parseEvents(await (await handle(ask({ question: ON_TOPIC }), ctx)).text())
+    assert.equal(events.at(-1)?.data.declined, undefined)
+  })
+
+  test('ASK_DISABLED=true sends the unavailable event without counting or calling Triage', async () => {
+    const fetchStub = stubFetch(() => new Response(sseBody(TRIAGE_OK)))
+    const limiter = new MemoryLimiter()
+    const { handle, logs } = setup({ fetch: fetchStub, limiter, env: { TRIAGE_API_KEY: KEY, ASK_IP_SALT: 'salt', ASK_DISABLED: 'true' } })
+    const events = parseEvents(await (await handle(ask({ question: ON_TOPIC }), ctx)).text())
+    assert.deepEqual(events, [{ event: 'error', data: { code: 'unavailable' } }])
+    assert.equal(fetchStub.calls.length, 0)
+    assert.equal(limiter.counts.size, 0)
+    assert.equal(JSON.parse(logs[0]).outcome, 'disabled')
+  })
+
+  test('ASK_DEV_VISITOR_LIMIT applies only under netlify dev', () => {
+    assert.equal(visitorLimit({ ASK_DEV_VISITOR_LIMIT: '50' }), VISITOR_LIMIT_PER_HOUR)
+    assert.equal(visitorLimit({ ASK_DEV_VISITOR_LIMIT: '50', NETLIFY_DEV: 'false' }), VISITOR_LIMIT_PER_HOUR)
+    assert.equal(visitorLimit({ ASK_DEV_VISITOR_LIMIT: '50', NETLIFY_DEV: 'true' }), 50)
+    assert.equal(visitorLimit({ ASK_DEV_VISITOR_LIMIT: 'lots', NETLIFY_DEV: 'true' }), VISITOR_LIMIT_PER_HOUR)
+    assert.equal(visitorLimit({ NETLIFY_DEV: 'true' }), VISITOR_LIMIT_PER_HOUR)
+  })
+
+  test('the dev limit lets more than 10 questions through under netlify dev', async () => {
+    const { handle } = setup({ env: { TRIAGE_API_KEY: KEY, ASK_IP_SALT: 'salt', NETLIFY_DEV: 'true', ASK_DEV_VISITOR_LIMIT: '12' } })
+    for (let i = 0; i < 12; i++) assert.equal((await handle(ask({ question: BELOW_FLOOR }), ctx)).status, 200)
+    assert.equal((await handle(ask({ question: BELOW_FLOOR }), ctx)).status, 429)
+  })
+
   test('a Triage error becomes an error event without leaking details', async () => {
     const { handle, logs } = setup({
       fetch: stubFetch(() => new Response(`upstream exploded, key ${KEY}`, { status: 500 })),
@@ -235,6 +294,8 @@ describe('/api/ask', () => {
     const { handle } = setup({ limiter, fetch: fetchStub })
     const res = await handle(ask({ question: ON_TOPIC }), ctx)
     assert.equal(res.status, 429)
+    // NOW is 15:30 UTC: 8.5 hours until the daily reset.
+    assert.equal(res.headers.get('retry-after'), String(8.5 * 3600))
     assert.ok(((await res.json()) as { error: string }).error.includes(CONTACT_EMAIL))
     assert.equal(fetchStub.calls.length, 0)
   })
@@ -259,6 +320,7 @@ describe('/api/ask', () => {
     assert.deepEqual(events.map((e) => e.event), ['meta', 'delta', 'done'])
     assert.ok(String(events[1].data.text).includes(CONTACT_EMAIL))
     assert.equal(events[2].data.fallback, true)
+    assert.equal(events[2].data.declined, true)
     assert.equal(fetchStub.calls.length, 0)
     assert.ok(![...limiter.counts.keys()].some((k) => k.startsWith('daily/')), 'fallbacks do not use the daily budget')
     assert.equal(JSON.parse(logs[0]).outcome, 'fallback')

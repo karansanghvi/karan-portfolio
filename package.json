@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "test": "npm run knowledge && node --test \"netlify/**/*.test.ts\" \"src/**/*.test.ts\"",
     "preview": "vite preview",
-    "eval:retrieval": "npm run knowledge && node scripts/eval-retrieval.ts"
+    "eval:retrieval": "npm run knowledge && node scripts/eval-retrieval.ts",
+    "eval:answers": "npm run knowledge && node scripts/eval-answers.ts"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.2",

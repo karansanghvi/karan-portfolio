@@ -21,6 +21,8 @@ export interface AskDone {
   saved: number | null
   /** True for the free "not in my notes" answer (no Triage call). */
   fallback?: boolean
+  /** True when the answer is a refusal or "not in my notes": no sources or routing line. */
+  declined?: boolean
 }
 
 export interface AskPair {
@@ -93,6 +95,7 @@ function toDone(data: unknown): AskDone {
     strongCost: num(d.strongCost),
     saved: num(d.saved),
     ...(d.fallback === true ? { fallback: true } : {}),
+    ...(d.declined === true ? { declined: true } : {}),
   }
 }
 

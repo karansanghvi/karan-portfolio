@@ -1,5 +1,6 @@
 import { askKaran } from '../../data/askKaran'
 import type { Exchange } from '../../hooks/useAskKaran'
+import { showsSourcesAndRouting } from '../../utils/askRules'
 import AskRouting from './AskRouting'
 import AskSources from './AskSources'
 
@@ -20,10 +21,11 @@ function AskAnswer({ ex }: { ex: Exchange }) {
         {ex.text}
         {live && <span className="ask__cursor" />}
       </div>
-      {ex.status === 'done' && ex.done && (
+      {/* Declined answers (refusals, "not in my notes") get no sources or routing line. */}
+      {ex.status === 'done' && ex.done && showsSourcesAndRouting(ex.done) && (
         // Source links are interactive: on phones the parked character keeps clear of them.
         <div data-mascot-avoid>
-          <AskSources sources={ex.done.fallback ? [] : ex.sources} />
+          <AskSources sources={ex.sources} />
           <AskRouting done={ex.done} />
         </div>
       )}

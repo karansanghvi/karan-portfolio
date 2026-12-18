@@ -63,6 +63,14 @@ describe('streamAsk', () => {
     assert.deepEqual(await result, { kind: 'done', done: { model: null, tier: null, cost: 0, strongCost: null, saved: null, fallback: true } })
   })
 
+  test('a declined answer carries declined: true', async () => {
+    const body = event('meta', { sources: [{ label: 'faq.md' }] }) + event('delta', { text: 'I can only answer questions about Karan.' }) + event('done', { model: 'groq-small', tier: 'medium', cost: 0.00004, strongCost: 0.00008, saved: 0.00004, declined: true })
+    const { result } = run(() => new Response(pieces(body), { headers: SSE_HEADERS }))
+    const outcome = await result
+    assert.equal(outcome.kind, 'done')
+    assert.equal(outcome.kind === 'done' && outcome.done.declined, true)
+  })
+
   test('429 returns the server message', async () => {
     const { result } = run(() => Response.json({ error: 'Too many questions. Email karan@example.com.' }, { status: 429 }))
     assert.deepEqual(await result, { kind: 'limited', message: 'Too many questions. Email karan@example.com.' })

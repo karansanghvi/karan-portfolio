@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { askKaran } from '../data/askKaran'
 import { answerFor } from '../utils/answerFor'
+import { keepsAsHistory } from '../utils/askRules'
 import { streamAsk, type AskDone, type AskPair, type AskSource } from '../utils/askStream'
 
 /** Only the latest exchanges stay on screen. */
@@ -98,7 +99,9 @@ export function useAskKaran(say: (text: string | null) => void) {
 
       if (result.kind === 'done') {
         const final: Exchange = { ...ex, status: 'done', done: result.done }
-        if (!result.done.fallback) history.current = [...history.current, { question, answer: final.text }].slice(-HISTORY)
+        if (keepsAsHistory(result.done)) {
+          history.current = [...history.current, { question, answer: final.text }].slice(-HISTORY)
+        }
         finish(final)
       } else if (result.kind === 'limited') {
         finish({ ...ex, status: 'limited', text: result.message, sources: [] })
