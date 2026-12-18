@@ -122,12 +122,9 @@ export const askKaran: AskKaranContent = {
 
   meta: {
     offline: '↳ offline answer · live assistant unavailable',
-    offlineFromPrefix: ' · from ',
     offlineSpoken: 'Offline answer: ',
     stopped: '↳ stopped',
     routedPrefix: 'routed via Triage → ',
     savedPrefix: 'saved ',
-    sourcesLabel: 'Sources',
-    newTabSuffix: ' (opens in a new tab)',
   },
 }

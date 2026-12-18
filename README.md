@@ -63,6 +63,8 @@ BM25 ranks the chunks, and Triage (`api.gettriage.dev`, model `auto`)
 writes the answer. The function is `netlify/functions/ask.ts`; the logic,
 prompt and limits live in `netlify/lib/ask/`.
 
+- Sources are sent in the `meta` event and logged, for debugging, but the
+  site does not show them to visitors.
 - Request: `{ "question": "...", "history"?: [{ "question", "answer" }] }`
   (question 1–500 characters; at most the last 2 pairs are used). Only the
   site, its deploy previews and localhost may call it (checked via `Origin`).
@@ -76,8 +78,7 @@ prompt and limits live in `netlify/lib/ask/`.
   without calling Triage.
 - The prompt tells the model to start every refusal with `[NOT_IN_NOTES]`.
   The server strips the marker (even when it arrives split across chunks) and
-  adds `declined: true` to `done`. The site then hides the sources and the
-  routing line, and leaves the exchange out of the follow-up history.
+  adds `declined: true` to `done`. The site then hides the routing line and leaves the exchange out of the follow-up history.
 
 ### Netlify setup
 
@@ -177,8 +178,9 @@ A warm Triage answers in under a second. A cold start shows a long `ms`, or
 
 1. Push `main`. In Netlify, check the deploy preview or draft deploy:
    - The build log shows "77 chunks" (or the current count).
-   - On the preview URL, Ask Karan streams an answer with source tags and a
-     routing line, and a poem request is declined with no sources.
+   - On the preview URL, Ask Karan streams an answer with a routing line (no
+     source tags: visitors never see sources), and a poem request is declined
+     with no routing line.
    - Under **Project configuration → Security → Rate limiting** (or the
      function's details), the `ask` rule (20 per 60 s) is listed.
    - After a question, `npx netlify blobs:list ask-limits` shows a `visitor/…` key

@@ -132,8 +132,9 @@ design-reference/
     longer; the scripted fallback is better). Cold starts are handled by
     the warm-up below.
   - [x] D front end: the terminal streams from `/api/ask`
-    (`src/utils/askStream.ts`, `src/hooks/useAskKaran.ts`), with source tags,
-    a routing line and Stop. Errors fall back to the offline answers in
+    (`src/utils/askStream.ts`, `src/hooks/useAskKaran.ts`), with a routing
+    line and Stop. Sources are not shown to visitors (since "fix: hide sources
+    from visitors"); the server still sends them in `meta` and logs them. Errors fall back to the offline answers in
     `askKaran.ts`; 429 shows the server's message. Demo/coming-soon labels
     removed; the banner's chunk count comes from `chunks.json` (only the count
     is bundled). `npm run dev` gets a dev-only `/api/ask` stand-in in
@@ -142,7 +143,7 @@ design-reference/
     - Refusals start with `[NOT_IN_NOTES]` (`DECLINE_MARKER` in
       `netlify/lib/ask/config.ts`). `DeclineFilter` (`decline.ts`) strips it
       even when it arrives split, and `done` gets `declined: true`. The front
-      end (`src/utils/askRules.ts`) hides sources and routing for declined or
+      end (`src/utils/askRules.ts`) hides the routing line for declined or
       fallback answers and leaves them out of history.
     - `ASK_DISABLED=true` is the kill switch (offline answers, no counting).
       `ASK_DEV_VISITOR_LIMIT` works only when `NETLIFY_DEV=true`. The daily

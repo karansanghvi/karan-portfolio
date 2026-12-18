@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { askKaran } from '../data/askKaran'
 import { answerFor } from '../utils/answerFor'
 import { keepsAsHistory } from '../utils/askRules'
-import { streamAsk, type AskDone, type AskPair, type AskSource } from '../utils/askStream'
+import { streamAsk, type AskDone, type AskPair } from '../utils/askStream'
 
 /** Only the latest exchanges stay on screen. */
 const KEEP = 2
@@ -16,10 +16,7 @@ export interface Exchange {
   question: string
   status: ExchangeStatus
   text: string
-  sources: AskSource[]
   done?: AskDone
-  /** Source of an offline answer, or null for the offline no-match answer. */
-  offlineSource?: string | null
 }
 
 const { meta, thinkingBubble, terminal } = askKaran
@@ -69,7 +66,7 @@ export function useAskKaran(say: (text: string | null) => void) {
       stoppedByUser.current = false
 
       const id = nextId.current++
-      let ex: Exchange = { id, question, status: 'waiting', text: '', sources: [] }
+      let ex: Exchange = { id, question, status: 'waiting', text: '' }
       setExchanges((list) => [...list, ex].slice(-KEEP))
       setBusy(true)
       setAnnouncement('')
@@ -79,10 +76,8 @@ export function useAskKaran(say: (text: string | null) => void) {
         question,
         history: history.current,
         signal: ac.signal,
-        onMeta: (sources) => {
-          ex = { ...ex, sources }
-          update(id, () => ex)
-        },
+        // Sources arrive in the meta event but are not shown to visitors.
+        onMeta: () => {},
         onDelta: (text) => {
           if (ex.status === 'waiting') say(null)
           ex = { ...ex, status: 'streaming', text: ex.text + text }
@@ -104,11 +99,11 @@ export function useAskKaran(say: (text: string | null) => void) {
         }
         finish(final)
       } else if (result.kind === 'limited') {
-        finish({ ...ex, status: 'limited', text: result.message, sources: [] })
+        finish({ ...ex, status: 'limited', text: result.message })
       } else {
         // Error, timeout or no backend: a partial live answer is replaced, never left half-finished.
         const offline = answerFor(question)
-        finish({ ...ex, status: 'offline', text: offline.text, sources: [], offlineSource: offline.source })
+        finish({ ...ex, status: 'offline', text: offline.text })
       }
     },
     [finish, say, update],

@@ -1,7 +1,7 @@
 import type { AskDone } from './askStream.ts'
 
-/** Sources and the routing line only appear under a real answer, not a refusal or "not in my notes". */
-export function showsSourcesAndRouting(done: AskDone): boolean {
+/** The routing line only appears under a real answer, not a refusal or "not in my notes". */
+export function showsRouting(done: AskDone): boolean {
   return !done.declined && !done.fallback
 }
 

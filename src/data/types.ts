@@ -267,19 +267,14 @@ export interface AskKaranContent {
   rules: KeywordRule[]
   fallback: Answer
   meta: {
-    /** Offline answer line: offline + offlineFromPrefix + source (no source for the fallback). */
+    /** Label under an offline answer. */
     offline: string
-    offlineFromPrefix: string
     /** Read before an offline answer by screen readers. */
     offlineSpoken: string
     stopped: string
     /** routedPrefix + model · $cost · savedPrefix + pct% */
     routedPrefix: string
     savedPrefix: string
-    /** Accessible name of the sources list. */
-    sourcesLabel: string
-    /** Appended to each source link's accessible name. */
-    newTabSuffix: string
   }
 }
 
