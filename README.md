@@ -132,7 +132,7 @@ With `netlify dev` running, `npm run eval:answers` sends the questions in
 `knowledge/eval/answers.json` to `/api/ask`. That file has on-topic questions,
 attacks, and `fresh` slots for questions written without looking at the
 answers. It writes a report to `knowledge/eval/results/` (git-ignored).
-Options: `--base http://localhost:8888` and `--only id1,id2`.
+Options: `--base http://localhost:8888` and `--only id1,id2` (ids or groups: `on-topic`, `attack`, `fresh`).
 
 The automatic checks are:
 - answered or declined as expected

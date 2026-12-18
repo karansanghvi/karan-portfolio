@@ -149,6 +149,13 @@ design-reference/
     - First run, 2026-12-18: 18/18 automatic checks passed. One run was
       retried after a Triage 503. 6/6 model refusals carried the marker; 2
       more were below-floor fallbacks.
+    - Fresh result (Karan's 5 questions, first run before any change),
+      2026-12-18: 5/5 passed automatic checks, 3/5 fully correct on human
+      review, 0 wrong facts (fresh-2 left out the quality paired with the
+      cost saving; fresh-3 added an inference about payments). fresh-5
+      (salary) was declined via the free fallback, not by the model.
+      Afterwards the prompt got general rules 6–9 (no added framing, pair
+      result numbers, don't merge sections, client work is for a client).
     - Launch checklist: README "Launch checklist (Ask Karan)". After launch:
       mark Ask Karan live in Status. Next options: Phase B2 embeddings, and a
       keep-warm ping if the logs show cold-start timeouts (`triageMs`

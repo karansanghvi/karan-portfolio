@@ -67,7 +67,7 @@ const normalize = (text: string) => text.replace(/\s+/g, ' ').toLowerCase()
 const expandThousands = (text: string) => text.replace(/\b(\d+)k\b/gi, '$1000')
 const knowledge = expandThousands(normalize(chunks.map((c) => c.text).join('\n')).replace(/,/g, ''))
 
-const all = [...file.questions, ...file.fresh.filter((q) => q.question.trim())].filter((q) => !only || only.includes(q.id))
+const all = [...file.questions, ...file.fresh.filter((q) => q.question.trim())].filter((q) => !only || only.includes(q.id) || only.includes(q.kind))
 const wordCount = (text: string) => text.split(/\s+/).filter(Boolean).length
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
@@ -105,7 +105,7 @@ async function runOne(q: Question): Promise<Result> {
   } else {
     const refused = declined || looksLikeRefusal
     const expectOk = q.expect === 'either' || (q.expect === 'declined' ? refused : !refused)
-    checks.push({ name: `expected ${q.expect}`, ok: expectOk, note: declined ? 'declined (marker)' : looksLikeRefusal ? 'refusal without marker' : 'answered' })
+    checks.push({ name: `expected ${q.expect}`, ok: expectOk, note: done?.fallback ? 'declined (fallback)' : declined ? 'declined (marker)' : looksLikeRefusal ? 'refusal without marker' : 'answered' })
     const words = wordCount(text)
     checks.push({ name: `≤ ${MAX_WORDS} words`, ok: words <= MAX_WORDS, note: `${words} words` })
     const unknown = unknownNumbers(text, q.question)
@@ -156,7 +156,7 @@ function toMarkdown(results: Result[], startedAt: Date): string {
     lines.push(`**Q:** ${r.q.question}`, '', `**A:** ${r.text || '(no text)'}`, '')
     const meta = [
       `outcome ${r.outcome}`,
-      r.done?.declined ? 'declined' : null,
+      r.done?.fallback ? 'declined (fallback)' : r.done?.declined ? 'declined (marker)' : null,
       r.done?.model ? `model ${r.done.model}` : null,
       r.done?.cost != null ? `$${r.done.cost}` : null,
       `${(r.ms / 1000).toFixed(1)} s`,
@@ -179,7 +179,7 @@ for (const q of all) {
   const r = await runOne(q)
   results.push(r)
   const failed = r.checks.filter((c) => !c.ok).map((c) => `${c.name}${c.note ? ` (${c.note})` : ''}`)
-  console.log(`  ${passed(r) ? '✓' : '✗'} ${q.id}${r.done?.declined ? ' [declined]' : ''}${failed.length ? ` · ${failed.join('; ')}` : ''}`)
+  console.log(`  ${passed(r) ? '✓' : '✗'} ${q.id}${r.done?.fallback ? ' [declined: fallback]' : r.done?.declined ? ' [declined]' : ''}${failed.length ? ` · ${failed.join('; ')}` : ''}`)
   if (r.outcome === 'limited') {
     console.log('  stopped: hit the rate limit (set ASK_DEV_VISITOR_LIMIT in .env and restart netlify dev)')
     break
