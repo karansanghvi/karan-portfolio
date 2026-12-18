@@ -198,7 +198,8 @@ design-reference/
       end (`src/utils/askRules.ts`) hides the routing line for declined or
       fallback answers and leaves them out of history.
     - `ASK_DISABLED=true` is the kill switch (offline answers, no counting).
-      `ASK_DEV_VISITOR_LIMIT` works only when `NETLIFY_DEV=true`. The daily
+      `ASK_DEV_VISITOR_LIMIT` (hourly) and `ASK_DEV_DAILY_LIMIT` (daily) work
+      only when `NETLIFY_DEV=true`; production stays 10/hour, 200/day. The daily
       429 sends `Retry-After` until UTC midnight.
     - `npm run eval:answers` (needs a running netlify dev) runs
       `knowledge/eval/answers.json` and writes reports to

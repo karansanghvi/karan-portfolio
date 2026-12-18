@@ -20,7 +20,8 @@
  *     decline to knowledge/eval/declines.json for the retrieval gate)
  *
  * 23 questions exceed the 10-per-hour limit: set ASK_DEV_VISITOR_LIMIT=50 in
- * .env (honoured only under netlify dev) and restart netlify dev.
+ * .env (honoured only under netlify dev) and restart netlify dev. Repeated runs
+ * can also reach the 200-per-day cap: set ASK_DEV_DAILY_LIMIT=1000 the same way.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
@@ -207,7 +208,7 @@ for (const q of all) {
   const failed = r.checks.filter((c) => !c.ok).map((c) => `${c.name}${c.note ? ` (${c.note})` : ''}`)
   console.log(`  ${passed(r) ? '✓' : '✗'} ${q.id}${r.done?.fallback ? ' [declined: fallback]' : r.done?.declined ? ' [declined]' : ''}${failed.length ? ` · ${failed.join('; ')}` : ''}`)
   if (r.outcome === 'limited') {
-    console.log('  stopped: hit the rate limit (set ASK_DEV_VISITOR_LIMIT in .env and restart netlify dev)')
+    console.log('  stopped: hit the rate limit (set ASK_DEV_VISITOR_LIMIT and ASK_DEV_DAILY_LIMIT in .env and restart netlify dev)')
     break
   }
   await sleep(PAUSE_MS)

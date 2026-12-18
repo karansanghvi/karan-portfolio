@@ -137,9 +137,10 @@ Things to try:
 production counters. The function logs one JSON line per request in the
 `netlify dev` terminal.
 
-To test without running into the hourly limit, add `ASK_DEV_VISITOR_LIMIT=50`
-to `.env`. It only applies under `netlify dev` (`NETLIFY_DEV=true`). In
-production the limit is always 10.
+To test without running into the limits, add `ASK_DEV_VISITOR_LIMIT=50`
+(hourly) and `ASK_DEV_DAILY_LIMIT=1000` (daily) to `.env`. They only apply
+under `netlify dev` (`NETLIFY_DEV=true`). In production the limits are always
+10 per hour per visitor and 200 per day overall.
 
 ### Answer eval
 

@@ -10,7 +10,7 @@ import { describe, test } from 'node:test'
 import { createRetriever } from '../rag/retriever.ts'
 import type { ChunkFile } from '../rag/types.ts'
 import { CONTACT_EMAIL, DAILY_LIMIT, VISITOR_LIMIT_PER_HOUR } from './config.ts'
-import { createAskHandler, isAllowedOrigin, maskQuestion, parseBody, visitorLimit, type AskDeps } from './handler.ts'
+import { createAskHandler, dailyLimit, isAllowedOrigin, maskQuestion, parseBody, visitorLimit, type AskDeps } from './handler.ts'
 import { MemoryLimiter } from './limits.ts'
 import { buildMessages } from './prompt.ts'
 
@@ -218,6 +218,14 @@ describe('/api/ask', () => {
     assert.equal(visitorLimit({ ASK_DEV_VISITOR_LIMIT: '50', NETLIFY_DEV: 'true' }), 50)
     assert.equal(visitorLimit({ ASK_DEV_VISITOR_LIMIT: 'lots', NETLIFY_DEV: 'true' }), VISITOR_LIMIT_PER_HOUR)
     assert.equal(visitorLimit({ NETLIFY_DEV: 'true' }), VISITOR_LIMIT_PER_HOUR)
+  })
+
+  test('ASK_DEV_DAILY_LIMIT applies only under netlify dev', () => {
+    assert.equal(dailyLimit({ ASK_DEV_DAILY_LIMIT: '1000' }), DAILY_LIMIT)
+    assert.equal(dailyLimit({ ASK_DEV_DAILY_LIMIT: '1000', NETLIFY_DEV: 'false' }), DAILY_LIMIT)
+    assert.equal(dailyLimit({ ASK_DEV_DAILY_LIMIT: '1000', NETLIFY_DEV: 'true' }), 1000)
+    assert.equal(dailyLimit({ ASK_DEV_DAILY_LIMIT: '-5', NETLIFY_DEV: 'true' }), DAILY_LIMIT)
+    assert.equal(dailyLimit({ NETLIFY_DEV: 'true' }), DAILY_LIMIT)
   })
 
   test('the dev limit lets more than 10 questions through under netlify dev', async () => {

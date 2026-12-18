@@ -35,16 +35,28 @@ export type AskEnv = {
   ASK_LOG_QUESTIONS?: string
   /** Kill switch: "true" makes every question fall back to the offline answers, without calling Triage. */
   ASK_DISABLED?: string
-  /** Set by `netlify dev` only; the dev limit below is ignored anywhere else. */
+  /** Set by `netlify dev` only; the dev limits below are ignored anywhere else. */
   NETLIFY_DEV?: string
   /** Dev only (needs NETLIFY_DEV=true): a higher hourly limit for npm run eval:answers. */
   ASK_DEV_VISITOR_LIMIT?: string
+  /** Dev only (needs NETLIFY_DEV=true): a higher daily limit for npm run eval:answers. */
+  ASK_DEV_DAILY_LIMIT?: string
+}
+
+/** A dev override (a positive integer) under `netlify dev`; otherwise the production limit. */
+function devLimit(env: AskEnv, value: string | undefined, production: number): number {
+  const dev = Number(value)
+  return env.NETLIFY_DEV === 'true' && Number.isInteger(dev) && dev > 0 ? dev : production
 }
 
 /** The hourly limit: 10, unless running under `netlify dev` with ASK_DEV_VISITOR_LIMIT set. */
 export function visitorLimit(env: AskEnv): number {
-  const dev = Number(env.ASK_DEV_VISITOR_LIMIT)
-  return env.NETLIFY_DEV === 'true' && Number.isInteger(dev) && dev > 0 ? dev : VISITOR_LIMIT_PER_HOUR
+  return devLimit(env, env.ASK_DEV_VISITOR_LIMIT, VISITOR_LIMIT_PER_HOUR)
+}
+
+/** The daily limit: 200, unless running under `netlify dev` with ASK_DEV_DAILY_LIMIT set. */
+export function dailyLimit(env: AskEnv): number {
+  return devLimit(env, env.ASK_DEV_DAILY_LIMIT, DAILY_LIMIT)
 }
 
 /** Seconds until the next UTC midnight, when the daily limit resets. */
@@ -294,7 +306,7 @@ export function createAskHandler(deps: AskDeps) {
     }
 
     try {
-      allowed = await deps.limiter.take(`daily/${date.slice(0, 10)}`, DAILY_LIMIT)
+      allowed = await deps.limiter.take(`daily/${date.slice(0, 10)}`, dailyLimit(deps.env))
     } catch (error) {
       console.error(`ask function: limiter failed (${error instanceof Error ? error.name : 'unknown'})`)
       return stream(async (send) => {
