@@ -16,7 +16,7 @@
     { "id": "exp-hitachi", "question": "What did he build for Hitachi?", "expected": ["experience.log"] },
     { "id": "exp-freelance", "question": "Tell me about his freelance business", "expected": ["experience.log", "projects/assetadd.md"] },
     { "id": "skills-strongest", "question": "What are his strongest skills?", "expected": ["faq.md", "skills.json"] },
-    { "id": "skills-android", "question": "Does he know Kotlin and Android development?", "expected": ["skills.json", "experience.log"] },
+    { "id": "skills-android", "question": "Does he know Kotlin and Android development?", "expected": ["skills.json", "experience.log", "faq.md"] },
     { "id": "skills-ml", "question": "Does he have machine learning experience?", "expected": ["skills.json", "faq.md", "projects/triage.md", "projects/leetradar.md"] },
     { "id": "edu-where", "question": "Where did he study?", "expected": ["education.yml"] },
     { "id": "edu-gpa", "question": "What's his GPA?", "expected": ["education.yml"] },

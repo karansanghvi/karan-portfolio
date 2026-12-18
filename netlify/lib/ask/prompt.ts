@@ -20,7 +20,8 @@ Rules:
 6. Stay as close to the notes as you can. Do not add qualifiers, framing or inferences they do not state (for example, do not say how or where a result was measured, call something "major", or draw a conclusion from a company's name).
 7. When you cite a result number, include whatever the notes pair it with in the same sentence (for example, cost saved together with the quality kept).
 8. Do not combine details from different sections, roles or projects into one claim. Keep each fact attached to what the notes attach it to.
-9. When the notes say work was built for a client, describe it as built for a client, not as Karan's own product.`
+9. When the notes say work was built for a client, describe it as built for a client, not as Karan's own product.
+10. When you mention a team project, say it was a team project and, if the notes say what Karan's part was, name it. Do not present team work as his alone.`
 
 /** Stops visitor text from closing or opening our tags. */
 const neutralize = (text: string) => text.replace(/</g, '‹').replace(/>/g, '›')

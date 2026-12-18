@@ -272,8 +272,12 @@ export interface AskKaranContent {
     /** Read before an offline answer by screen readers. */
     offlineSpoken: string
     stopped: string
-    /** routedPrefix + model · $cost · savedPrefix + pct% */
+    /** routedPrefix + [triageLabel link] + routedArrow + model, then savedPrefix + pct% when routing saved money. No cost: on free tiers it is only an estimate. */
     routedPrefix: string
+    triageLabel: string
+    triageUrl: string
+    triageAriaLabel: string
+    routedArrow: string
     savedPrefix: string
   }
 }

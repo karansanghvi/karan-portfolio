@@ -1,20 +1,30 @@
 import { askKaran } from '../../data/askKaran'
 import type { AskDone } from '../../utils/askStream'
-import { formatCost } from '../../utils/formatCost'
+import { savedPercent } from '../../utils/askRules'
+
+const { routedPrefix, triageLabel, triageUrl, triageAriaLabel, routedArrow, savedPrefix } = askKaran.meta
 
 /**
- * "routed via Triage → groq-small · $0.000044 · saved 50%", with missing parts
- * left out. "saved" only appears when routing actually saved money (it rounds
- * to at least 1%). Nothing for the free fallback.
+ * "routed via Triage → groq-small · saved 50%", with "Triage" linking to
+ * gettriage.dev. No cost: on free tiers it is only an estimate (the server
+ * still logs it). "saved" only appears when routing actually saved money.
+ * Nothing for the free fallback.
  */
 function AskRouting({ done }: { done: AskDone }) {
   if (done.fallback || !done.model) return null
-  const { routedPrefix, savedPrefix } = askKaran.meta
-  const parts = [`${routedPrefix}${done.model}`]
-  if (done.cost !== null) parts.push(`$${formatCost(done.cost)}`)
-  const savedPct = done.saved && done.strongCost ? Math.round((100 * done.saved) / done.strongCost) : 0
-  if (savedPct > 0) parts.push(`${savedPrefix}${savedPct}%`)
-  return <div className="ask__meta">{parts.join(' · ')}</div>
+  const saved = savedPercent(done)
+  return (
+    // The link is interactive: on phones the parked character keeps clear of it.
+    <div className="ask__meta" data-mascot-avoid>
+      {routedPrefix}
+      <a className="ask__routing-link" href={triageUrl} target="_blank" rel="noopener noreferrer" aria-label={triageAriaLabel}>
+        {triageLabel}
+      </a>
+      {routedArrow}
+      {done.model}
+      {saved !== null && `${savedPrefix}${saved}%`}
+    </div>
+  )
 }
 
 export default AskRouting

@@ -108,6 +108,11 @@ design-reference/
     - After the knowledge-note pairing change (AssetADD title and heading now
       say "built for a client"; a side effect, not tuning), 2026-12-18:
       hit@1/3/5 100% (8/8). "real customers" now ranks AssetADD in the top 3.
+  - Tuning-set label fix, 2026-12-18: the role-fit FAQ sections (AI/ML,
+    full-stack/SDE, Android) made faq.md the top hit for `skills-android`
+    ("Does he know Kotlin and Android development?"), a correct answer, so
+    faq.md was added to its expected files. Before the fix tuning hit@1 read
+    88% (22/25); after it, 92% (23/25). Held-out unchanged (100%).
   - Former Phase B2 case: "Has he built anything that real customers actually
     use?" ranked AssetADD 4th (Moodify first), a vocabulary gap ("real
     customers" vs "client", "production", "users"). Since the knowledge fix

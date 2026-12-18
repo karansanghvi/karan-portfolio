@@ -9,3 +9,10 @@ export function showsRouting(done: AskDone): boolean {
 export function keepsAsHistory(done: AskDone): boolean {
   return !done.declined && !done.fallback
 }
+
+/** Percent saved by routing, rounded; null unless it rounds to at least 1%. */
+export function savedPercent(done: AskDone): number | null {
+  if (!done.saved || !done.strongCost) return null
+  const pct = Math.round((100 * done.saved) / done.strongCost)
+  return pct > 0 ? pct : null
+}

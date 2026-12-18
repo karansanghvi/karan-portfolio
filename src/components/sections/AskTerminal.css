@@ -99,6 +99,17 @@
   color: var(--color-comment);
 }
 
+.ask__routing-link {
+  color: var(--color-teal);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 2px;
+}
+
+.ask__routing-link:hover {
+  text-decoration-color: currentColor;
+}
+
 .ask__presets {
   display: flex;
   flex-wrap: wrap;

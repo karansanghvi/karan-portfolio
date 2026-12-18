@@ -124,7 +124,11 @@ export const askKaran: AskKaranContent = {
     offline: '↳ offline answer · live assistant unavailable',
     offlineSpoken: 'Offline answer: ',
     stopped: '↳ stopped',
-    routedPrefix: 'routed via Triage → ',
-    savedPrefix: 'saved ',
+    routedPrefix: 'routed via ',
+    triageLabel: 'Triage',
+    triageUrl: 'https://gettriage.dev',
+    triageAriaLabel: "Triage, Karan's LLM router (opens in a new tab)",
+    routedArrow: ' → ',
+    savedPrefix: ' · saved ',
   },
 }

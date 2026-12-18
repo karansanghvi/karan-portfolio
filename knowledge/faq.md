@@ -44,6 +44,18 @@ My strongest languages are Python and Kotlin, and I also work in Java, JavaScrip
 
 My main LLM project is Triage (gettriage.dev), an OpenAI-compatible LLM router that sends each request to the cheapest model that can answer it well. Its router's classifier was trained on 762 labeled prompts. Triage kept 99.3% of the strongest model's quality at 12.4% lower cost. I also built LeetRadar, which uses the Gemini 2.5 API to explain why each pattern fits a LeetCode problem.
 
+## Why is Karan Sanghvi a fit for AI/ML roles?
+
+My clearest evidence is Triage, which I built solo: an LLM router whose classifier, a logistic regression model on MiniLM embeddings, sends each prompt to the cheapest capable model. Triage kept 99.3% of the strongest model's quality at 12.4% lower cost. LeetRadar, an ML project I built in a team of three, uses multi-label logistic regression to predict problem patterns (0.840 macro AUC-ROC), a Random Forest for difficulty, and all-MiniLM-L6-v2 embeddings for similar-problem search (a 59.6% top-10 hit rate, 37x better than random). Python is one of my strongest languages, and my ML stack includes scikit-learn, pandas, NumPy, Sentence-Transformers, ONNX, RAG and embeddings. Right now I'm going deeper into ML, AI and LLMs.
+
+## Why is Karan Sanghvi a fit for full-stack and SDE roles?
+
+I build software products end to end. Triage, which I built solo, is an OpenAI-compatible FastAPI service with SSE streaming, retries and circuit breakers, plus a React and TypeScript dashboard; it is deployed with Docker and CI/CD on GitHub Actions and has 2,500+ tests (pytest). Through NextGen Solutions, my own small freelance business, I shipped 10+ web and Android apps for startups serving 5K+ users, including AssetADD, a production B2B SaaS I built for a client with React, Node.js, Express and Firebase. As a Graduate Teaching Assistant at Northeastern, I taught full-stack MERN development and REST API design in CS 5610 Web Development.
+
+## Why is Karan Sanghvi a fit for Android roles?
+
+Kotlin is one of my strongest languages. As a Software Engineer Intern at nStore Retech, I developed an Android Mobile Device Management system in Kotlin and WebSockets that enables real-time remote admin control of 100+ ATMs for Hitachi Payment Services, cutting manual intervention by 60%. There I also engineered a modular Kotlin SDK, which saved 2 weeks per feature integration, and 100+ Android screens in Kotlin/XML. At NextGen Solutions I built cross-platform React Native apps, and as a TA I taught Android development with Kotlin and Jetpack components in CS 4520 Mobile App Development.
+
 ## Where has Karan Sanghvi worked?
 
 I was a Graduate Teaching Assistant at Northeastern (CS 5610 Web Development and CS 4520 Mobile App Development). Before that I interned at nStore Retech, building a Kotlin and WebSockets device-management system that remotely controls 100+ ATMs for Hitachi Payment Services, ran NextGen Solutions, my own small freelance business, shipping 10+ web and Android apps for clients, and worked as a ReactJS developer at Exampil Solutions.
