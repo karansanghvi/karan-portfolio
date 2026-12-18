@@ -1,21 +1,21 @@
 import { askKaran } from '../data/askKaran'
 
-export interface ScriptedAnswer {
+export interface OfflineAnswer {
   text: string
-  /** Line under the answer; always ends with "demo response". */
-  meta: string
+  /** Knowledge-base source label, or null for the no-match fallback. */
+  source: string | null
 }
 
 /**
- * Scripted Ask Karan matching: lowercase the question, walk the rules in
- * order, first rule with any keyword as a substring wins; otherwise the
- * fallback. A real RAG backend replaces this after launch.
+ * Offline Ask Karan answer, used when /api/ask is unreachable: lowercase the
+ * question, walk the rules in order, first rule with any keyword as a
+ * substring wins; otherwise the fallback.
  */
-export function answerFor(question: string): ScriptedAnswer {
+export function answerFor(question: string): OfflineAnswer {
   const q = question.toLowerCase()
-  const { rules, answers, fallback, meta } = askKaran
+  const { rules, answers, fallback } = askKaran
   const rule = rules.find((r) => r.keywords.some((k) => q.includes(k)))
-  if (!rule) return { text: fallback.text, meta: meta.fallback }
+  if (!rule) return { text: fallback.text, source: null }
   const answer = answers[rule.answer]
-  return { text: answer.text, meta: `${meta.retrievedPrefix}${answer.source}${meta.retrievedSuffix}` }
+  return { text: answer.text, source: answer.source }
 }

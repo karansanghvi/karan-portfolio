@@ -231,7 +231,7 @@ export type AnswerKey =
 
 export interface Answer {
   text: string
-  /** Where the answer was "retrieved" from, e.g. 'skills.json'. */
+  /** Knowledge-base source label the offline answer comes from, e.g. 'skills.json'. */
   source: string
 }
 
@@ -244,13 +244,7 @@ export interface KeywordRule {
 export interface AskKaranContent {
   terminal: {
     title: string
-    /** "Live AI answers · coming soon" pill in the terminal header. */
-    badge: {
-      label: string
-      status: string
-      /** Read by screen readers in place of the visible pill. */
-      srText: string
-    }
+    /** Includes the real chunk count from the generated knowledge index. */
     banner: string
     emptyHint: string
     userPrompt: string
@@ -259,17 +253,33 @@ export interface AskKaranContent {
     placeholder: string
     inputAriaLabel: string
     sendLabel: string
+    /** The send button becomes this while an answer streams. */
+    stopLabel: string
+    stopAriaLabel: string
+    /** Small print under the input. */
+    logNote: string
   }
-  /** Speech-bubble text while an answer is typing. */
+  /** Speech-bubble text until the first words of an answer arrive. */
   thinkingBubble: string
   presets: string[]
+  /** Offline answers: used when the live assistant is unreachable. */
   answers: Record<AnswerKey, Answer>
   rules: KeywordRule[]
   fallback: Answer
   meta: {
-    retrievedPrefix: string
-    retrievedSuffix: string
-    fallback: string
+    /** Offline answer line: offline + offlineFromPrefix + source (no source for the fallback). */
+    offline: string
+    offlineFromPrefix: string
+    /** Read before an offline answer by screen readers. */
+    offlineSpoken: string
+    stopped: string
+    /** routedPrefix + model · $cost · savedPrefix + pct% */
+    routedPrefix: string
+    savedPrefix: string
+    /** Accessible name of the sources list. */
+    sourcesLabel: string
+    /** Appended to each source link's accessible name. */
+    newTabSuffix: string
   }
 }
 

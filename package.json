@@ -4,11 +4,11 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "npm run knowledge && vite",
     "knowledge": "node scripts/build-knowledge.ts",
     "build": "npm run knowledge && tsc -b && vite build",
     "lint": "eslint .",
-    "test": "npm run knowledge && node --test \"netlify/**/*.test.ts\"",
+    "test": "npm run knowledge && node --test \"netlify/**/*.test.ts\" \"src/**/*.test.ts\"",
     "preview": "vite preview",
     "eval:retrieval": "npm run knowledge && node scripts/eval-retrieval.ts"
   },

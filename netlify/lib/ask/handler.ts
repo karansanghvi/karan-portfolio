@@ -247,7 +247,7 @@ export function createAskHandler(deps: AskDeps) {
       return stream(async (send) => {
         send({ event: 'meta', data: { requestId, sources: [] } })
         send({ event: 'delta', data: { text: MESSAGES.notInNotes } })
-        send({ event: 'done', data: { model: null, tier: null, cost: 0, saved: null, fallback: true } })
+        send({ event: 'done', data: { model: null, tier: null, cost: 0, strongCost: null, saved: null, fallback: true } })
         return 'fallback'
       })
     }
@@ -281,6 +281,7 @@ export function createAskHandler(deps: AskDeps) {
       let model: string | null = null
       let tier: string | null = null
       let cost: number | null = null
+      let strongCost: number | null = null
       let saved: number | null = null
 
       try {
@@ -301,11 +302,12 @@ export function createAskHandler(deps: AskDeps) {
             send({ event: 'delta', data: { text: e.text } })
           } else {
             cost = e.cost
+            strongCost = e.strongCost
             saved = e.saved
           }
         }
         Object.assign(entry, { model, tier, cost, saved })
-        send({ event: 'done', data: { model, tier, cost, saved } })
+        send({ event: 'done', data: { model, tier, cost, strongCost, saved } })
         return 'answered'
       } catch (error) {
         Object.assign(entry, { model, tier })

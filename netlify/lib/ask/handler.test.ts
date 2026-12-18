@@ -126,7 +126,7 @@ describe('/api/ask', () => {
     assert.equal(new Set(sources.map((s) => s.label)).size, sources.length, 'sources are deduplicated')
 
     assert.equal(events.filter((e) => e.event === 'delta').map((e) => e.data.text).join(''), "Triage is Karan's LLM router.")
-    assert.deepEqual(events[3].data, { model: 'small-model', tier: 'cheap', cost: 0.0001, saved: 0.0011 })
+    assert.deepEqual(events[3].data, { model: 'small-model', tier: 'cheap', cost: 0.0001, strongCost: 0.0012, saved: 0.0011 })
 
     // The request to Triage: model auto, streaming, the key only in the header.
     const call = (deps.fetch as FetchStub).calls[0]
@@ -164,7 +164,7 @@ describe('/api/ask', () => {
     const events = parseEvents(await (await handle(ask({ question: ON_TOPIC }), ctx)).text())
     assert.deepEqual(events.map((e) => e.event), ['meta', 'delta', 'delta', 'done'])
     assert.equal(events.filter((e) => e.event === 'delta').map((e) => e.data.text).join(''), '1 and 2')
-    assert.deepEqual(events[3].data, { model: 'groq-small', tier: null, cost: null, saved: null })
+    assert.deepEqual(events[3].data, { model: 'groq-small', tier: null, cost: null, strongCost: null, saved: null })
   })
 
   test('a Triage error becomes an error event without leaking details', async () => {

@@ -1,78 +1,33 @@
-import { useReducedMotion } from 'framer-motion'
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 import { askKaran } from '../../data/askKaran'
-import { answerFor } from '../../utils/answerFor'
+import { useAskKaran } from '../../hooks/useAskKaran'
 import { useMascotBubble } from '../mascot/mascotBubble'
+import AskAnswer from './AskAnswer'
 import { ASK_INPUT_ID } from './askIds'
-import ComingSoonBadge from './ComingSoonBadge'
-import TypedAnswer from './TypedAnswer'
 import './AskTerminal.css'
 
-const { terminal, presets, thinkingBubble } = askKaran
-
-/** Only the latest exchanges stay on screen. */
-const KEEP = 2
-
-interface Exchange {
-  id: number
-  question: string
-  answer: string
-  meta: string
-}
-
-/** Live-region text for a finished answer. A trailing space alternates so the same answer twice still counts as a change. */
-function spoken(ex: Exchange): string {
-  return `${terminal.botPrompt}${ex.answer}${ex.id % 2 ? '\u00a0' : ''}`
-}
+const { terminal, presets } = askKaran
 
 /**
- * The Ask Karan terminal: scripted answers (no backend yet) that type out,
- * preset chips and a free-text input. While an answer types, mini-Karan says
- * "Let me think…".
+ * The Ask Karan terminal: live answers from /api/ask, streamed as they
+ * arrive, with offline answers when the assistant is unreachable. Preset
+ * chips use the same path. While waiting for the first words, mini-Karan
+ * says "Let me think…".
  */
 function AskTerminal() {
-  const [exchanges, setExchanges] = useState<Exchange[]>([])
-  const [typingId, setTypingId] = useState<number | null>(null)
-  const [draft, setDraft] = useState('')
-  // Full answer for screen readers, set once when it finishes.
-  const [announcement, setAnnouncement] = useState('')
-  const nextId = useRef(0)
-  const reduced = useReducedMotion()
   const { say } = useMascotBubble()
+  const { exchanges, busy, announcement, ask, stop } = useAskKaran(say)
+  const [draft, setDraft] = useState('')
 
-  // Leaving the page mid-answer must not leave the bubble stuck.
-  useEffect(() => () => say(null), [say])
-
-  const ask = (raw: string) => {
-    const question = raw.trim()
-    if (!question) return
-    const { text, meta } = answerFor(question)
-    const ex: Exchange = { id: nextId.current++, question, answer: text, meta }
-    setExchanges((list) => [...list, ex].slice(-KEEP))
+  const send = (question: string) => {
+    if (busy || !question.trim()) return
     setDraft('')
-    if (reduced) {
-      setTypingId(null)
-      say(null)
-      setAnnouncement(spoken(ex))
-    } else {
-      setTypingId(ex.id)
-      setAnnouncement('')
-      say(thinkingBubble)
-    }
+    void ask(question)
   }
-
-  const finish = useCallback(
-    (ex: Exchange) => {
-      setTypingId(null)
-      say(null)
-      setAnnouncement(spoken(ex))
-    },
-    [say],
-  )
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
-    ask(draft)
+    send(draft)
   }
 
   return (
@@ -82,29 +37,20 @@ function AskTerminal() {
         <span className="ask__light ask__light--amber" aria-hidden="true" />
         <span className="ask__light ask__light--green" aria-hidden="true" />
         <span className="ask__title">{terminal.title}</span>
-        <ComingSoonBadge />
       </div>
 
       <div className="ask__log">
         <div className="ask__banner">{terminal.banner}</div>
         {exchanges.length === 0 && <div className="ask__hint">{terminal.emptyHint}</div>}
-        {exchanges.map((ex) => {
-          const typing = ex.id === typingId
-          return (
-            <div key={ex.id}>
-              <div className="ask__question">
-                <span className="ask__you">{terminal.userPrompt}</span>
-                {ex.question}
-              </div>
-              {/* Hidden from screen readers while it types; the live region reads it once at the end. */}
-              <div className="ask__answer" aria-hidden={typing || undefined}>
-                <span className="ask__bot">{terminal.botPrompt}</span>
-                {typing ? <TypedAnswer text={ex.answer} onDone={() => finish(ex)} /> : ex.answer}
-              </div>
-              {!typing && <div className="ask__meta">{ex.meta}</div>}
+        {exchanges.map((ex) => (
+          <div key={ex.id}>
+            <div className="ask__question">
+              <span className="ask__you">{terminal.userPrompt}</span>
+              {ex.question}
             </div>
-          )
-        })}
+            <AskAnswer ex={ex} />
+          </div>
+        ))}
       </div>
       <div className="visually-hidden" aria-live="polite">
         {announcement}
@@ -112,7 +58,7 @@ function AskTerminal() {
 
       <div className="ask__presets" data-mascot-avoid>
         {presets.map((q) => (
-          <button key={q} type="button" className="ask__chip" onClick={() => ask(q)}>
+          <button key={q} type="button" className="ask__chip" aria-disabled={busy || undefined} onClick={() => send(q)}>
             {q}
           </button>
         ))}
@@ -122,6 +68,7 @@ function AskTerminal() {
         <label htmlFor={ASK_INPUT_ID} className="ask__prompt" aria-hidden="true">
           {terminal.inputPrompt}
         </label>
+        {/* readOnly + aria-disabled rather than disabled while streaming, so keyboard focus stays put. */}
         <input
           id={ASK_INPUT_ID}
           className="ask__input"
@@ -130,12 +77,22 @@ function AskTerminal() {
           onChange={(e) => setDraft(e.target.value)}
           placeholder={terminal.placeholder}
           aria-label={terminal.inputAriaLabel}
+          aria-disabled={busy || undefined}
+          readOnly={busy}
+          maxLength={500}
           autoComplete="off"
         />
-        <button type="submit" className="btn btn--primary ask__send">
-          {terminal.sendLabel}
-        </button>
+        {busy ? (
+          <button type="button" className="btn btn--secondary ask__send" onClick={stop} aria-label={terminal.stopAriaLabel}>
+            {terminal.stopLabel}
+          </button>
+        ) : (
+          <button type="submit" className="btn btn--primary ask__send">
+            {terminal.sendLabel}
+          </button>
+        )}
       </form>
+      <p className="ask__note">{terminal.logNote}</p>
     </div>
   )
 }

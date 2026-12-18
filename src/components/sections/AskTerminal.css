@@ -159,3 +159,53 @@
   border: 0;
   cursor: pointer;
 }
+
+/* Stop button while an answer streams: same size as send, bordered like a secondary button. */
+.ask__send.btn--secondary {
+  border: 1px solid var(--color-border-strong);
+}
+
+/* Input and chips stay focusable while an answer streams, but look inactive. */
+.ask__input[aria-disabled='true'],
+.ask__chip[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ask__chip[aria-disabled='true']:hover {
+  background: var(--color-surface);
+  color: var(--color-body);
+}
+
+.ask__sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ask__source {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  color: var(--color-teal);
+  text-decoration: none;
+}
+
+a.ask__source:hover {
+  background: var(--color-surface-2);
+  color: var(--color-teal);
+}
+
+.ask__note {
+  margin: -8px 22px 14px;
+  font: 12px var(--font-mono);
+  color: var(--color-dim-text);
+}

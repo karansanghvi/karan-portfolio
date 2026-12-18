@@ -10,7 +10,7 @@ import type { ChatMessage } from './prompt.ts'
 export type TriageEvent =
   | { type: 'route'; model: string | null; tier: string | null }
   | { type: 'text'; text: string }
-  | { type: 'usage'; cost: number | null; saved: number | null }
+  | { type: 'usage'; cost: number | null; strongCost: number | null; saved: number | null }
 
 /** Our own messages only (status codes), never Triage's response text. */
 export class TriageError extends Error {}
@@ -18,7 +18,7 @@ export class TriageError extends Error {}
 type TriageChunk = {
   model?: string
   choices?: { delta?: { content?: string | null } }[]
-  triage?: { model?: string; tier?: string; cost?: number; saved?: number }
+  triage?: { model?: string; tier?: string; cost?: number; strong_cost?: number; saved?: number }
   error?: unknown
 }
 
@@ -85,7 +85,7 @@ export async function* streamTriage(options: {
         const text = chunk.choices?.[0]?.delta?.content
         if (text) yield { type: 'text', text }
         if (t && (t.cost !== undefined || t.saved !== undefined)) {
-          yield { type: 'usage', cost: num(t.cost), saved: num(t.saved) }
+          yield { type: 'usage', cost: num(t.cost), strongCost: num(t.strong_cost), saved: num(t.saved) }
         }
       }
     }

@@ -4,7 +4,10 @@ export type Source = { label: string; url?: string }
 export type AskEvent =
   | { event: 'meta'; data: { requestId: string; sources: Source[] } }
   | { event: 'delta'; data: { text: string } }
-  | { event: 'done'; data: { model: string | null; tier: string | null; cost: number | null; saved: number | null; fallback?: true } }
+  | {
+      event: 'done'
+      data: { model: string | null; tier: string | null; cost: number | null; strongCost: number | null; saved: number | null; fallback?: true }
+    }
   | { event: 'error'; data: { code: 'unavailable' | 'timeout' } }
 
 const encoder = new TextEncoder()

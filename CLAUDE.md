@@ -126,6 +126,11 @@ design-reference/
     `firstTextMs`. First-text timeout stays 8 s (a cold start takes far
     longer; the scripted fallback is better). Decide on a keep-warm ping
     from real log data.
-  - [ ] D front end. Note: the demo banner's "42 chunks" must show the real
-    chunk count from `chunks.json`.
+  - [x] D front end: the terminal streams from `/api/ask`
+    (`src/utils/askStream.ts`, `src/hooks/useAskKaran.ts`), with source tags,
+    a routing line and Stop. Errors fall back to the offline answers in
+    `askKaran.ts`; 429 shows the server's message. Demo/coming-soon labels
+    removed; the banner's chunk count comes from `chunks.json` (only the count
+    is bundled). `npm run dev` gets a dev-only `/api/ask` stand-in in
+    `vite.config.ts` that sends the "unavailable" error event.
   - [ ] E hardening and launch

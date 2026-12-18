@@ -31,9 +31,31 @@ function preloadFonts(): Plugin {
   }
 }
 
+/**
+ * `npm run dev` has no Netlify Functions, so /api/ask would 404 (and Chrome
+ * logs every failed fetch). This dev-only stand-in answers with the same
+ * "error" event the real function sends when it is unavailable, so the
+ * terminal quietly shows its offline answers. Under `netlify dev` the real
+ * function answers first and this never runs; it is not in production builds.
+ */
+function askDevFallback(): Plugin {
+  return {
+    name: 'ask-dev-fallback',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use('/api/ask', (req, res, next) => {
+        if (req.method !== 'POST') return next()
+        req.resume()
+        res.writeHead(200, { 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-store' })
+        res.end('event: error\ndata: {"code":"unavailable"}\n\n')
+      })
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), preloadFonts()],
+  plugins: [react(), preloadFonts(), askDevFallback()],
   build: {
     rolldownOptions: {
       output: {

@@ -1,20 +1,18 @@
+import { count as chunkCount } from '../../netlify/lib/rag/chunks.json'
 import { githubProfileLabel } from './github'
 import type { AskKaranContent } from './types'
 
 /**
- * Scripted Ask Karan demo. Matching: lowercase the question, walk `rules`
- * in order, first rule with any keyword as a substring wins; otherwise
- * `fallback`. A real RAG backend replaces this later.
+ * Ask Karan. Live answers come from /api/ask (RAG over knowledge/, routed
+ * through Triage). The answers and rules below are the offline fallback,
+ * used when the live assistant is unreachable: lowercase the question, walk
+ * `rules` in order, first rule with any keyword as a substring wins;
+ * otherwise `fallback`.
  */
 export const askKaran: AskKaranContent = {
   terminal: {
     title: 'ask_karan.py — rag · triage',
-    badge: {
-      label: 'Live AI answers',
-      status: 'coming soon',
-      srText: 'Live AI answers coming soon; current answers are scripted',
-    },
-    banner: 'ask_karan v0.1 · index: resume.pdf, projects/, experience.log · 42 chunks',
+    banner: `ask_karan v1.0 · index: resume.pdf, projects/, experience.log · ${chunkCount} chunks`,
     emptyHint: '// pick a question below, or type your own',
     userPrompt: 'you › ',
     botPrompt: 'karan.ai › ',
@@ -22,6 +20,9 @@ export const askKaran: AskKaranContent = {
     placeholder: 'ask anything about Karan…',
     inputAriaLabel: 'Ask a question about Karan',
     sendLabel: 'ask ↵',
+    stopLabel: 'stop ■',
+    stopAriaLabel: 'Stop the answer',
+    logNote: 'Questions are logged anonymously to improve answers.',
   },
 
   thinkingBubble: 'Let me think…',
@@ -119,10 +120,14 @@ export const askKaran: AskKaranContent = {
     source: 'no match',
   },
 
-  /** Line under each answer: `${retrievedPrefix}${source}${retrievedSuffix}`. */
   meta: {
-    retrievedPrefix: '↳ retrieved from ',
-    retrievedSuffix: ' · routed via Triage · demo response',
-    fallback: '↳ no relevant chunks · demo response',
+    offline: '↳ offline answer · live assistant unavailable',
+    offlineFromPrefix: ' · from ',
+    offlineSpoken: 'Offline answer: ',
+    stopped: '↳ stopped',
+    routedPrefix: 'routed via Triage → ',
+    savedPrefix: 'saved ',
+    sourcesLabel: 'Sources',
+    newTabSuffix: ' (opens in a new tab)',
   },
 }
