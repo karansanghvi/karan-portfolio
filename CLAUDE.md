@@ -129,8 +129,8 @@ design-reference/
     20-per-60s flood guard. Logs `triageMs` (time until Triage sent headers;
     missing on a timeout = Triage never answered, e.g. a cold start) and
     `firstTextMs`. First-text timeout stays 8 s (a cold start takes far
-    longer; the scripted fallback is better). Decide on a keep-warm ping
-    from real log data.
+    longer; the scripted fallback is better). Cold starts are handled by
+    the warm-up below.
   - [x] D front end: the terminal streams from `/api/ask`
     (`src/utils/askStream.ts`, `src/hooks/useAskKaran.ts`), with source tags,
     a routing line and Stop. Errors fall back to the offline answers in
@@ -162,6 +162,13 @@ design-reference/
       Afterwards the prompt got general rules 6–9 (no added framing, pair
       result numbers, don't merge sections, client work is for a client).
     - Launch checklist: README "Launch checklist (Ask Karan)". After launch:
-      mark Ask Karan live in Status. Next options: Phase B2 embeddings, and a
-      keep-warm ping if the logs show cold-start timeouts (`triageMs`
-      missing).
+      mark Ask Karan live in Status. Next option: Phase B2 embeddings.
+    - Warm-up (Triage is on Render's free plan and sleeps when idle):
+      `/api/warm` (called once per page load from `src/utils/warmTriage.ts`,
+      skipped in Vite dev) and the scheduled `warm-schedule` function (every
+      10 min, Mon–Fri 08:00–20:00 Pacific, checked in code with Intl;
+      `WARM_SCHEDULE_ENABLED=false` turns it off) both GET
+      `api.gettriage.dev/healthz`: no key, no cost. Logic and tests in
+      `netlify/lib/warm/`. Log lines `{fn:"warm", trigger, status, ms}`;
+      `status:"timeout"` or a long `ms` means a cold start. The schedule uses
+      about 265 of Render's 750 shared free hours a month.

@@ -146,6 +146,33 @@ Whether the facts are right still needs a human read. One run costs about
 20 of the day's 200 Triage calls (local Blobs, so production counts are
 untouched) and a few hundredths of a cent.
 
+### Triage warm-up (`/api/warm` and `warm-schedule`)
+
+Triage runs on Render's free plan, which sleeps after about 15 idle minutes.
+A cold start takes much longer than the 8 s that `/api/ask` waits for the
+first text. Two functions wake it by calling `https://api.gettriage.dev/healthz`.
+They use no key, make no model call and cost nothing.
+
+- **`POST /api/warm`:** the site calls it once per page load, after `load`
+  and when the browser is idle. Nothing waits for it. It waits up to 8 s for
+  Triage and always answers 204, so failures stay out of the console. Only
+  the site's own origins may call it, behind the same flood guard as
+  `/api/ask`. It is skipped in Vite dev mode, so test it with curl:
+  `curl -i -X POST http://localhost:8888/api/warm -H 'Origin: http://localhost:8888'`.
+- **`warm-schedule`:** a scheduled function that pings every 10 minutes,
+  Monday–Friday 08:00–20:00 US Pacific. Netlify cron runs in UTC, so the
+  cron is wider and the code checks the exact window, daylight saving
+  included. Scheduled functions only run on the published production
+  deploy. To run it locally: `npx netlify functions:invoke warm-schedule`.
+  - It uses about 265 of Render's 750 free hours a month, which are shared
+    with your other free services.
+  - Set `WARM_SCHEDULE_ENABLED=false` (Functions scope) and redeploy to turn
+    it off.
+
+Each ping logs one line: `{"fn":"warm","trigger":"visit"|"schedule","status":200,"ms":423}`.
+A warm Triage answers in under a second. A cold start shows a long `ms`, or
+`"status":"timeout"` with no `ms`.
+
 ## Launch checklist (Ask Karan)
 
 1. Push `main`. In Netlify, check the deploy preview or draft deploy:
@@ -157,8 +184,12 @@ untouched) and a few hundredths of a cent.
    - After a question, `npx netlify blobs:list ask-limits` shows a `visitor/…` key
      and a `daily/…` key.
    - iPhone Safari: run the checklist from phase D.
+   - On the preview URL, the Network tab shows one `POST /api/warm` → 204
+     after load.
 2. Publish to production and repeat one question on
    https://karansanghvi.netlify.app. Check the function log line
    (**Logs → Functions → ask**) for `outcome`, `triageMs` and `model`.
+   Under **Functions**, `warm-schedule` shows its next run. During weekday
+   Pacific hours, its log shows a `warm` line every 10 minutes.
 3. If anything goes wrong, set `ASK_DISABLED=true` and redeploy. The site
    keeps working with the scripted answers.
