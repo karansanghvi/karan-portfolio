@@ -65,6 +65,28 @@ design-reference/
   best practices, SEO); `/api/github` returns real activity.
 - [ ] Next: real Ask Karan (see "After launch").
 
+### Where we are / what's next (2026-12-18, end of day)
+- Done and committed locally on main (not pushed or deployed): hybrid
+  retrieval + pinned summary (`f79118f`), retrieval regression gate
+  (`1fe0b56`), prompt rules 2/10/13 (`84db03e`), dev-only daily limit
+  override `ASK_DEV_DAILY_LIMIT` (`c16418f`). `npm test` and
+  `npm run build` pass; the gate is PASS with 15/15 off-topic declines
+  recorded under the current prompt.
+- This summary and the incomplete held-out rerun note below are committed
+  in "docs: status and next steps"; nothing else is pending.
+- Open issue: Triage's Groq provider was failing; Triage fell back to
+  gemini-flash-lite, which first sends text after 5-7.5 s, so most
+  questions hit the 8 s first-text timeout and visitors would get the
+  offline answer.
+- Next:
+  1. Decide on raising the first-text timeout (proposed 15 s) and a
+     "still thinking" indicator. Not started: no code exists for it yet.
+  2. Then rerun the held-out end-to-end eval once (8 s pause, local
+     server with `ASK_DEV_VISITOR_LIMIT` / `ASK_DEV_DAILY_LIMIT`),
+     fact-check, and count answers per model (Groq vs Gemini).
+  3. Push and deploy (Karan), then follow the README launch checklist
+     (hybrid log line, cold-start `loadMs`, model cached on 2nd deploy).
+
 ## Before launch (required) — phase 9.5 · done
 - Live GitHub activity in the Source control panel and status bar (Netlify
   Function at `/api/github` + GitHub API; `GITHUB_TOKEN` in Netlify env vars,
@@ -147,6 +169,14 @@ design-reference/
     or wrong facts (nStore internship called "a team project"; "strongest
     languages include JavaScript/TypeScript"). 21 of the 47 first got
     Triage 503s under a 0.4 s burst and were rerun with a 4 s pause.
+  - End-to-end held-out answers, after prompt fix (held-out seen once),
+    2026-12-18: incomplete. Triage's Groq provider was failing and Triage
+    fell back to gemini-flash-lite, whose first text took 5-7.5 s, so 29 of
+    47 hit the 8 s first-text timeout or a Triage error and got the offline
+    answer. Of the 18 that completed (17 gemini-flash-lite, 1 groq-large):
+    6/6 off-topic declined, 10/12 on-topic answered correctly, 2 wrongly
+    declined (iOS, years of experience), 0 invented facts. Not comparable
+    to the 31/38 first result.
   - Former Phase B2 case: "Has he built anything that real customers actually
     use?" ranked AssetADD 4th (Moodify first), a vocabulary gap ("real
     customers" vs "client", "production", "users"). Since the knowledge fix
