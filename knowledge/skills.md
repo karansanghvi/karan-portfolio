@@ -48,11 +48,11 @@ Karan Sanghvi's fundamentals include data structures and algorithms and object-o
 
 ## Where Karan Sanghvi used web, mobile and backend tools
 
-- React: front ends for Triage, AssetADD, CodeAtlas and Moodify; he taught MERN as a TA.
+- React: front ends for Triage, AssetADD, CodeAtlas and Moodify; he taught MERN as a TA (Jan 2026 – Jun 2026).
 - TypeScript: the type-safe front end for Triage.
 - Node.js and Express: APIs behind AssetADD, CodeAtlas, Moodify and Sortitude.
 - FastAPI: the OpenAI-compatible routing API in Triage.
-- Kotlin and Android: the MDM system for 100+ ATMs at nStore Retech; he taught CS 4520.
+- Kotlin and Android: the MDM system for 100+ ATMs at nStore Retech; he taught CS 4520 as a TA (Jan 2026 – Jun 2026).
 - React Native: cross-platform apps shipped at NextGen Solutions.
 - GitHub API: repository analytics behind CodeAtlas.
 - Spotify API and OAuth: mood-matched playlists in Moodify.

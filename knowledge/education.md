@@ -6,7 +6,7 @@ url: https://karansanghvi.netlify.app/#education
 
 ## M.S. Computer Science at Northeastern University
 
-Karan Sanghvi is pursuing a Master of Science in Computer Science at Northeastern University's Seattle, WA campus. His GPA is 3.8/4.0 and he expects to graduate in May 2027. At Northeastern he was also a Graduate Teaching Assistant for CS 5610 Web Development and CS 4520 Mobile App Development.
+Karan Sanghvi is pursuing a Master of Science in Computer Science at Northeastern University's Seattle, WA campus. His GPA is 3.8/4.0 and he expects to graduate in May 2027. At Northeastern he was also a Graduate Teaching Assistant from January to June 2026, when he taught CS 5610 Web Development and CS 4520 Mobile App Development.
 
 ## B.Tech Computer Engineering at KJ Somaiya School of Engineering
 

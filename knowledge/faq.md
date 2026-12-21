@@ -50,15 +50,15 @@ My clearest evidence is Triage, which I built solo: an LLM router whose classifi
 
 ## Why is Karan Sanghvi a fit for full-stack and SDE roles?
 
-I build software products end to end. Triage, which I built solo, is an OpenAI-compatible FastAPI service with SSE streaming, retries and circuit breakers, plus a React and TypeScript dashboard; it is deployed with Docker and CI/CD on GitHub Actions and has 2,500+ tests (pytest). Through NextGen Solutions, my own small freelance business, I shipped 10+ web and Android apps for startups serving 5K+ users, including AssetADD, a production B2B SaaS I built for a client with React, Node.js, Express and Firebase. As a Graduate Teaching Assistant at Northeastern, I taught full-stack MERN development and REST API design in CS 5610 Web Development.
+I build software products end to end. Triage, which I built solo, is an OpenAI-compatible FastAPI service with SSE streaming, retries and circuit breakers, plus a React and TypeScript dashboard; it is deployed with Docker and CI/CD on GitHub Actions and has 2,500+ tests (pytest). Through NextGen Solutions, my own small freelance business, I shipped 10+ web and Android apps for startups serving 5K+ users, including AssetADD, a production B2B SaaS I built for a client with React, Node.js, Express and Firebase. I was a Graduate Teaching Assistant at Northeastern from January to June 2026, and taught full-stack MERN development and REST API design in CS 5610 Web Development.
 
 ## Why is Karan Sanghvi a fit for Android roles?
 
-Kotlin is one of my strongest languages. As a Software Engineer Intern at nStore Retech, I developed an Android Mobile Device Management system in Kotlin and WebSockets that enables real-time remote admin control of 100+ ATMs for Hitachi Payment Services, cutting manual intervention by 60%. There I also engineered a modular Kotlin SDK, which saved 2 weeks per feature integration, and 100+ Android screens in Kotlin/XML. At NextGen Solutions I built cross-platform React Native apps, and as a TA I taught Android development with Kotlin and Jetpack components in CS 4520 Mobile App Development.
+Kotlin is one of my strongest languages. As a Software Engineer Intern at nStore Retech, I developed an Android Mobile Device Management system in Kotlin and WebSockets that enables real-time remote admin control of 100+ ATMs for Hitachi Payment Services, cutting manual intervention by 60%. There I also engineered a modular Kotlin SDK, which saved 2 weeks per feature integration, and 100+ Android screens in Kotlin/XML. At NextGen Solutions I built cross-platform React Native apps, and as a TA at Northeastern (January to June 2026) I taught Android development with Kotlin and Jetpack components in CS 4520 Mobile App Development.
 
 ## Where has Karan Sanghvi worked?
 
-I was a Graduate Teaching Assistant at Northeastern (CS 5610 Web Development and CS 4520 Mobile App Development). Before that I interned at nStore Retech, building a Kotlin and WebSockets device-management system that remotely controls 100+ ATMs for Hitachi Payment Services, ran NextGen Solutions, my own small freelance business, shipping 10+ web and Android apps for clients, and worked as a ReactJS developer at Exampil Solutions.
+I was a Graduate Teaching Assistant at Northeastern from January to June 2026, and taught CS 5610 Web Development and CS 4520 Mobile App Development. Before that I interned at nStore Retech, building a Kotlin and WebSockets device-management system that remotely controls 100+ ATMs for Hitachi Payment Services, ran NextGen Solutions, my own small freelance business, shipping 10+ web and Android apps for clients, and worked as a ReactJS developer at Exampil Solutions.
 
 ## Where is Karan Sanghvi based?
 

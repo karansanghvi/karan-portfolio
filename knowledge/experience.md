@@ -10,7 +10,7 @@ Karan Sanghvi was a Graduate Teaching Assistant at Northeastern University in Se
 
 ## What Karan Sanghvi taught as a TA at Northeastern
 
-As a Graduate Teaching Assistant at Northeastern University, Karan Sanghvi taught full-stack MERN development and REST API design in CS 5610 Web Development, and Android development with Kotlin and Jetpack components in CS 4520 Mobile App Development.
+As a Graduate Teaching Assistant at Northeastern University (January to June 2026), Karan Sanghvi taught full-stack MERN development and REST API design in CS 5610 Web Development, and Android development with Kotlin and Jetpack components in CS 4520 Mobile App Development.
 
 ## Freelance Software Engineer at NextGen Solutions (Jan 2025 – Aug 2025)
 
