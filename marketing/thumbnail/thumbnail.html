@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LinkedIn thumbnail: Recruiters Can Now Interview My Portfolio</title>
+<!--
+  LinkedIn video thumbnail, 1920×1080. Not part of the site build or deploy.
+  Uses the site's own tokens, base styles, Ask Karan terminal CSS and button
+  CSS by relative path, and the self-hosted fonts from @fontsource.
+  Render: node marketing/thumbnail/render.mjs
+  Answer text: src/data/askKaran.ts → answers.llm (the offline answer that
+  "What AI projects has Karan built?" matches), cut short with "…".
+  Mascot: mascot-hero.png (the hero's typing pose), captured from the site by
+  capture-mascot.mjs.
+-->
+<link rel="stylesheet" href="../../src/styles/tokens.css">
+<link rel="stylesheet" href="../../src/styles/global.css">
+<link rel="stylesheet" href="../../src/components/sections/AskTerminal.css">
+<style>
+  @font-face { font-family: 'Inter'; font-weight: 400; src: url('../../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter'; font-weight: 500; src: url('../../node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'JetBrains Mono'; font-weight: 500; src: url('../../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'JetBrains Mono'; font-weight: 800; src: url('../../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-800-normal.woff2') format('woff2'); }
+
+  html, body { width: 1920px; height: 1080px; overflow: hidden; }
+
+  .frame {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    background: var(--color-bg);
+    overflow: hidden;
+  }
+
+  /* Editor tab bar: one active tab, like FileTabs, at 1.6× the site's size. */
+  .tabs {
+    position: absolute;
+    inset: 0 0 auto 0;
+    zoom: 1.6;
+    display: flex;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .tab {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    height: var(--tabs-h);
+    padding: 0 18px;
+    border-right: 1px solid var(--color-border);
+    border-top: 2px solid var(--color-teal);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: var(--weight-medium) var(--fs-sm) var(--font-mono);
+  }
+  .tab__dot { width: 9px; height: 9px; border-radius: var(--radius-xs); background: var(--color-amber); }
+
+  /* Faint line-number gutter, like the code background. */
+  .gutter {
+    position: absolute;
+    top: 96px;
+    left: 0;
+    width: 64px;
+    text-align: right;
+    font: var(--weight-medium) 20px / 48px var(--font-mono);
+    color: var(--color-line-number);
+    opacity: 0.55;
+    white-space: pre;
+  }
+
+  /* Title: one line, centred at the top. */
+  .title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 150px;
+    text-align: center;
+    white-space: nowrap;
+    font: var(--weight-black) 72px / 1.1 var(--font-mono);
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-text);
+  }
+  .title em { font-style: normal; color: var(--color-teal); }
+
+  /* Link: centred at the bottom. */
+  .url {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 948px;
+    text-align: center;
+    font: var(--weight-medium) 44px var(--font-mono);
+    color: var(--color-body);
+  }
+  .url::before { content: '→ '; color: var(--color-teal); }
+
+  /* Right: the hero's mini-Karan at his desk. */
+  .mascot {
+    position: absolute;
+    width: 660px;
+    height: 660px;
+    left: 1110px;
+    top: 262px;
+  }
+
+  /* Left: the real Ask Karan terminal (AskTerminal.css), scaled up as a whole. */
+  .chat {
+    position: absolute;
+    left: 120px;
+    top: 306px;
+  }
+  /* Zoom on an inner box, so it doesn't also scale the position. */
+  .chat__scale { width: 312px; zoom: 3; }
+  .chat .ask__terminal { margin-top: 0; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8); }
+  .chat .ask__log { min-height: 0; padding-bottom: 22px; }
+  .chat .ask__question { margin-top: 0; }
+  .chat .ask__cursor { animation: none; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="tabs"><div class="tab"><span class="tab__dot"></span>ask_karan.py</div></div>
+  <div class="gutter" aria-hidden="true"></div>
+
+  <h1 class="title">Recruiters Can Now <em>Interview</em> My Portfolio</h1>
+  <p class="url">karansanghvi.netlify.app</p>
+
+  <div class="chat"><div class="chat__scale">
+    <div class="ask__terminal">
+      <div class="ask__header">
+        <span class="ask__light ask__light--red"></span>
+        <span class="ask__light ask__light--amber"></span>
+        <span class="ask__light ask__light--green"></span>
+        <span class="ask__title">ask_karan.py — rag · triage</span>
+      </div>
+      <div class="ask__log">
+        <div class="ask__question"><span class="ask__you">you › </span>What AI projects has Karan built?</div>
+        <div class="ask__answer"><span class="ask__bot">karan.ai › </span>Karan's main LLM project is Triage…<span class="ask__cursor"></span></div>
+      </div>
+    </div>
+  </div></div>
+
+  <img class="mascot" src="mascot-hero.png" alt="">
+</div>
+<script>
+  document.querySelector('.gutter').textContent = Array.from({ length: 20 }, (_, i) => i + 1).join('\n')
+</script>
+</body>
+</html>
