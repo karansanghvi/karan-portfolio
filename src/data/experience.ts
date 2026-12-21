@@ -33,7 +33,7 @@ export const experience: ExperienceFile = {
       dates: 'Jan 2025 – Jul 2025',
       color: '#C3A6FF',
       role: 'Software Engineer Intern',
-      org: 'nStore Retech Pvt Ltd · Thane, India',
+      org: 'nStore Retech Pvt Ltd (Hitachi Payment Services) · Thane, India',
       points: [
         'Built a Kotlin and WebSockets MDM system controlling 100+ ATMs for Hitachi Payment Services, cutting manual work 60%.',
         'Created a modular Kotlin SDK and 100+ Android screens (biometrics, NFC, printing), saving 2 weeks per feature.',
