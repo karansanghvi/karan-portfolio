@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { askKaran } from '../data/askKaran'
 import { answerFor } from '../utils/answerFor'
-import { keepsAsHistory } from '../utils/askRules'
+import { afterDelay, keepsAsHistory } from '../utils/askRules'
 import { streamAsk, type AskDone, type AskPair } from '../utils/askStream'
 
 /** Only the latest exchanges stay on screen. */
@@ -19,7 +19,7 @@ export interface Exchange {
   done?: AskDone
 }
 
-const { meta, thinkingBubble, terminal } = askKaran
+const { meta, thinkingBubble, stillThinkingBubble, terminal } = askKaran
 
 /** Live-region text for a finished answer. A trailing space alternates so the same text twice still counts as a change. */
 function spoken(ex: Exchange): string {
@@ -71,6 +71,10 @@ export function useAskKaran(say: (text: string | null) => void) {
       setBusy(true)
       setAnnouncement('')
       say(thinkingBubble)
+      // No words after ~5 s: "Let me think…" becomes "Still thinking…". Front end only.
+      const cancelStillThinking = afterDelay(() => {
+        if (controller.current === ac && ex.status === 'waiting') say(stillThinkingBubble)
+      })
 
       const result = await streamAsk({
         question,
@@ -79,11 +83,15 @@ export function useAskKaran(say: (text: string | null) => void) {
         // Sources arrive in the meta event but are not shown to visitors.
         onMeta: () => {},
         onDelta: (text) => {
-          if (ex.status === 'waiting') say(null)
+          if (ex.status === 'waiting') {
+            cancelStillThinking()
+            say(null)
+          }
           ex = { ...ex, status: 'streaming', text: ex.text + text }
           update(id, () => ex)
         },
       })
+      cancelStillThinking()
 
       if (result.kind === 'aborted') {
         // A new question or unmount replaced this one; only Stop keeps it on screen.

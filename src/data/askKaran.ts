@@ -25,6 +25,7 @@ export const askKaran: AskKaranContent = {
   },
 
   thinkingBubble: 'Let me think…',
+  stillThinkingBubble: 'Still thinking…',
 
   presets: [
     'What has he built with LLMs?',

@@ -79,8 +79,9 @@ design-reference/
   questions hit the 8 s first-text timeout and visitors would get the
   offline answer.
 - Next:
-  1. Decide on raising the first-text timeout (proposed 15 s) and a
-     "still thinking" indicator. Not started: no code exists for it yet.
+  1. Done 2026-12-21: first-text timeout 15 s and a "Still thinking…"
+     bubble after ~5 s ("feat: 15 s first-text timeout with
+     still-thinking state").
   2. Then rerun the held-out end-to-end eval once (8 s pause, local
      server with `ASK_DEV_VISITOR_LIMIT` / `ASK_DEV_DAILY_LIMIT`),
      fact-check, and count answers per model (Groq vs Gemini).
@@ -210,9 +211,13 @@ design-reference/
     Limits counted in Netlify Blobs (`@netlify/blobs`), plus a built-in
     20-per-60s flood guard. Logs `triageMs` (time until Triage sent headers;
     missing on a timeout = Triage never answered, e.g. a cold start) and
-    `firstTextMs`. First-text timeout stays 8 s (a cold start takes far
-    longer; the scripted fallback is better). Cold starts are handled by
-    the warm-up below.
+    `firstTextMs`. First-text timeout is 15 s (raised from 8 s on
+    2026-12-21 so the gemini-flash-lite fallback, first text after
+    5-7.5 s, still answers; a cold start takes far longer, and the scripted
+    fallback is better). After ~5 s with no words, mini-Karan's "Let me
+    think…" becomes "Still thinking…" (front end only, `STILL_THINKING_MS`
+    in `src/utils/askRules.ts`). Cold starts are handled by the warm-up
+    below.
   - [x] D front end: the terminal streams from `/api/ask`
     (`src/utils/askStream.ts`, `src/hooks/useAskKaran.ts`), with a routing
     line and Stop. Sources are not shown to visitors (since "fix: hide sources

@@ -261,6 +261,8 @@ export interface AskKaranContent {
   }
   /** Speech-bubble text until the first words of an answer arrive. */
   thinkingBubble: string
+  /** Replaces `thinkingBubble` when no words have arrived after a few seconds. */
+  stillThinkingBubble: string
   presets: string[]
   /** Offline answers: used when the live assistant is unreachable. */
   answers: Record<AnswerKey, Answer>

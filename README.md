@@ -182,7 +182,7 @@ question or changing the prompt, rerun
 ### Triage warm-up (`/api/warm` and `warm-schedule`)
 
 Triage runs on Render's free plan, which sleeps after about 15 idle minutes.
-A cold start takes much longer than the 8 s that `/api/ask` waits for the
+A cold start takes much longer than the 15 s that `/api/ask` waits for the
 first text. Two functions wake it by calling `https://api.gettriage.dev/healthz`.
 They use no key, make no model call and cost nothing.
 

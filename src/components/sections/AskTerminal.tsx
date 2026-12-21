@@ -12,7 +12,7 @@ const { terminal, presets } = askKaran
  * The Ask Karan terminal: live answers from /api/ask, streamed as they
  * arrive, with offline answers when the assistant is unreachable. Preset
  * chips use the same path. While waiting for the first words, mini-Karan
- * says "Let me think…".
+ * says "Let me think…", then "Still thinking…" after about 5 s.
  */
 function AskTerminal() {
   const { say } = useMascotBubble()

@@ -9,7 +9,7 @@ import { join } from 'node:path'
 import { describe, test } from 'node:test'
 import { createRetriever } from '../rag/retriever.ts'
 import type { ChunkFile } from '../rag/types.ts'
-import { CONTACT_EMAIL, DAILY_LIMIT, VISITOR_LIMIT_PER_HOUR } from './config.ts'
+import { CONTACT_EMAIL, DAILY_LIMIT, FIRST_TEXT_TIMEOUT_MS, TOTAL_TIMEOUT_MS, VISITOR_LIMIT_PER_HOUR } from './config.ts'
 import { createAskHandler, dailyLimit, isAllowedOrigin, maskQuestion, parseBody, visitorLimit, type AskDeps } from './handler.ts'
 import { MemoryLimiter } from './limits.ts'
 import { buildMessages } from './prompt.ts'
@@ -374,6 +374,11 @@ describe('/api/ask', () => {
 })
 
 describe('helpers', () => {
+  test('first-text timeout is 15 s (gemini-flash-lite fallback needs 5-7.5 s) and inside the total', () => {
+    assert.equal(FIRST_TEXT_TIMEOUT_MS, 15_000)
+    assert.ok(FIRST_TEXT_TIMEOUT_MS < TOTAL_TIMEOUT_MS)
+  })
+
   test('allowed origins: the site, its deploy previews and localhost only', () => {
     for (const o of ['https://karansanghvi.netlify.app', 'https://deploy-preview-12--karansanghvi.netlify.app', 'http://localhost:8888', 'http://127.0.0.1:5173']) {
       assert.ok(isAllowedOrigin(o), o)

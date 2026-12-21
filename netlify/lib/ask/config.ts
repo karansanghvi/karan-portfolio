@@ -22,8 +22,12 @@ export const RETRIEVE_K = 8
 export const VISITOR_LIMIT_PER_HOUR = 10
 export const DAILY_LIMIT = 200
 
-/** Triage must start answering (first text) within this, or we give up. */
-export const FIRST_TEXT_TIMEOUT_MS = 8_000
+/**
+ * Triage must start answering (first text) within this, or we give up.
+ * 15 s: when Groq fails, Triage falls back to gemini-flash-lite, whose first
+ * text takes 5-7.5 s. A Render cold start still takes longer (warm-up covers it).
+ */
+export const FIRST_TEXT_TIMEOUT_MS = 15_000
 /** Whole answer; Netlify allows streamed responses 60 s. */
 export const TOTAL_TIMEOUT_MS = 25_000
 

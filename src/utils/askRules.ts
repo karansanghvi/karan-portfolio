@@ -16,3 +16,15 @@ export function savedPercent(done: AskDone): number | null {
   const pct = Math.round((100 * done.saved) / done.strongCost)
   return pct > 0 ? pct : null
 }
+
+/** With no words yet after this long, mini-Karan's "Let me think…" becomes "Still thinking…". */
+export const STILL_THINKING_MS = 5_000
+
+/**
+ * Calls `show` once after `ms` unless cancelled first. Returns the cancel
+ * function: call it on the first words, the end of the answer or an abort.
+ */
+export function afterDelay(show: () => void, ms: number = STILL_THINKING_MS): () => void {
+  const timer = setTimeout(show, ms)
+  return () => clearTimeout(timer)
+}
