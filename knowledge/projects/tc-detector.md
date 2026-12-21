@@ -14,7 +14,7 @@ TC Detector scans Java source, YAML, OpenAPI, .proto and .avsc files for 12 Tech
 
 ## How TC Detector works
 
-Rules built on tree-sitter flag candidate patterns. A Claude stage then confirms or rejects each candidate and explains its benefit as structured JSON.
+TC Detector's detection rules are built on tree-sitter: they parse the source files and flag candidate patterns. A Claude stage then confirms or rejects each candidate and explains its benefit as structured JSON. Separately, PyDriller reads the repository's git history to add context such as file age, commits and contributors; PyDriller is not part of the detection rules.
 
 ## How TC Detector is evaluated
 
@@ -22,11 +22,11 @@ TC Detector is evaluated against hand-labelled ground truth on two pinned reposi
 
 ## TC Detector tech stack
 
-TC Detector is built with Python, the Claude API (Anthropic SDK), tree-sitter, PyDriller, pytest and GitHub Actions.
+TC Detector is built with Python, the Claude API (Anthropic SDK), tree-sitter (detection rules), PyDriller (git history context), pytest and GitHub Actions.
 
 ## Karan Sanghvi's role on TC Detector
 
-TC Detector was built by a team of four. Karan Sanghvi owned abstraction and configuration detection (gateway and anti-corruption layer, externalized configuration and feature flags), including the rules and prompt tuning. He designed the ground-truth label format and labelling guidelines, pinned the target repositories, set up GitHub Actions CI, and was scrum master for Sprint 2.
+TC Detector was built by a team of four, and each member owned different pattern categories. Karan Sanghvi owned one category, abstraction and configuration (gateway and anti-corruption layer, externalized configuration and feature flags): he wrote the detection rules and the Claude prompt tuning for that category only. His three teammates owned the other categories and their rules. Beyond his category, Karan designed the ground-truth label format and labelling guidelines, pinned the target repositories to fixed commits for reproducibility, set up GitHub Actions CI, and was scrum master for Sprint 2.
 
 ## Who built TC Detector, and when
 
