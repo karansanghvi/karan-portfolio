@@ -37,6 +37,7 @@ export type ProjectId =
   | 'codeatlas'
   | 'moodify'
   | 'sortitude'
+  | 'tcdetector'
 
 /** Anything a panel row can scroll to: a section or a project card. */
 export type ScrollTarget = SectionId | `proj-${ProjectId}`
@@ -227,6 +228,7 @@ export type AnswerKey =
   | 'atlas'
   | 'mood'
   | 'sort'
+  | 'tc'
   | 'contact'
 
 export interface Answer {

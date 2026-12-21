@@ -1,6 +1,6 @@
 import type { Project } from './types'
 
-/** The 6 projects, in bento order. colSpan is out of a 6-column grid. */
+/** The 7 projects, in bento order. colSpan is out of a 6-column grid. */
 export const projects: Project[] = [
   {
     id: 'triage',
@@ -137,11 +137,31 @@ export const projects: Project[] = [
         ariaLabel: 'View on GitHub: CodeAtlas (opens in a new tab)',
       },
     ],
-    colSpan: 3,
+    colSpan: 2,
+  },
+  {
+    id: 'tcdetector',
+    number: '06',
+    file: 'tc_detector.py',
+    color: '#7AB8FF',
+    name: 'TC Detector',
+    subtitle: 'Technical Credit detection CLI',
+    // TODO(results): add headline precision/recall in brackets once final, like LeetRadar's metrics.
+    description:
+      'An open-source CLI that finds beneficial architecture patterns in Java microservice repos: tree-sitter rules flag candidates like circuit breakers, API gateways and feature flags, and Claude confirms each one. A team research project at Northeastern.',
+    stack: ['Python', 'Claude API', 'tree-sitter', 'PyDriller', 'pytest', 'GitHub Actions'],
+    links: [
+      {
+        label: 'View on GitHub',
+        href: 'https://github.com/Vatsalya2003/Tc_Detector',
+        ariaLabel: 'View on GitHub: TC Detector (opens in a new tab)',
+      },
+    ],
+    colSpan: 2,
   },
   {
     id: 'moodify',
-    number: '06',
+    number: '07',
     file: 'moodify.jsx',
     color: '#FF8FB1',
     name: 'Moodify',
@@ -169,6 +189,6 @@ export const projects: Project[] = [
         ariaLabel: 'View on GitHub: Moodify backend (opens in a new tab)',
       },
     ],
-    colSpan: 3,
+    colSpan: 2,
   },
 ]

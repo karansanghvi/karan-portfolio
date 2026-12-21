@@ -76,6 +76,10 @@ export const askKaran: AskKaranContent = {
       text: 'Sortitude is a Chrome extension Karan built as his final-year degree project to tame overflowing Gmail inboxes. With one click it sorts emails into 10 folders (Advertisements, Banking, Due/Pending, Education, Networking, Newsletters, Notifications, Subscriptions, Work and Unimportant), and it writes a clear two-line summary of each email using Hugging Face deep-learning models. Stack: Python, React, Node.js/Express, MySQL and Sequelize.',
       source: 'projects/sortitude.md',
     },
+    tc: {
+      text: 'TC Detector is an open-source CLI that detects Technical Credit, beneficial architecture patterns, in Java microservice repos. It scans Java, YAML, OpenAPI, .proto and .avsc files for 12 patterns across 6 categories, such as distributed tracing, circuit breakers, API gateways and feature flags: tree-sitter rules flag candidates and Claude confirms or rejects each one. A team research project at Northeastern (Nov–Dec 2026); Karan owned abstraction and configuration detection. Stack: Python, Claude API, tree-sitter, PyDriller, pytest and GitHub Actions.',
+      source: 'projects/tc-detector.md',
+    },
     contact: {
       text: `You can reach Karan at karansanghvi1303@gmail.com, on LinkedIn at linkedin.com/in/karansanghvi03, or see his code at ${githubProfileLabel}. He's based in Seattle, looking for full-time roles starting May 2027, and happy to interview now.`,
       source: 'contact.sh',
@@ -93,6 +97,7 @@ export const askKaran: AskKaranContent = {
     { answer: 'atlas', keywords: ['codeatlas', 'atlas', 'github analytics', 'heatmap'] },
     { answer: 'mood', keywords: ['moodify', 'mood', 'music', 'spotify', 'emotion'] },
     { answer: 'sort', keywords: ['sortitude', 'gmail', 'inbox', 'chrome extension'] },
+    { answer: 'tc', keywords: ['tc detector', 'technical credit', 'tree-sitter', 'microservice'] },
     {
       answer: 'llm',
       keywords: ['llm', 'gpt', 'triage', 'rag', 'agent', ' ai', 'ai ', 'genai'],

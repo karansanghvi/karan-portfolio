@@ -10,6 +10,12 @@ export const careerLabels = {
 /** Career history as git commits, newest first. Clicking one scrolls to `target`. */
 export const career: CareerCommit[] = [
   {
+    hash: 'b6c1e08',
+    message: 'feat(tc-detector): Technical Credit detection with tree-sitter + Claude',
+    target: 'proj-tcdetector',
+    color: '#7AB8FF',
+  },
+  {
     hash: '7d2e9b0',
     message: 'chore: AWS re:Invent 2026 · Early Career Participant',
     target: 'about',

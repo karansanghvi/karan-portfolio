@@ -29,6 +29,7 @@ export const searchIndex: SearchEntry[] = [
   { label: 'Sortitude', kind: 'project', path: 'projects/sortitude.ext', target: 'proj-sortitude', keywords: 'chrome extension gmail' },
   { label: 'AssetADD', kind: 'project', path: 'projects/assetadd.tsx', target: 'proj-assetadd', keywords: 'saas react node firestore client' },
   { label: 'CodeAtlas', kind: 'project', path: 'projects/codeatlas', target: 'proj-codeatlas', keywords: 'github analytics dashboard commits heatmap architecture graph postgresql' },
+  { label: 'TC Detector', kind: 'project', path: 'projects/tc_detector.py', target: 'proj-tcdetector', keywords: 'technical credit cli java microservices architecture patterns tree-sitter claude anthropic research' },
   { label: 'Moodify', kind: 'project', path: 'projects/moodify.jsx', target: 'proj-moodify', keywords: 'music mood emotion spotify tensorflow face ai playlist' },
   { label: 'resume.pdf', kind: 'file', path: resumeUrl.slice(1), href: resumeUrl, keywords: 'resume cv pdf' },
 
