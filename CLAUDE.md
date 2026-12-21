@@ -65,28 +65,24 @@ design-reference/
   best practices, SEO); `/api/github` returns real activity.
 - [ ] Next: real Ask Karan (see "After launch").
 
-### Where we are / what's next (2026-12-18, end of day)
+### Where we are / what's next (2026-12-21)
 - Done and committed locally on main (not pushed or deployed): hybrid
   retrieval + pinned summary (`f79118f`), retrieval regression gate
   (`1fe0b56`), prompt rules 2/10/13 (`84db03e`), dev-only daily limit
-  override `ASK_DEV_DAILY_LIMIT` (`c16418f`). `npm test` and
-  `npm run build` pass; the gate is PASS with 15/15 off-topic declines
-  recorded under the current prompt.
-- This summary and the incomplete held-out rerun note below are committed
-  in "docs: status and next steps"; nothing else is pending.
-- Open issue: Triage's Groq provider was failing; Triage fell back to
-  gemini-flash-lite, which first sends text after 5-7.5 s, so most
-  questions hit the 8 s first-text timeout and visitors would get the
-  offline answer.
+  override `ASK_DEV_DAILY_LIMIT` (`c16418f`), 15 s first-text timeout and
+  "Still thinking…" bubble (`5ba952b`). `npm test`, `npm run lint` and
+  `npm run build` pass; the gate is PASS.
+- Held-out rerun done 2026-12-21 (see Held-out history): 33/38 on-topic
+  correct, 9/9 off-topic declined, 0 invented facts; all 46 completed
+  answers came from groq-large (Groq has recovered).
+- Remaining answer gaps, all wrong declines rather than wrong facts:
+  start before summer 2027, years of experience, iOS (and Austin, which
+  had the right content but carried the decline marker).
 - Next:
-  1. Done 2026-12-21: first-text timeout 15 s and a "Still thinking…"
-     bubble after ~5 s ("feat: 15 s first-text timeout with
-     still-thinking state").
-  2. Then rerun the held-out end-to-end eval once (8 s pause, local
-     server with `ASK_DEV_VISITOR_LIMIT` / `ASK_DEV_DAILY_LIMIT`),
-     fact-check, and count answers per model (Groq vs Gemini).
-  3. Push and deploy (Karan), then follow the README launch checklist
+  1. Push and deploy (Karan), then follow the README launch checklist
      (hybrid log line, cold-start `loadMs`, model cached on 2nd deploy).
+  2. Optional: `/api/warm` always answers 204, so a local eval can start
+     before Triage is awake (the first held-out question timed out).
 
 ## Before launch (required) — phase 9.5 · done
 - Live GitHub activity in the Source control panel and status bar (Netlify
@@ -178,6 +174,22 @@ design-reference/
     6/6 off-topic declined, 10/12 on-topic answered correctly, 2 wrongly
     declined (iOS, years of experience), 0 invented facts. Not comparable
     to the 31/38 first result.
+  - End-to-end held-out answers, after prompt fix (held-out seen once),
+    2026-12-21, with the 15 s first-text timeout, 8 s pause, one run:
+    33/38 on-topic answered correctly, 9/9 off-topic declined, 0 invented
+    facts (42/47 automatic checks). Models: groq-large 46, groq-small 0,
+    gemini-flash-lite 0, plus 1 offline. Misses: "real customers" timed
+    out at 15 s (Triage never sent headers; first question of the run,
+    likely still waking up); 3 wrongly declined without inventing
+    anything (start before summer 2027, years of experience, iOS); Austin
+    had the right content (open to other cities, happy to relocate) but
+    carried the decline marker. Texas now passes. One minor slip: "is he
+    good at frontend?" says he "teaches" MERN as a TA (the role ended Jun
+    2026) and opens with an evaluative "strong frontend abilities".
+    First text median 3.4 s (2.9-12.4 s); "phone app experience" took
+    12.4 s and would have hit the old 8 s timeout. Cost $0.0144. Compared
+    with the first result (31/38, 2 invented facts): +2 correct, 0
+    invented.
   - Former Phase B2 case: "Has he built anything that real customers actually
     use?" ranked AssetADD 4th (Moodify first), a vocabulary gap ("real
     customers" vs "client", "production", "users"). Since the knowledge fix
